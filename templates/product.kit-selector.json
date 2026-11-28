@@ -166,7 +166,7 @@
         "enable_sticky_product_details": true,
         "show_breadcrumbs": true,
         "show_navigation_buttons": false,
-        "show_featured_media_first": false,
+        "show_featured_media_first": true,
         "gallery_style": "thumbnails",
         "gallery_style_mobile": "carousel",
         "gallery_size": "medium",
