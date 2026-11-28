@@ -636,139 +636,74 @@ body.template-index button:not(.shopify-payment-button__button) {
 
 }
 
-/* Oligarch - Luxury Product Header */
+/* Oligarch - Compact Luxury Product Header */
 
 .template-product .product__block--product-header-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  border: 1px solid #e3ded5;
-  border-radius: 14px;
-  padding: 20px 12px;
-  background: #ffffff;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 8px 0 !important;
+  gap: 4px;
 }
 
-.template-product .product__vendor_and_sku {
-  display: contents;
+/* Brand */
+.product__block--product-header-inner .product__vendor {
+  font-size: 17px !important;
+  margin-bottom: 4px !important;
+  color: #222222 !important;
+  letter-spacing: 1px;
 }
 
 /* Brand logo */
-
-.template-product .oligarch-vendor-logo {
-  order: -4;
-  opacity: 1 !important;
-  margin: 0 auto 12px !important;
-  text-align: center;
-}
-
-.oligarch-vendor-logo a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .oligarch-vendor-logo img {
-  width: 140px;
-  height: 55px;
+  width: 110px;
+  height: 38px;
   object-fit: contain;
-  display: block;
-}
-
-/* Product badges */
-
-.product__block--product-header-inner
-.product-badges {
-  order: -3;
-  position: static !important;
-  justify-content: center;
-  margin-bottom: 10px;
 }
 
 /* Product title */
-
-.product__block--product-header-inner
-.product__title {
-  order: -2;
-  font-size: 22px !important;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #171717;
-  margin-bottom: 8px;
+.product__block--product-header-inner .product__title {
+  font-size: 19px !important;
+  font-weight: 500 !important;
+  line-height: 1.3;
+  margin: 4px 0 !important;
 }
 
-/* Product SKU */
+/* SKU */
+.product__block--product-header-inner .product__sku {
+  font-size: 11px !important;
+  margin-bottom: 4px !important;
+}
 
-.product__block--product-header-inner
-.product__sku {
-  order: -1;
-  font-size: 11px;
-  color: #888888;
-  margin-bottom: 12px;
+/* Badges */
+.product__block--product-header-inner .product-badges {
+  margin-bottom: 4px !important;
 }
 
 /* Price area */
-
-.product__block--product-header-inner
-.product__price-and-ratings {
-  width: 100%;
-  justify-content: center;
-  margin-top: 12px;
+.product__block--product-header-inner .product__price-and-ratings {
+  margin-top: 6px !important;
+  padding-top: 0 !important;
 }
 
-.product__block--product-header-inner
-.product__price {
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Gold divider */
-
-.product__block--product-header-inner
-.product__price-and-ratings::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 45px;
-  height: 1px;
-  background: #b49a60;
-}
-
-.product__block--product-header-inner
-.product__price-and-ratings {
-  position: relative;
-  padding-top: 16px;
+/* Remove gold divider */
+.product__block--product-header-inner .product__price-and-ratings::before {
+  display: none !important;
 }
 
 /* Current price */
-
-.product__block--product-header-inner
-[data-price] {
-  font-size: 28px !important;
-  font-weight: 600;
-  margin: 0 !important;
+.product__block--product-header-inner [data-price] {
+  font-size: 23px !important;
 }
 
 /* Original price */
-
-.product__block--product-header-inner
-[data-compare-price] {
-  font-size: 17px !important;
-  color: #888888;
-  margin: 0 !important;
+.product__block--product-header-inner [data-compare-price] {
+  font-size: 15px !important;
 }
 
 /* Discount badge */
-
-.product__block--product-header-inner
-.product__price-displayed-discount:not(:empty) {
-  border: 1px solid #c00000;
-  color: #c00000;
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-size: 12px !important;
-  margin: 0;
+.product__block--product-header-inner .product__price-displayed-discount:not(:empty) {
+  font-size: 11px !important;
+  padding: 3px 8px !important;
 }
 
 
