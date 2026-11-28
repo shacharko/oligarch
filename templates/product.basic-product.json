@@ -331,8 +331,8 @@
         "image_aspect_ratio": "portrait",
         "enable_multiple_variant_media": false,
         "enable_mobile_carousel_looping": false,
-        "show_mobile_carousel_images_full_width": false,
-        "hide_mobile_carousel_dots": false,
+        "show_mobile_carousel_images_full_width": true,
+        "hide_mobile_carousel_dots": true,
         "enable_gift_card_recipient": true,
         "enable_animation": true
       }
