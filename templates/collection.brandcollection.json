@@ -52,7 +52,7 @@
         "color_overlay_gradient": "",
         "overlay_opacity": 0,
         "enable_animation": true,
-        "section_padding": "section--vertical-padding-none"
+        "section_padding": "section--vertical-padding-top-bottom"
       }
     },
     "banner": {
