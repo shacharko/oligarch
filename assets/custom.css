@@ -459,7 +459,23 @@ body.template-index button:not(.shopify-payment-button__button) {
   display: none !important;
 }
 
+/* NEW badge */
+.product-badge[data-handle="new"] {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+}
 
+/* Sale badge */
+.product-badge--sale {
+  background: #ffffff !important;
+  color: #ff0000 !important;
+  border: 1px solid #ff0000 !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+}
 
 
 
