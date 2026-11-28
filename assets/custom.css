@@ -418,7 +418,46 @@ body.template-index button:not(.shopify-payment-button__button) {
   border-radius: 999px !important;
 }
 
+/* Oligarch - Product Cards */
 
+.product-item .product-item__inner {
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 8px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-item .product-item__media {
+  border-radius: 10px;
+}
+
+.product-item .product-item__meta {
+  flex: 1;
+  padding: 8px;
+}
+
+.product-item .product-item__meta
+.btn[data-quick-shop-trigger] {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  border-radius: 10px !important;
+  padding: 10px;
+  text-align: center;
+}
+
+.product-item .product-item__hover-action-wrap,
+.product-item .product-item__hoverless-quick-view-button {
+  display: none !important;
+}
 
 
 
