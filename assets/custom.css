@@ -489,7 +489,39 @@ body.template-index button:not(.shopify-payment-button__button) {
   margin: 0 0 10px !important;
   padding: 0;
 }
+/* Oligarch - Premium size selector */
 
+.product__option[dir="rtl"] .product__color-chips {
+  display: flex !important;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product__option[dir="rtl"] .product__chip {
+  flex: 1;
+  min-width: 65px;
+  min-height: 85px;
+  border-radius: 10px !important;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 5px;
+}
+
+.product__option[dir="rtl"] .product__chip.selected {
+  background: #f6f3ed;
+  border-color: #000000;
+  box-shadow: 0 0 0 1px #000000 inset;
+}
+
+.oligarch-size-price {
+  font-size: 13px;
+  font-weight: 500;
+}
 
 
 

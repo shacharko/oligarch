@@ -135,7 +135,19 @@
                 data-option-handle="{{ value | handleize }}--{{ forloop.index }}"
                 class="product__chip {% if option.selected_value == value %}selected{% endif %} {% if settings.enable_dynamic_product_options %}dynamic-variant-button{% endif %}"
               >
-                {{ value }}
+                <span>{{ value }}</span>
+                
+{% if option_name == 'size' %}
+  {% assign size_index = option.position | minus: 1 %}
+  {% for variant in product.variants %}
+    {% if variant.options[size_index] == value %}
+      <span class="oligarch-size-price">
+        {{ variant.price | money }}
+      </span>
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
               </button>
             {%- endfor -%}
 
