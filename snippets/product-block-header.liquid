@@ -50,17 +50,32 @@
           data-showing-vendor="{% if block_settings.show_vendor and product.vendor != blank %}true{% else %}false{% endif %}"
         >
           {%- if block_settings.show_vendor -%}
+{% assign vendor_key = product.vendor | strip | downcase %}
 {% assign brand_handle = product.vendor | handleize %}
 {% assign brand_entry = shop.metaobjects.brand_info[brand_handle] %}
+
+{% for brand in shop.metaobjects.brand_info.values %}
+  {% assign brand_key = brand.brand_name.value | strip | downcase %}
+  {% if brand_key == vendor_key %}
+    {% assign brand_entry = brand %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
 {% assign brand_logo = brand_entry.brand_logo.value %}
+{% assign brand_collection = brand_entry.brand_collection.value %}
 
 <div class="product__vendor oligarch-vendor-logo">
-  {% if brand_logo != blank %}
-    <a href="{{ product.vendor | url_for_vendor }}">
-      {{ brand_logo | image_url: width: 400 | image_tag: alt: product.vendor }}
+  {% if brand_collection != blank %}
+    <a href="{{ brand_collection.url }}">
+      {% if brand_logo != blank %}
+        {{ brand_logo | image_url: width: 400 | image_tag: alt: product.vendor }}
+      {% else %}
+        {{ product.vendor }}
+      {% endif %}
     </a>
   {% else %}
-    {{ product.vendor | link_to_vendor }}
+    {{ product.vendor }}
   {% endif %}
 </div>
           {%- endif -%}
