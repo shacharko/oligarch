@@ -216,15 +216,7 @@
           %}
         {%- endif -%}
       </a>
-      {% unless placeholder %}
-        {%- render 'product-badges',
-          prod: prod,
-          show_sale_badge: settings.product_listing_show_sale_badge,
-          show_custom_badges: settings.product_listing_show_custom_badges,
-          show_sold_out_badge: settings.product_listing_show_sold_out_badge
-        -%}
-      {% endunless %}
-
+  
       {% if quick_shop_type != 'none' and quick_view_is_beneath != true %}
         <div class="product-item__hover-action-wrap">
           {{ quick_shop_button }}
@@ -245,7 +237,15 @@
             <a href="{{ prod.url | within: collection }}">{{ prod.title }}</a>
           {%- endif -%}
         </h4>
-
+   {% unless placeholder %}
+        {%- render 'product-badges',
+          prod: prod,
+          show_sale_badge: settings.product_listing_show_sale_badge,
+          show_custom_badges: settings.product_listing_show_custom_badges,
+          show_sold_out_badge: settings.product_listing_show_sold_out_badge
+        -%}
+      {% endunless %}
+      
         {% if settings.product_listing_show_vendor and prod.vendor %}
           <h5 class="ff-body fs-body-60 product-item__product-vendor">
             {{ prod.vendor }}
