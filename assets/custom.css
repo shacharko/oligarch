@@ -522,7 +522,45 @@ body.template-index button:not(.shopify-payment-button__button) {
   font-size: 13px;
   font-weight: 500;
 }
+/* Oligarch - Mobile Product Carousel */
 
+@media screen and (max-width: 959px) {
+
+  .product__media-container.below-mobile.carousel {
+    border: 1px solid #dddddd;
+    border-radius: 14px;
+    margin: 10px 16px 20px;
+    padding: 12px 0 0 !important;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-wrapper {
+    align-items: center;
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    transform: scale(0.82);
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide-active {
+    transform: scale(1);
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide img {
+    object-fit: contain !important;
+  }
+
+}
 
 
 
