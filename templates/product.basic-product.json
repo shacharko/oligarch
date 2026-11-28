@@ -140,7 +140,7 @@
           }
         },
         "tolstoy_shoppable_video_quiz_stories_block_pxCG4": {
-          "type": "shopify://apps/tolstoy-ads-image-video/blocks/stories-block/06fa8282-42ff-403e-b67c-1936776aed11",
+          "type": "shopify://apps/tolstoy/blocks/stories-block/06fa8282-42ff-403e-b67c-1936776aed11",
           "settings": {
             "publishId": "publishId"
           }
@@ -171,7 +171,7 @@
           }
         },
         "swish_formerly_wishlist_king_wishlist_button_block_7fgk6": {
-          "type": "shopify://apps/swish-wishlist-king/blocks/wishlist-button-block/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+          "type": "shopify://apps/swish/blocks/wishlist-button-block/194f5011-a43c-4b22-b12e-eaf20dc4506a",
           "disabled": true,
           "settings": {
             "button_style": "solid_accent_2",
@@ -323,7 +323,7 @@
         "show_navigation_buttons": false,
         "show_featured_media_first": true,
         "gallery_style": "thumbnails",
-        "gallery_style_mobile": "thumbnails",
+        "gallery_style_mobile": "carousel",
         "gallery_size": "medium",
         "gallery_overflow": "never",
         "enable_video_looping": true,
