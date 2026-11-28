@@ -599,7 +599,42 @@ body.template-index button:not(.shopify-payment-button__button) {
   }
 
 }
+/* Oligarch - Carousel Image Fix */
 
+@media screen and (max-width: 959px) {
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide .media,
+  .product__media-container.below-mobile.carousel
+  .swiper-slide .image {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 0 !important;
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide {
+    transform: scale(0.9);
+  }
+
+  .product__media-container.below-mobile.carousel
+  .swiper-slide-active {
+    transform: scale(1);
+  }
+
+}
 
 
 
