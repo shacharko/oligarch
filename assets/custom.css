@@ -914,3 +914,22 @@ body.template-index button:not(.shopify-payment-button__button) {
   object-fit: cover !important;
 }
 
+/* OLIGARCH BEST SELLER */
+
+.product-badge[data-handle="best-seller"] {
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #000 !important;
+  border-radius: 7px !important;
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+
+.product-badge[data-handle="best-seller"]::before {
+  content: "★ " !important;
+  color: #fff !important;
+}
