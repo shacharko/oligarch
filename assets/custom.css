@@ -1416,3 +1416,37 @@ body.template-cart button[name="checkout"] {
   font-size: 16px;
   direction: ltr;
 }
+
+/* OLIGARCH - LIVE CART SAVINGS */
+
+.quick-cart__footer-subtotal {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  direction: rtl;
+}
+
+.oligarch-cart-live-total {
+  display: contents !important;
+}
+
+.quick-cart__footer-subtotal .oligarch-cart-savings {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 0 8px !important;
+}
+
+.quick-cart__footer-subtotal h3 {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0 !important;
+}
+
+.oligarch-cart-total-price {
+  grid-column: 2;
+  grid-row: 2;
+  direction: ltr;
+  font-size: 18px;
+  font-weight: 500;
+}
