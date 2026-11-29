@@ -1046,3 +1046,20 @@ body.template-index button:not(.shopify-payment-button__button) {
     border-color: #000000;
   }
 }
+/* OLIGARCH - SOLD OUT BADGE */
+
+.product-badge--sold-out {
+  background: #D60000 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #D60000 !important;
+  border-radius: 7px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+}
