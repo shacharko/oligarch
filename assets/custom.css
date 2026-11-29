@@ -1219,3 +1219,128 @@ body.template-collection .oligarch-desc {
   font-weight: 500 !important;
   min-height: 48px !important;
 }
+
+/* OLIGARCH - PREMIUM CART */
+
+/* תמונות המוצרים */
+.quick-cart__item-image {
+  border: 1px solid #E2E2E2;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* שמות המוצרים */
+.quick-cart__item-title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+}
+
+/* בחירת כמות */
+.quick-cart .quantity-input,
+body.template-cart .quantity-input {
+  border: 1px solid #D5D5D5 !important;
+  border-radius: 8px !important;
+  background: #F7F7F7 !important;
+  overflow: hidden;
+}
+
+/* כפתור תשלום */
+.quick-cart__submit,
+body.template-cart button[name="checkout"] {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  min-height: 52px !important;
+}
+
+/* אזור סיכום המחיר */
+.quick-cart__footer-subtotal,
+.cart__footer-subtotal {
+  font-weight: 600 !important;
+  padding: 12px 0 !important;
+}
+
+/* OLIGARCH - FREE SHIPPING BAR */
+
+.free-shipping-bar {
+  background: #F5F5F5 !important;
+  border: 1px solid #E0E0E0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-bottom: 15px !important;
+}
+
+.free-shipping-bar__message {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.free-shipping-bar__bar {
+  background: #DDDDDD !important;
+  border-radius: 20px !important;
+  height: 7px !important;
+  overflow: hidden;
+}
+
+.free-shipping-bar__bar-progress {
+  background: #000000 !important;
+  border-radius: 20px !important;
+  height: 100% !important;
+}
+
+/* OLIGARCH - CART BENEFITS */
+
+.oligarch-cart-benefits {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #F5F5F5;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  padding: 12px 6px;
+  margin-top: 12px;
+  direction: rtl;
+}
+
+.oligarch-cart-benefits span {
+  font-size: 11px;
+  color: #111111;
+  white-space: nowrap;
+}
+
+.oligarch-cart-benefits b {
+  color: #25843C;
+  font-size: 15px;
+  margin-left: 3px;
+}
+
+/* OLIGARCH - CART CROSS SELLS */
+
+.cross-sells {
+  border: 1px solid #DDDDDD;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+.cross-sells__heading {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.cross-sells__item-image {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cross-sells__item-button button {
+  border-radius: 8px !important;
+}
