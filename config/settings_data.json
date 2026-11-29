@@ -50,7 +50,7 @@
     "sale_badge_format": "sale_text",
     "custom_product_badge_group_1_tag_names": "Conscious",
     "custom_product_badge_group_1_color": "#74c794",
-    "custom_product_badge_group_2_tag_names": "Best Seller",
+    "custom_product_badge_group_2_tag_names": "best-seller",
     "custom_product_badge_group_2_color": "#58c3ff",
     "custom_product_badge_group_3_tag_names": "New, Popular",
     "custom_product_badge_group_3_color": "#000000",
@@ -256,11 +256,6 @@
       "2200952712151285029": {
         "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
         "disabled": true,
-        "settings": {}
-      },
-      "11560147490181472608": {
-        "type": "shopify://apps/rivo-loyalty-rewards-referrals/blocks/app-embed/580e9665-b2cd-4dbc-b6ba-6445ac9e6871",
-        "disabled": false,
         "settings": {}
       },
       "4730719560732683355": {
