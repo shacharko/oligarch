@@ -1514,3 +1514,47 @@ body.template-cart button[name="checkout"] {
   width: auto !important;
   color: #111111 !important;
 }
+/* OLIGARCH - MOBILE MENU SEARCH */
+
+.oligarch-menu-search {
+  display: flex;
+  align-items: center;
+  background: #F5F5F5;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  margin: 5px 15px 12px;
+  padding: 5px 12px;
+  direction: rtl;
+  gap: 8px;
+}
+
+.oligarch-menu-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  border: none !important;
+  background: transparent !important;
+  font-size: 14px;
+  font-weight: 400;
+  box-shadow: none !important;
+  padding: 0;
+}
+
+.oligarch-menu-search button {
+  border: none;
+  background: transparent;
+  color: #555555;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.oligarch-menu-search .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.drawer-menu__all-links[data-in-initial-position="false"]
+.oligarch-menu-search {
+  display: none !important;
+}
