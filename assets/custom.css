@@ -1093,3 +1093,19 @@ body.template-index button:not(.shopify-payment-button__button) {
   border-radius: 14px !important;
   overflow: hidden !important;
 }
+
+/* OLIGARCH - ROUNDED COLLECTION BANNERS */
+
+body:has([data-section-type="collection-product-grid"])
+.image-hero {
+  width: calc(100% - 20px) !important;
+  margin: 10px auto !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+body:has([data-section-type="collection-product-grid"])
+.image-hero__inner {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
