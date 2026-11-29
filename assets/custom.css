@@ -1655,3 +1655,29 @@ body.template-cart button[name="checkout"] {
 .drawer-menu__item--account-item {
   margin: 8px 15px 10px !important;
 }
+
+/* OLIGARCH - FINAL MENU SCROLL FIX */
+
+.drawer-menu__all-links[data-in-initial-position="true"]
+.drawer-menu__main {
+  height: auto !important;
+  overflow: hidden !important;
+}
+
+.drawer-menu__all-links[data-in-initial-position="true"]
+.drawer-menu__list--sub[aria-hidden="true"] {
+  display: none !important;
+}
+
+.drawer-menu__contents {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding-bottom: 10px !important;
+  overscroll-behavior: none !important;
+}
+
+.drawer-menu__secondary-links {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
