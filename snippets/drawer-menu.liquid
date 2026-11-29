@@ -64,6 +64,19 @@
       <div class="drawer-menu__all-links" data-depth="0" data-all-links data-in-initial-position="true">
         <div class="drawer-menu__contents" data-scroll-lock-ignore>
           <div class="drawer-menu__main" data-main role="navigation">
+            <form action="{{ routes.search_url }}"
+      method="get"
+      class="oligarch-menu-search"
+      role="search">
+  <input type="hidden" name="type" value="product">
+  <input type="search"
+         name="q"
+         aria-label="חיפוש בשמים"
+         placeholder="חפשו את הניחוח שלכם">
+  <button type="submit" aria-label="חיפוש">
+    {% render 'icon', icon: 'header-search' %}
+  </button>
+</form>
             <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
               <ul class="drawer-menu__primary-links" data-depth="0" data-primary-container="true">
                 {% render 'drawer-menu-list',
