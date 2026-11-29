@@ -112,7 +112,7 @@
                     </svg>
                   </span>
                 {%- endunless -%}
-                <span class="aroma-sub-item">{{ note_clean }}</span>
+                <span class="aroma-sub-item">{% render 'oligarch-note-he', note: note_clean %}</span>
               {%- endif -%}
             {%- endfor -%}
           </div>
