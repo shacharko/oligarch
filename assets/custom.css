@@ -1158,3 +1158,64 @@ body.template-collection .oligarch-desc {
 .mobile-filters__button:active {
   background: #EAEAEA !important;
 }
+
+/* OLIGARCH - LUXURY FILTER MENU */
+
+/* כותרות קטגוריות */
+.filter-drawer .filter-drawer__group-toggle {
+  background: #F5F5F5 !important;
+  border-radius: 10px !important;
+  padding: 13px 15px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+/* רווח בין הקטגוריות */
+.filter-drawer .filter-drawer__group {
+  border: none !important;
+  margin-bottom: 10px !important;
+  padding-top: 0 !important;
+}
+
+/* אפשרויות הסינון */
+.filter-drawer .filter-item__content-inner {
+  gap: 8px !important;
+  padding: 5px 8px !important;
+  border-radius: 6px !important;
+}
+
+.filter-drawer .filter-item__label {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+
+/* תיבות סימון מעוגלות */
+.filter-drawer .filter-item__checkbox
++ .filter-item__content-inner .filter-input__input {
+  border-radius: 5px !important;
+  border: 1px solid #BBBBBB !important;
+}
+
+/* סימון פעיל */
+.filter-drawer .filter-item__checkbox:checked
++ .filter-item__content-inner .filter-input__input {
+  background: #000000 !important;
+  border-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+/* מספר התוצאות */
+.filter-drawer .filter-item__count {
+  color: #888888 !important;
+  font-size: 12px !important;
+}
+
+/* כפתור ביצוע */
+.filter-drawer .filter-drawer__button-apply {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  min-height: 48px !important;
+}
