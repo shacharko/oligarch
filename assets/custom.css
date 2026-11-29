@@ -1393,3 +1393,26 @@ body.template-cart button[name="checkout"] {
   border-color: #DDDDDD !important;
   border-width: 1px !important;
 }
+
+/* OLIGARCH - CART SAVINGS */
+
+.oligarch-cart-savings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: rtl;
+  background: #FFF5F5;
+  border: 1px solid #F2D5D5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: #D21404 !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.oligarch-cart-savings strong {
+  color: #D21404 !important;
+  font-size: 16px;
+  direction: ltr;
+}
