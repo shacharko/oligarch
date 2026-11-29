@@ -1113,3 +1113,16 @@ body.template-collection .image-hero__image-container {
 body.template-collection .image-hero img {
   border-radius: 14px !important;
 }
+
+/* OLIGARCH - COLLECTION DESCRIPTION SPACING */
+
+body.template-collection
+[data-section-type="custom-liquid"]:has(.oligarch-desc) {
+  padding-top: 0 !important;
+  padding-bottom: 15px !important;
+}
+
+body.template-collection .oligarch-desc {
+  margin-top: 5px !important;
+  margin-bottom: 15px !important;
+}
