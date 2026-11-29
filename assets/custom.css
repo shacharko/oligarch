@@ -1126,3 +1126,13 @@ body.template-collection .oligarch-desc {
   margin-top: 5px !important;
   margin-bottom: 15px !important;
 }
+
+body.template-collection
+.shopify-section:has(.oligarch-desc) {
+  padding-top: 0 !important;
+  margin-top: -20px !important;
+}
+
+body.template-collection .oligarch-desc {
+  margin-top: 0 !important;
+}
