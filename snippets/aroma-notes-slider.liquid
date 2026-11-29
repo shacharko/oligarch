@@ -15,6 +15,11 @@
   | replace: ']', ''
   | replace: '"', ''
   | replace: ', ', ','
+  | newline_to_br
+| replace: '<br />', ','
+| replace: '<br/>', ','
+| replace: '<br>', ','
+| strip_newlines
   | strip
 -%}
 {%- if clean_head != '' -%}
