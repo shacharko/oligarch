@@ -1096,16 +1096,20 @@ body.template-index button:not(.shopify-payment-button__button) {
 
 /* OLIGARCH - ROUNDED COLLECTION BANNERS */
 
-body:has([data-section-type="collection-product-grid"])
-.image-hero {
+body.template-collection .image-hero {
   width: calc(100% - 20px) !important;
   margin: 10px auto !important;
+  max-width: 100% !important;
   border-radius: 14px !important;
   overflow: hidden !important;
 }
 
-body:has([data-section-type="collection-product-grid"])
-.image-hero__inner {
+body.template-collection .image-hero__inner,
+body.template-collection .image-hero__image-container {
   border-radius: 14px !important;
   overflow: hidden !important;
+}
+
+body.template-collection .image-hero img {
+  border-radius: 14px !important;
 }
