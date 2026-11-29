@@ -53,12 +53,6 @@
 {%- else -%}
   {%- assign middle_notes_list = '' | split: ',' -%}
 {%- endif -%}
-
-| newline_to_br
-| replace: '<br />', ','
-| replace: '<br/>', ','
-| replace: '<br>', ','
-| strip_newlines
 {%- assign clean_base = base_notes_plural_original
   | replace: '[', ''
   | replace: ']', ''
