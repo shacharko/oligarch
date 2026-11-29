@@ -82,7 +82,16 @@
       {%- endif -%}
 
       <div class="aroma-col">
-        <div class="aroma-label">{{ label }}</div>
+        <div class="aroma-label">
+  {% case label %}
+    {% when 'Head Notes' %}
+      תווי פסגה
+    {% when 'Heart Notes' %}
+      תווי ביניים
+    {% when 'Base Notes' %}
+      תווי בסיס
+  {% endcase %}
+</div>
 
         {%- if main != blank -%}
           <div class="aroma-main">
