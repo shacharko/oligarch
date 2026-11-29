@@ -324,7 +324,7 @@
         "show_featured_media_first": true,
         "gallery_style": "thumbnails",
         "gallery_style_mobile": "carousel",
-        "gallery_size": "medium",
+        "gallery_size": "small",
         "gallery_overflow": "never",
         "enable_video_looping": true,
         "enable_product_lightbox": true,
