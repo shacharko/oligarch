@@ -1063,3 +1063,18 @@ body.template-index button:not(.shopify-payment-button__button) {
   min-height: 0 !important;
   box-shadow: none !important;
 }
+
+/* OLIGARCH - UNIFORM BADGE SIZE */
+
+.product-badge[data-handle="new"],
+.product-badge.product-badge--sale {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 3px 10px !important;
+  border-radius: 7px !important;
+  line-height: 1.4 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: auto !important;
+  box-shadow: none !important;
+}
