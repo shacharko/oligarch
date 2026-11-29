@@ -21,7 +21,7 @@
   {%- if clean_head contains ',' -%}
     {%- assign head_notes_list = clean_head | split: ',' -%}
   {%- else -%}
-    {%- assign head_notes_list = clean_head | split: ' ' -%}
+    {%- assign head_notes_list = clean_head | split: ',' -%}
   {%- endif -%}
 {%- else -%}
   {%- assign head_notes_list = '' | split: ',' -%}
@@ -38,7 +38,7 @@
   {%- if clean_middle contains ',' -%}
     {%- assign middle_notes_list = clean_middle | split: ',' -%}
   {%- else -%}
-    {%- assign middle_notes_list = clean_middle | split: ' ' -%}
+    {%- assign middle_notes_list = clean_middle | split: ',' -%}
   {%- endif -%}
 {%- else -%}
   {%- assign middle_notes_list = '' | split: ',' -%}
