@@ -1136,3 +1136,25 @@ body.template-collection
 body.template-collection .oligarch-desc {
   margin-top: 0 !important;
 }
+
+/* OLIGARCH - FILTER BUTTON */
+
+.mobile-filters__button {
+  background: #F6F6F6 !important;
+  color: #111111 !important;
+  border: 1px solid #111111 !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  min-height: 46px !important;
+  padding: 10px 16px !important;
+  gap: 8px !important;
+}
+
+.mobile-filters__button .icon {
+  margin: 0 !important;
+}
+
+.mobile-filters__button:active {
+  background: #EAEAEA !important;
+}
