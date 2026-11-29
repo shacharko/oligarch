@@ -1623,25 +1623,6 @@ body.template-cart button[name="checkout"] {
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M3 9l2-6h14l2 6M4 10v11h16V10M9 21v-7h6v7M3 9h18'/%3E%3C/svg%3E");
 }
 
-/* OLIGARCH - MENU SCROLL FIX */
-
-.drawer-menu__contents {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  padding-bottom: 15px !important;
-  overscroll-behavior-y: contain;
-}
-
-.drawer-menu__secondary-links {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-.drawer-menu__main {
-  padding-bottom: 0 !important;
-  min-height: 0 !important;
-}
-
 /* OLIGARCH - CENTER SOCIAL ICONS */
 
 .drawer-menu__secondary-links {
