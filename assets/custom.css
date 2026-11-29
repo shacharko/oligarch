@@ -1078,3 +1078,18 @@ body.template-index button:not(.shopify-payment-button__button) {
   width: auto !important;
   box-shadow: none !important;
 }
+
+/* OLIGARCH - ROUNDED HOME BANNER */
+
+.image-hero[data-section-id$="__image_hero_UiqdNR"] {
+  width: calc(100% - 20px) !important;
+  margin: 10px auto !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+.image-hero[data-section-id$="__image_hero_UiqdNR"] 
+.image-hero__inner {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
