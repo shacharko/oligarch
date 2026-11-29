@@ -933,3 +933,44 @@ body.template-index button:not(.shopify-payment-button__button) {
   content: "★ " !important;
   color: #fff !important;
 }
+/* OLIGARCH - DESKTOP NAVIGATION */
+
+@media screen and (min-width: 1200px) {
+
+  .header__links-primary > ul > li > [data-link] {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #111111 !important;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+    transition: color 0.25s ease;
+  }
+
+  .header__links-primary > ul > li {
+    margin: 0 10px !important;
+  }
+
+  .header__links-primary > ul {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .header__row-desktop.lower {
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+    min-height: 55px;
+  }
+
+  .header__links-primary > ul > li > [data-link]:hover {
+    color: #777777 !important;
+  }
+
+  .header__links-primary .header__links-icon {
+    margin-inline-start: 5px !important;
+  }
+
+  .header__links-primary .featured-link {
+    color: #c00000 !important;
+  }
+
+}
