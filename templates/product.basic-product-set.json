@@ -126,7 +126,7 @@
           "settings": {}
         },
         "swish_formerly_wishlist_king_wishlist_button_block_7fgk6": {
-          "type": "shopify://apps/swish-wishlist-king/blocks/wishlist-button-block/194f5011-a43c-4b22-b12e-eaf20dc4506a",
+          "type": "shopify://apps/swish/blocks/wishlist-button-block/194f5011-a43c-4b22-b12e-eaf20dc4506a",
           "disabled": true,
           "settings": {
             "button_style": "solid_accent_2",
@@ -328,7 +328,7 @@
         "show_navigation_buttons": false,
         "show_featured_media_first": true,
         "gallery_style": "thumbnails",
-        "gallery_style_mobile": "thumbnails",
+        "gallery_style_mobile": "carousel",
         "gallery_size": "large",
         "gallery_overflow": "2",
         "enable_video_looping": true,
