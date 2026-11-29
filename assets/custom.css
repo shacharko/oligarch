@@ -1450,3 +1450,67 @@ body.template-cart button[name="checkout"] {
   font-size: 18px;
   font-weight: 500;
 }
+
+/* OLIGARCH - PREMIUM MOBILE NAVIGATION */
+
+.drawer-menu__primary-links > .drawer-menu__item {
+  border: 1px solid #DDDDDD !important;
+  border-radius: 10px !important;
+  margin: 0 15px 8px !important;
+  background: #FFFFFF;
+}
+
+.drawer-menu__primary-links > .drawer-menu__item > .drawer-menu__link {
+  min-height: 58px !important;
+  padding: 8px 12px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  box-sizing: border-box;
+}
+
+.drawer-menu__link-title {
+  gap: 12px !important;
+}
+
+.drawer-menu__link-thumbnail {
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  border: 1px solid #EEEEEE;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.drawer-menu__link-thumbnail img {
+  object-fit: contain !important;
+}
+
+.drawer-menu__link .icon-chevron {
+  width: 12px !important;
+  height: 12px !important;
+  color: #777777;
+}
+
+/* OLIGARCH - MOBILE ACCOUNT BUTTON */
+
+.drawer-menu__item--account-item {
+  border: 1px solid #111111 !important;
+  border-radius: 9px !important;
+  background: #FFFFFF !important;
+  padding: 4px 10px !important;
+  margin: 15px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.drawer-menu__item--account-item .drawer-menu__link {
+  min-width: 0 !important;
+  min-height: 36px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  width: auto !important;
+  color: #111111 !important;
+}
