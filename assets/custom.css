@@ -1622,3 +1622,55 @@ body.template-cart button[name="checkout"] {
   height: 24px;
   background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M3 9l2-6h14l2 6M4 10v11h16V10M9 21v-7h6v7M3 9h18'/%3E%3C/svg%3E");
 }
+
+/* OLIGARCH - MENU SCROLL FIX */
+
+.drawer-menu__contents {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding-bottom: 15px !important;
+  overscroll-behavior-y: contain;
+}
+
+.drawer-menu__secondary-links {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.drawer-menu__main {
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
+
+/* OLIGARCH - CENTER SOCIAL ICONS */
+
+.drawer-menu__secondary-links {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.drawer-menu__item--social-icons {
+  order: -1 !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin: 12px 15px !important;
+  padding: 8px 0 !important;
+}
+
+.drawer-menu__item--social-icons .social-icons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+
+.drawer-menu__item--social-icons .icon {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.drawer-menu__item--account-item {
+  margin: 8px 15px 10px !important;
+}
