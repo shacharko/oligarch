@@ -719,7 +719,89 @@ body.template-index button:not(.shopify-payment-button__button) {
   font-size: 11px !important;
 }
 
+/* Oligarch - Grey Product Blocks */
 
+/* רקע אפור ומסגרות */
+.bv-inner,
+.bvk-inner,
+.whats-inside__box,
+.db-badge {
+  background: #f5f5f5 !important;
+  border-color: #d5d5d5 !important;
+  color: #111111 !important;
+}
+
+/* קווי הפרדה */
+.bv-top,
+.bv-top-left,
+.bv-feature,
+.bvk-top,
+.bvk-top-left,
+.bvk-feature,
+.whats-inside__item,
+.whats-inside__more {
+  border-color: #d5d5d5 !important;
+}
+
+/* כיתובים בשחור */
+.bv-main-title,
+.bv-ref-line,
+.bv-ref-price,
+.bv-ref-price-full,
+.bv-price-label,
+.bv-bullet,
+.bv-feature,
+.bvk-main-title,
+.bvk-description,
+.bvk-size-line,
+.bvk-only-label,
+.bvk-bullet-text,
+.bvk-bullet-text strong,
+.bvk-feature,
+.whats-inside__label,
+.whats-inside__vendor,
+.whats-inside__title,
+.whats-inside__more {
+  color: #111111 !important;
+}
+
+/* אייקונים ירוקים */
+.bv-bullet-icon,
+.bv-check-icon,
+.bv-travel-icon,
+.bvk-check,
+.bvk-trust-icon {
+  color: #18743b !important;
+}
+
+.bv-spray-img {
+  filter: brightness(0) saturate(100%)
+  invert(30%) sepia(80%) saturate(700%)
+  hue-rotate(100deg) !important;
+  opacity: 1 !important;
+}
+
+/* תג הערך המשתלם ביותר */
+.bv-badge,
+.bvk-badge {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+
+/* מחיר והטבות באדום */
+.bv-current-price,
+.bvk-current-price,
+.bv-savings-text,
+.db-text,
+.db-icon {
+  color: #cc0000 !important;
+}
+
+/* תג חיסכון */
+.bvk-save-badge {
+  background: #cc0000 !important;
+  color: #ffffff !important;
+}
 
 
 
