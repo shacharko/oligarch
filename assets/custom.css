@@ -973,4 +973,76 @@ body.template-index button:not(.shopify-payment-button__button) {
     color: #c00000 !important;
   }
 
+}/* OLIGARCH - BRAND COLLECTIONS */
+
+.list-collections .list-collections__grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.list-collections .collection-item {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  padding: 12px 8px;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.list-collections .collection-item__image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  overflow: hidden;
+}
+
+.list-collections .collection-item__image {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.list-collections .collection-item__image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.list-collections .collection-item__label {
+  text-align: center !important;
+  padding: 8px 0 0 !important;
+  margin-top: auto;
+}
+
+.list-collections .collection-item__title,
+.list-collections .collection-item__title a {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  color: #111111 !important;
+}
+
+@media screen and (min-width: 1000px) {
+  .list-collections .list-collections__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  .list-collections .collection-item {
+    padding: 20px 15px;
+  }
+
+  .list-collections .collection-item__title,
+  .list-collections .collection-item__title a {
+    font-size: 15px !important;
+  }
+
+  .list-collections .collection-item:hover {
+    border-color: #000000;
+  }
 }
