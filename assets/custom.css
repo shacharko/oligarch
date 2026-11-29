@@ -851,8 +851,66 @@ body.template-index button:not(.shopify-payment-button__button) {
   text-decoration: line-through;
 }
 
+/* Oligarch - Authenticity */
 
+.ab-inner {
+  --ab-color: #b31217 !important;
+  justify-content: center !important;
+}
 
+.ab-text {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
 
+.ab-icon {
+  width: 20px !important;
+  height: 20px !important;
+}
 
+/* Oligarch - Premium Trust Bar */
+
+.trust-bar {
+  gap: 6px !important;
+}
+
+.trust-bar-item {
+  background: #f5f5f5 !important;
+  border: 1px solid #dddddd !important;
+  border-radius: 10px !important;
+  flex-direction: column !important;
+  text-align: center !important;
+  padding: 12px 4px !important;
+  color: #111111 !important;
+  gap: 7px !important;
+}
+
+.trust-bar-item strong {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.trust-bar-emoji {
+  font-size: 22px !important;
+  filter: grayscale(1) brightness(0.5)
+  sepia(1) saturate(5) hue-rotate(85deg);
+}
+/* Oligarch - Premium Aroma Notes */
+
+.aroma-notes .aroma-img {
+  width: 95px !important;
+  max-width: 100% !important;
+  height: 75px !important;
+  border-radius: 12px !important;
+  border: 1px solid #dddddd !important;
+  object-fit: cover !important;
+  margin-bottom: 8px !important;
+}
+
+.aroma-strip__img {
+  border-radius: 12px !important;
+  object-fit: cover !important;
+}
 
