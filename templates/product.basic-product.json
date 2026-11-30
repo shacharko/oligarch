@@ -83,6 +83,14 @@
             "custom_liquid": "{% render 'aroma-notes-slider' %}"
           }
         },
+        "authenticity_badge_block": {
+          "type": "authenticity_badge",
+          "settings": {
+            "show_for_sizes": "2ml,5ml,10ml",
+            "badge_text": "100% מקורי – נמזג ידנית ישירות מהבקבוק המקורי",
+            "badge_color": "#c8860a"
+          }
+        },
         "quantity_selector": {
           "type": "quantity_selector",
           "settings": {
@@ -96,12 +104,17 @@
             "custom_liquid": "{% render 'gift-wrap-checkbox' %}"
           }
         },
-        "authenticity_badge_block": {
-          "type": "authenticity_badge",
+        "share": {
+          "type": "share",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
           "settings": {
-            "show_for_sizes": "2ml,5ml,10ml",
-            "badge_text": "100% מקורי – נמזג ידנית ישירות מהבקבוק המקורי",
-            "badge_color": "#c8860a"
+            "show_dynamic_checkout": true,
+            "enable_sticky_atc_bar_desktop": true,
+            "enable_sticky_atc_bar_mobile": true,
+            "divider_width": "shadow--small"
           }
         },
         "inventory_counter_nnj7H": {
@@ -114,19 +127,6 @@
             "show_status_bar": false,
             "show_untracked_quantity": false
           }
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "enable_sticky_atc_bar_desktop": true,
-            "enable_sticky_atc_bar_mobile": true,
-            "divider_width": "shadow--small"
-          }
-        },
-        "share": {
-          "type": "share",
-          "settings": {}
         },
         "tolstoy_shoppable_video_quiz_stories_block_pxCG4": {
           "type": "shopify://apps/tolstoy/blocks/stories-block/06fa8282-42ff-403e-b67c-1936776aed11",
@@ -297,12 +297,12 @@
         "best_value_block",
         "custom_liquid_mtRWPW",
         "custom_liquid_br664t",
+        "authenticity_badge_block",
         "quantity_selector",
         "custom_liquid_aQhpT",
-        "authenticity_badge_block",
-        "inventory_counter_nnj7H",
-        "buy_buttons",
         "share",
+        "buy_buttons",
+        "inventory_counter_nnj7H",
         "tolstoy_shoppable_video_quiz_stories_block_pxCG4",
         "judge_me_reviews_review_snippet_widget_VnGUy7",
         "swish_formerly_wishlist_king_wishlist_button_block_7fgk6",
