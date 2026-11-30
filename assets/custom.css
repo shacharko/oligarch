@@ -1745,3 +1745,92 @@ body.template-cart button[name="checkout"] {
     line-height: 1.5;
   }
 }
+
+
+/* OLIGARCH - Luxury Product Accordion */
+
+.product__primary .accordion {
+  border-color: #e5e2dc !important;
+}
+
+.product__primary .accordion__label {
+  padding: 17px 0 !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+}
+
+.product__primary .accordion__label h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #252525;
+  margin: 0;
+}
+
+/* Elegant arrows */
+
+.product__primary .accordion__label-icons svg {
+  display: none !important;
+}
+
+.product__primary .accordion__label-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.product__primary .accordion__label-icons::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.4px solid #555;
+  border-bottom: 1.4px solid #555;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.product__primary
+.accordion__label[aria-expanded="true"]
+.accordion__label-icons::after {
+  transform: rotate(225deg);
+}
+
+/* Description text */
+
+html[dir="rtl"] .product__primary .accordion__content,
+html[dir="rtl"] .product__primary .accordion__content p {
+  text-align: right !important;
+  direction: rtl;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #494949;
+  font-weight: 400;
+}
+
+.product__primary .accordion__content {
+  padding-bottom: 22px;
+}
+
+.product__primary .accordion__content p {
+  margin-bottom: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .product__primary .accordion__label {
+    padding: 15px 0 !important;
+  }
+
+  .product__primary .accordion__label h3 {
+    font-size: 15px;
+  }
+
+  html[dir="rtl"] .product__primary .accordion__content,
+  html[dir="rtl"] .product__primary .accordion__content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
