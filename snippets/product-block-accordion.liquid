@@ -48,7 +48,19 @@
           endif
         -%}
         <{{ heading_tag }} class="{{ label_font }} {{ label_font_size }}">
-          {{ heading }}
+          {%- assign clean_heading = heading | strip -%}
+{%- case clean_heading -%}
+  {%- when 'תיאור' -%}
+    אודות הבושם
+  {%- when 'משפחות ריח' -%}
+    פרופיל הניחוח
+  {%- when 'זמני שילוח' -%}
+    משלוחים ואספקה
+  {%- when 'אודות המותג' -%}
+    בית הבישום
+  {%- else -%}
+    {{ heading }}
+{%- endcase -%}
         </{{ heading_tag }}>
         <div class="accordion__label-icons">
           {% render 'icon', icon: 'plus' %}
