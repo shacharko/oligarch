@@ -1935,3 +1935,76 @@ html[dir="rtl"] .product__primary .accordion__content p {
     font-size: 12px;
   }
 }
+
+
+/* OLIGARCH - Luxury Desktop Gallery */
+
+@media screen and (min-width: 960px) {
+
+  .product__media-container.above-mobile[data-gallery-style="thumbnails"] {
+    gap: 18px !important;
+  }
+
+  /* Main product image */
+
+  .product__media-container.above-mobile
+  .product__media-item[data-media-type="image"] {
+    background: #f5f5f5;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .product__media-container.above-mobile
+  .product__media-item[data-media-type="image"] img {
+    mix-blend-mode: multiply;
+    object-fit: contain !important;
+  }
+
+  /* Right-side thumbnails */
+
+  .product__media-container.above-mobile
+  .product-thumbnails {
+    width: 85px !important;
+    flex-shrink: 0;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__items {
+    width: 85px !important;
+    gap: 10px !important;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__item-link {
+    width: 100%;
+    background: #f5f5f5;
+    border: 1px solid #e2e2e2;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+
+  /* Selected thumbnail */
+
+  .product__media-container.above-mobile
+  .product-thumbnails__item-link.active {
+    border-color: #171717;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__item-link.active::after {
+    border-radius: 7px;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__item-link:hover {
+    border-color: #777777;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__item-image img {
+    object-fit: contain !important;
+    mix-blend-mode: multiply;
+  }
+}
