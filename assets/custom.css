@@ -1834,3 +1834,64 @@ html[dir="rtl"] .product__primary .accordion__content p {
     line-height: 1.8;
   }
 }
+
+
+/* OLIGARCH - Premium Trust Grid */
+
+.product__primary .product__callouts-items {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 12px;
+  background: #f7f6f3;
+  border: none !important;
+  border-radius: 12px;
+  padding: 24px 12px !important;
+}
+
+.product__primary .product__callouts-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center !important;
+  gap: 8px;
+  border: none !important;
+  padding: 8px 4px !important;
+  margin: 0 !important;
+}
+
+.product__primary .product__callouts-item-icon {
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  color: #333333;
+}
+
+.product__primary .product__callouts-item-text,
+.product__primary .product__callouts-item-text p,
+.product__primary .product__callouts-item-text strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center !important;
+  color: #333333;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .product__primary .product__callouts-items {
+    gap: 14px 8px;
+    padding: 18px 8px !important;
+  }
+
+  .product__primary .product__callouts-item-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .product__primary .product__callouts-item-text,
+  .product__primary .product__callouts-item-text p,
+  .product__primary .product__callouts-item-text strong {
+    font-size: 12px;
+  }
+}
