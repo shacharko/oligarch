@@ -191,6 +191,245 @@
   });
 </script>
 
+<style>
+/* OLIGARCH - Purchase Options Row */
+
+.oligarch-purchase-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  direction: rtl;
+  width: 100%;
+  margin: 18px 0;
+  padding: 12px 0;
+  color: #252525;
+}
+
+.oligarch-purchase-options > * {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+}
+
+.oligarch-purchase-options > * + * {
+  border-inline-start: 1px solid #e4e4e4;
+}
+
+/* Quantity */
+
+.product__primary .oligarch-purchase-options
+.product__controls-group-quantity {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.oligarch-purchase-options .product__label-wrapper {
+  margin: 0 !important;
+}
+
+.oligarch-purchase-options .product__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.product__primary .oligarch-purchase-options
+.quantity-input {
+  display: flex;
+  width: 105px;
+  max-width: 100%;
+  height: 36px;
+  border: 1px solid #d8d8d8;
+  border-radius: 30px;
+  background: #fff;
+}
+
+.oligarch-purchase-options .quantity-input__button {
+  flex: 0 0 30%;
+  min-width: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+.oligarch-purchase-options .quantity-input__input {
+  flex: 1;
+  width: 40%;
+  min-width: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* Gift wrapping */
+
+.product__primary .oligarch-purchase-options
+.product__controls-group--checkbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.product__primary .oligarch-purchase-options
+.gw-checkbox {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 7px 5px;
+}
+
+/* Gift icon */
+
+.oligarch-purchase-options .gw-checkbox::before {
+  content: "";
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 23px;
+  height: 23px;
+  background: center / contain no-repeat
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23252525' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M5 12v9h14v-9M12 8v13M12 8H7a2.5 2.5 0 1 1 2.5-2.5L12 8Zm0 0h5a2.5 2.5 0 1 0-2.5-2.5L12 8Z'/%3E%3C/svg%3E");
+}
+
+.oligarch-purchase-options .gw-checkbox__input {
+  width: 15px;
+  height: 15px;
+  accent-color: #252525;
+}
+
+.oligarch-purchase-options .gw-checkbox__label {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Share */
+
+.oligarch-purchase-options .product-block-social-share {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product__primary .oligarch-purchase-options
+.social-share__button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 4px !important;
+  font-size: 13px;
+  color: #252525;
+  background: transparent !important;
+  border: none;
+}
+
+.oligarch-purchase-options .social-share__button svg {
+  width: 23px;
+  height: 23px;
+  margin: 0 !important;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .oligarch-purchase-options {
+    margin: 14px 0;
+    padding: 8px 0;
+  }
+
+  .oligarch-purchase-options > * {
+    padding: 0 5px !important;
+  }
+
+  .oligarch-purchase-options .gw-checkbox__label,
+  .oligarch-purchase-options .product__label,
+  .oligarch-purchase-options .social-share__button {
+    font-size: 12px;
+  }
+
+  .product__primary .oligarch-purchase-options
+  .quantity-input {
+    width: 94px;
+    height: 34px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  function arrangePurchaseOptions() {
+    document.querySelectorAll(
+      '.product__primary .product__meta'
+    ).forEach(function (container) {
+
+      if (container.querySelector(
+        '.oligarch-purchase-options'
+      )) return;
+
+      const quantity = container.querySelector(
+        '.product__controls-group-quantity'
+      );
+
+      const giftInput = container.querySelector(
+        '.gw-checkbox'
+      );
+
+      const share = container.querySelector(
+        '.product-block-social-share'
+      );
+
+      if (!quantity || !giftInput || !share) return;
+
+      const gift = giftInput.closest(
+        '.product-block-custom-liquid'
+      );
+
+      if (!gift) return;
+
+      const parent = quantity.parentElement;
+
+      if (
+        gift.parentElement !== parent ||
+        share.parentElement !== parent
+      ) return;
+
+      if (
+        quantity.nextElementSibling !== gift ||
+        gift.nextElementSibling !== share
+      ) return;
+
+      const row = document.createElement('div');
+      row.className = 'oligarch-purchase-options';
+
+      parent.insertBefore(row, quantity);
+
+      row.appendChild(quantity);
+      row.appendChild(gift);
+      row.appendChild(share);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', arrangePurchaseOptions
+    );
+  } else {
+    arrangePurchaseOptions();
+  }
+
+  document.addEventListener(
+    'shopify:section:load', arrangePurchaseOptions
+  );
+})();
+</script>
+
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
     rel="preload"
