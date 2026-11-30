@@ -1681,3 +1681,67 @@ body.template-cart button[name="checkout"] {
   padding-bottom: 0 !important;
   margin-bottom: 0 !important;
 }
+
+
+/* OLIGARCH - Fragrance Notes Redesign */
+
+.aroma-notes .aroma-col {
+  min-width: 0;
+}
+
+/* Remove drop icons */
+.aroma-notes .aroma-sep-icon {
+  display: none !important;
+}
+
+/* Secondary notes list */
+.aroma-notes .aroma-sub {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 12px 8px;
+  background: #f6f5f2;
+  border-radius: 10px;
+}
+
+/* Individual note */
+.aroma-notes .aroma-sub-item {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #555555;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+
+  .aroma-notes .aroma-grid {
+    column-gap: 10px;
+  }
+
+  .aroma-notes .aroma-sub {
+    padding: 10px 5px;
+    gap: 5px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .aroma-notes .aroma-sub-item {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
