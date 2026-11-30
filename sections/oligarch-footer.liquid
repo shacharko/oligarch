@@ -1,0 +1,238 @@
+{% comment %} Oligarch responsive footer. Install as sections/oligarch-footer.liquid. {% endcomment %}
+<footer class="of" id="of-{{ section.id }}" dir="rtl" lang="he">
+ <div class="of-inner">
+  <div class="of-brand">
+   <a href="{{ routes.root_url }}" aria-label="אוליגרך – דף הבית">
+    {% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 720 | image_tag: class: 'of-logo', alt: 'Oligarch Niche Perfumery', loading: 'lazy' }}{% else %}<span class="of-wordmark">oligarch<small>NICHE PERFUMERY</small></span>{% endif %}
+   </a><p>{{ section.settings.tagline | escape }}</p>
+  </div>
+  <div class="of-main">
+   <nav class="of-nav" aria-label="קישורי תחתית האתר">
+<div class="of-group"><button type="button" class="of-toggle" aria-expanded="true" aria-controls="of-0-{{ section.id }}">ניווט באתר<span aria-hidden="true"></span></button><ul id="of-0-{{ section.id }}">
+<li><a href="{{ section.settings.link_0_0 | default: '/search' | escape }}">חיפוש</a></li>
+</ul></div>
+<div class="of-group"><button type="button" class="of-toggle" aria-expanded="true" aria-controls="of-1-{{ section.id }}">אודות אוליגרך<span aria-hidden="true"></span></button><ul id="of-1-{{ section.id }}">
+<li><a href="{{ section.settings.link_1_0 | default: '/pages/about-us' | escape }}">אודות</a></li>
+<li><a href="{{ section.settings.link_1_1 | default: 'https://waze.com/ul/hsv8y9c1f1' | escape }}">איפה אנחנו נמצאים</a></li>
+<li><a href="{{ section.settings.link_1_2 | default: '/pages/about-us' | escape }}">הבוטיק שלנו</a></li>
+</ul></div>
+<div class="of-group"><button type="button" class="of-toggle" aria-expanded="true" aria-controls="of-2-{{ section.id }}">שירות לקוחות<span aria-hidden="true"></span></button><ul id="of-2-{{ section.id }}">
+<li><a href="{{ section.settings.link_2_0 | default: '/pages/shipping_info' | escape }}">משלוחים</a></li>
+<li><a href="{{ section.settings.link_2_1 | default: '/pages/term-of-services' | escape }}">מדיניות החזרים</a></li>
+</ul></div>
+<div class="of-group"><button type="button" class="of-toggle" aria-expanded="true" aria-controls="of-3-{{ section.id }}">מידע ומדיניות<span aria-hidden="true"></span></button><ul id="of-3-{{ section.id }}">
+<li><a href="{{ section.settings.link_3_0 | default: '/pages/refund-policy' | escape }}">מדיניות פרטיות</a></li>
+<li><a href="{{ section.settings.link_3_1 | default: '/pages/term-of-servies' | escape }}">תנאי שימוש</a></li>
+<li><a href="{{ section.settings.link_3_2 | default: '/pages/accessibility' | escape }}">הצהרת נגישות</a></li>
+</ul></div>
+</nav>
+   <div class="of-club">
+    <p class="of-eyebrow" dir="ltr">OLIGARCH PRIVATE CLUB</p>
+    <h2>{{ section.settings.club_title | escape }}</h2><p>{{ section.settings.club_copy | escape }}</p>
+    {% if section.settings.newsletter_original != blank %}{{ section.settings.newsletter_original }}{% else %}
+    {% assign form_id = 'of-newsletter-' | append: section.id %}
+    {% form 'customer', id: form_id %}
+     <input type="hidden" name="contact[tags]" value="newsletter">
+     <div class="of-field"><label class="of-sr" for="of-email-{{ section.id }}">כתובת הדוא״ל שלך</label><input id="of-email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" placeholder="כתובת הדוא״ל שלך" required value="{{ form.email | escape }}"><button type="submit">הצטרפות <span aria-hidden="true">‹</span></button></div>
+     <div class="of-consent"><input type="checkbox" id="of-consent-{{ section.id }}" required><label for="of-consent-{{ section.id }}">אני מאשר/ת קבלת דואר פרסומי</label></div>
+     {% if form.posted_successfully? %}<p role="status">תודה שהצטרפתם למועדון!</p>{% endif %}{{ form.errors | default_errors }}
+    {% endform %}{% endif %}
+   </div>
+  </div>
+  <div class="of-social"><h2>עקבו אחרינו</h2><div class="of-icons" dir="rtl">
+  {% if section.settings.social_original != blank %}{{ section.settings.social_original }}{% else %}
+{% assign social_url = section.settings.facebook %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M14 21v-8h3l.5-3H14V8c0-1 .3-1.5 1.7-1.5H18V3.8a22 22 0 0 0-2.7-.3C12.5 3.5 11 5.2 11 8v2H8v3h3v8z"/></svg></a>{% endif %}
+{% assign social_url = section.settings.instagram %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>{% endif %}
+{% assign social_url = section.settings.tiktok %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4m4-8c1 4 3 5 6 5" stroke-width="3"/></svg></a>{% endif %}
+{% assign social_url = section.settings.whatsapp1 %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="WhatsApp 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1-4a9 9 0 1 1 4 4z"/><path d="M9 7c-3 3 4 10 7 7l-2-2-2 1-2-2 1-2z" fill="currentColor" stroke="none"/></svg></a>{% endif %}
+{% assign social_url = section.settings.youtube %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="m10 9 5 3-5 3z" fill="black" stroke="none"/></svg></a>{% endif %}
+{% assign social_url = section.settings.whatsapp2 %}{% if social_url != blank %}<a href="{{ social_url | escape }}" aria-label="WhatsApp 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1-4a9 9 0 1 1 4 4z"/><path d="M9 7c-3 3 4 10 7 7l-2-2-2 1-2-2 1-2z" fill="currentColor" stroke="none"/></svg></a>{% endif %}
+{% endif %}</div></div>
+  <div class="of-bottom"><div class="of-pay" dir="ltr" aria-label="אמצעי תשלום">
+  {% if section.settings.payment_original != blank %}{{ section.settings.payment_original }}{% elsif section.settings.payment_image != blank %}{{ section.settings.payment_image | image_url: width: 1000 | image_tag: alt: 'PayPal, American Express, Mastercard, Visa, Google Pay, Apple Pay, bit', loading: 'lazy' }}{% else %}
+    {% assign pay_types = 'paypal,american_express,master,visa,google_pay,apple_pay' | split: ',' %}
+    {% for type in pay_types %}{{ type | payment_type_svg_tag: class: 'of-pay-icon' }}{% endfor %}<span class="of-bit" aria-label="bit">bit<span>›</span></span>
+  {% endif %}</div><a class="of-credit" href="{{ section.settings.credit_url | default: 'https://yybranding.co.il' | escape }}">© {{ 'now' | date: '%Y' }}, {{ section.settings.credit | escape }}</a></div>
+ </div>
+</footer>
+<style>
+ #of-{{ section.id }}{background:#000;color:#fff;font-family:inherit;font-size:15px;line-height:1.6;text-align:right;box-sizing:border-box;isolation:isolate}
+ #of-{{ section.id }} *,#of-{{ section.id }} *:before,#of-{{ section.id }} *:after{box-sizing:border-box}
+ #of-{{ section.id }} a{color:inherit;text-decoration:none}#of-{{ section.id }} a:hover{text-decoration:underline}#of-{{ section.id }} :focus-visible{outline:2px solid #fff;outline-offset:4px}
+ #of-{{ section.id }} .of-inner{max-width:1440px;margin:auto;padding:40px 32px 22px}
+ #of-{{ section.id }} .of-brand{text-align:center;padding-bottom:28px;border-bottom:1px solid #444}
+ #of-{{ section.id }} .of-logo{width:{{ section.settings.logo_width }}px;max-width:80%;height:auto;display:block;margin:0 auto 12px}
+ #of-{{ section.id }} .of-wordmark{font-family:Georgia,serif;font-size:64px;line-height:1;display:inline-block}#of-{{ section.id }} .of-wordmark small{display:block;font:11px sans-serif;letter-spacing:2px;text-align:right}
+ #of-{{ section.id }} .of-brand p{font-size:19px;margin:12px 0 0;color:#eee}
+ #of-{{ section.id }} .of-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:36px;padding:32px 0;border-bottom:1px solid #444;align-items:start}
+ #of-{{ section.id }} .of-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ #of-{{ section.id }} .of-toggle{font:inherit;font-weight:700;color:#fff;background:none;border:0;padding:0 0 10px;display:block;text-align:right;width:100%;cursor:default}
+ #of-{{ section.id }} .of-toggle span{display:none}#of-{{ section.id }} .of-group ul{list-style:none;padding:0;margin:0;display:block}#of-{{ section.id }} .of-group li{margin:0 0 9px;padding:0;color:#ccc}
+ #of-{{ section.id }} .of-club{text-align:center;border-inline-start:1px solid #444;padding-inline-start:28px;min-width:0}
+ #of-{{ section.id }} h2{color:#fff;font:inherit;font-weight:700;font-size:23px;line-height:1.35;margin:0 0 8px}#of-{{ section.id }} .of-club p{margin:0 0 13px;color:#ddd}#of-{{ section.id }} .of-eyebrow{font-size:11px;letter-spacing:2px}
+ #of-{{ section.id }} .of-field{display:flex;border:1px solid #bbb;border-radius:4px;overflow:hidden;min-height:46px}#of-{{ section.id }} .of-field input{font:inherit;color:#fff;background:#000;border:0;min-width:0;flex:1;padding:10px;text-align:right;margin:0;box-shadow:none}#of-{{ section.id }} .of-field input::placeholder{color:#bbb}#of-{{ section.id }} .of-field button{background:#fff;color:#000;border:0;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer;white-space:nowrap}#of-{{ section.id }} .of-field :focus-visible{outline-offset:-3px;outline-color:#888}
+ #of-{{ section.id }} .of-consent{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;margin-top:10px;color:#ddd}#of-{{ section.id }} .of-consent input{accent-color:#fff;margin:0;width:16px;height:16px}
+ #of-{{ section.id }} .of-social{text-align:center;padding:22px 0;border-bottom:1px solid #444}#of-{{ section.id }} .of-social h2{font-size:16px}#of-{{ section.id }} .of-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}#of-{{ section.id }} .of-icons a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px}#of-{{ section.id }} .of-icons svg{width:25px;height:25px}
+ #of-{{ section.id }} .of-bottom{display:flex;align-items:center;justify-content:center;gap:26px;padding-top:20px;flex-wrap:wrap}#of-{{ section.id }} .of-pay{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%}#of-{{ section.id }} .of-pay svg{width:45px;height:29px;display:block}#of-{{ section.id }} .of-pay img{max-width:100%;height:auto;width:420px}#of-{{ section.id }} .of-bit{font-size:25px;font-weight:700;line-height:1}#of-{{ section.id }} .of-bit span{color:#e92b50}#of-{{ section.id }} .of-credit{font-size:12px;color:#bbb;white-space:nowrap}
+ #of-{{ section.id }} .of-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ @media(max-width:900px){#of-{{ section.id }} .of-inner{padding:28px 20px 26px}#of-{{ section.id }} .of-main{display:flex;flex-direction:column;gap:22px;padding:24px 0}#of-{{ section.id }} .of-club{order:-1;width:100%;border:0;padding:0 0 24px;border-bottom:1px solid #444}#of-{{ section.id }} .of-nav{display:block;width:100%}#of-{{ section.id }} .of-group{border-bottom:1px solid #444}#of-{{ section.id }} .of-group:last-child{border:0}#of-{{ section.id }} .of-toggle{display:flex;justify-content:space-between;align-items:center;padding:13px 0;min-height:46px;cursor:pointer}#of-{{ section.id }} .of-toggle span{display:block;font-size:23px;font-weight:400;line-height:1}#of-{{ section.id }} .of-toggle span:before{content:'−'}#of-{{ section.id }} .of-toggle[aria-expanded=false] span:before{content:'+'}#of-{{ section.id }} .of-group ul{padding:0 0 8px}#of-{{ section.id }} .of-group ul[hidden]{display:none}#of-{{ section.id }} .of-bottom{flex-direction:column;gap:13px}#of-{{ section.id }} .of-brand p{font-size:16px}#of-{{ section.id }} h2{font-size:21px}#of-{{ section.id }} .of-icons{gap:5px}#of-{{ section.id }} .of-pay{gap:5px}}
+</style>
+<script>
+(function(){var root=document.getElementById('of-{{ section.id }}');if(!root||root.dataset.ready)return;root.dataset.ready='1';var mq=window.matchMedia('(max-width:900px)');var buttons=root.querySelectorAll('.of-toggle');function set(b,open){b.setAttribute('aria-expanded',String(open));document.getElementById(b.getAttribute('aria-controls')).hidden=!open;}function sync(){buttons.forEach(function(b){set(b,!mq.matches);b.disabled=!mq.matches;});}buttons.forEach(function(b){b.addEventListener('click',function(){if(mq.matches)set(b,b.getAttribute('aria-expanded')!=='true');});});sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);})();
+</script>
+{% schema %}
+{
+  "name": "Oligarch Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "לוגו לבן"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "רוחב לוגו",
+      "min": 120,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "כותרת מותג",
+      "default": "הבית לבשמי נישה ויוקרה בישראל"
+    },
+    {
+      "type": "text",
+      "id": "club_title",
+      "label": "כותרת מועדון",
+      "default": "הצטרפו למועדון הלקוחות"
+    },
+    {
+      "type": "text",
+      "id": "club_copy",
+      "label": "תיאור מועדון",
+      "default": "מבצעים, קופונים ומתנות מפנקות – ישירות אליכם."
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "tiktok",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp1",
+      "label": "WhatsApp 1"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp2",
+      "label": "WhatsApp 2"
+    },
+    {
+      "type": "liquid",
+      "id": "social_original",
+      "label": "קוד רשתות מקורי (אופציונלי)"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_image",
+      "label": "תמונת סמלי סליקה מקורית"
+    },
+    {
+      "type": "liquid",
+      "id": "payment_original",
+      "label": "קוד סמלי סליקה מקורי (אופציונלי)"
+    },
+    {
+      "type": "liquid",
+      "id": "newsletter_original",
+      "label": "טופס ניוזלטר מקורי (אופציונלי)"
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "קרדיט",
+      "default": "YY Branding"
+    },
+    {
+      "type": "url",
+      "id": "credit_url",
+      "label": "קישור קרדיט"
+    },
+    {
+      "type": "url",
+      "id": "link_0_0",
+      "label": "חיפוש"
+    },
+    {
+      "type": "url",
+      "id": "link_1_0",
+      "label": "אודות"
+    },
+    {
+      "type": "url",
+      "id": "link_1_1",
+      "label": "איפה אנחנו נמצאים"
+    },
+    {
+      "type": "url",
+      "id": "link_1_2",
+      "label": "הבוטיק שלנו"
+    },
+    {
+      "type": "url",
+      "id": "link_2_0",
+      "label": "משלוחים"
+    },
+    {
+      "type": "url",
+      "id": "link_2_1",
+      "label": "מדיניות החזרים"
+    },
+    {
+      "type": "url",
+      "id": "link_3_0",
+      "label": "מדיניות פרטיות"
+    },
+    {
+      "type": "url",
+      "id": "link_3_1",
+      "label": "תנאי שימוש"
+    },
+    {
+      "type": "url",
+      "id": "link_3_2",
+      "label": "הצהרת נגישות"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Oligarch Footer"
+    }
+  ]
+}
+{% endschema %}
