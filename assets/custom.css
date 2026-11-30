@@ -1935,3 +1935,109 @@ html[dir="rtl"] .product__primary .accordion__content p {
     font-size: 12px;
   }
 }
+
+
+/* OLIGARCH - Luxury Brand Carousel */
+
+.af-logos {
+  background: #ffffff !important;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 0;
+  --af-gap: 0px !important;
+}
+
+.af-logos__vp {
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+  min-height: 100px !important;
+}
+
+.af-logos__track {
+  gap: 0 !important;
+}
+
+.af-logos__item {
+  flex: 0 0 165px;
+  width: 165px;
+  height: 95px;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 15px 20px;
+}
+
+.af-logos__item a {
+  width: 100%;
+  height: 100%;
+}
+
+.af-logos .af-logos__img {
+  width: 100% !important;
+  height: 48px !important;
+  max-width: 125px !important;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.85;
+  transition: opacity 0.3s ease,
+              transform 0.3s ease;
+}
+
+.af-logos__item:hover .af-logos__img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.oligarch-brands-heading {
+  text-align: center;
+  padding: 24px 10px 12px;
+}
+
+.oligarch-brands-heading span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #777777;
+  margin-bottom: 8px;
+}
+
+.oligarch-brands-heading h2 {
+  font-size: 24px;
+  font-weight: 500;
+  color: #171717;
+  margin: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .af-logos__vp {
+    min-height: 76px !important;
+  }
+
+  .af-logos__item {
+    flex: 0 0 25vw;
+    width: 25vw;
+    height: 76px;
+    padding: 12px;
+  }
+
+  .af-logos .af-logos__img {
+    height: 35px !important;
+    max-width: 80px !important;
+  }
+
+  .oligarch-brands-heading {
+    padding: 18px 10px 8px;
+  }
+
+  .oligarch-brands-heading h2 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-logos__vp {
+    overflow-x: auto;
+  }
+}
