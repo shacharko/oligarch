@@ -99,6 +99,7 @@
         },
         "accordion_cjJX3": {
           "type": "accordion",
+          "disabled": true,
           "settings": {
             "expand_by_default": false,
             "column_placement": "left",
@@ -114,9 +115,9 @@
           "settings": {
             "expand_by_default": false,
             "column_placement": "left",
-            "heading": "זמני משלוח",
+            "heading": "משלוחים ואספקה",
             "heading_tag": "h3",
-            "content": "<p><strong>הזמנות שיבוצעו עד השעה 12:00 יטופלו ויישלחו באותו יום עסקים. </strong></p><p><strong>זמן אספקת משלוח סטנדרטי: עד 3 ימי עסקים מרגע אישור ההזמנה.</strong></p>",
+            "content": "<p><em>הזמנות שיבוצעו עד השעה 12:00 יטופלו ויישלחו באותו יום עסקים.&nbsp;</em></p><p><em>זמן אספקת משלוח סטנדרטי: עד 3 ימי עסקים מרגע אישור ההזמנה.</em></p>",
             "page_for_content": "",
             "custom_liquid": ""
           }
