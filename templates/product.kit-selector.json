@@ -38,6 +38,7 @@
         },
         "text_cxjzbW": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text_font_class": "fs-body-100",
             "text": "<p><em>משלוח מהיר עד הבית • 30₪ (חינם מעל 299₪) • עד 3 ימי עסקים</em></p>",
@@ -55,6 +56,12 @@
             "show_untracked_quantity": false
           }
         },
+        "quantity_selector_MXiHF": {
+          "type": "quantity_selector",
+          "settings": {
+            "show_labels": true
+          }
+        },
         "custom_liquid_r8aaL": {
           "type": "custom_liquid",
           "settings": {
@@ -62,18 +69,16 @@
             "custom_liquid": "{% render 'gift-wrap-checkbox' %}"
           }
         },
-        "quantity_selector_MXiHF": {
-          "type": "quantity_selector",
-          "settings": {
-            "show_labels": true
-          }
+        "share_aaqnW6": {
+          "type": "share",
+          "settings": {}
         },
         "accordion_edidn": {
           "type": "accordion",
           "settings": {
             "expand_by_default": false,
             "column_placement": "left",
-            "heading": "תיאור",
+            "heading": "תיאור מארז היכרות",
             "heading_tag": "h3",
             "content": "<p>Add your collapsible row content here.</p>",
             "page_for_content": "",
@@ -152,8 +157,9 @@
         "variant_picker_GqjkAV",
         "text_cxjzbW",
         "inventory_counter_FFa7z",
-        "custom_liquid_r8aaL",
         "quantity_selector_MXiHF",
+        "custom_liquid_r8aaL",
+        "share_aaqnW6",
         "accordion_edidn",
         "accordion_tNUMwN",
         "accordion_cjJX3",
