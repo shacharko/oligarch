@@ -1935,3 +1935,26 @@ html[dir="rtl"] .product__primary .accordion__content p {
     font-size: 12px;
   }
 }
+
+/* OLIGARCH - Brand Logo Frames */
+
+.af-logos__item {
+  position: relative;
+}
+
+.af-logos__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 108%;
+  height: 108%;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.af-logos__vp {
+  padding: 10px 0;
+}
