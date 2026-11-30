@@ -513,9 +513,11 @@
               {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
             </div>
           {%- endfor %}
-          <div class="product__media-strip">
+          {% comment %}
+<div class="product__media-strip">
     {% render 'aroma-notes-strip', prod: product %}
-  </div>
+</div>
+{% endcomment %}
           {% if over_media_show_limit -%}
             <div class="product__media-show-more" data-more-media-bar>
               <button
