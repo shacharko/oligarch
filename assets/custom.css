@@ -2008,3 +2008,25 @@ html[dir="rtl"] .product__primary .accordion__content p {
     mix-blend-mode: multiply;
   }
 }
+/* OLIGARCH - Desktop Gallery Without Arrows */
+
+@media screen and (min-width: 960px) {
+
+  .product__media-container.above-mobile
+  .product-thumbnails .scroll-button {
+    display: none !important;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails__viewport {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .product__media-container.above-mobile
+  .product-thumbnails {
+    max-height: none !important;
+    height: auto !important;
+  }
+}
