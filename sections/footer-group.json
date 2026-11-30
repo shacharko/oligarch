@@ -11,6 +11,36 @@
   "type": "footer",
   "name": "t:groups.footer_group.name",
   "sections": {
+    "oligarch_footer_HA3tHc": {
+      "type": "oligarch-footer",
+      "name": "Oligarch Footer",
+      "settings": {
+        "logo_width": 240,
+        "tagline": "הבית לבשמי נישה ויוקרה בישראל",
+        "club_title": "הצטרפו למועדון הלקוחות",
+        "club_copy": "מבצעים, קופונים ומתנות מפנקות – ישירות אליכם.",
+        "facebook": "",
+        "instagram": "",
+        "tiktok": "",
+        "whatsapp1": "",
+        "youtube": "",
+        "whatsapp2": "",
+        "social_original": "",
+        "payment_original": "",
+        "newsletter_original": "",
+        "credit": "YY Branding",
+        "credit_url": "",
+        "link_0_0": "",
+        "link_1_0": "",
+        "link_1_1": "",
+        "link_1_2": "",
+        "link_2_0": "",
+        "link_2_1": "",
+        "link_3_0": "",
+        "link_3_1": "",
+        "link_3_2": ""
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -61,6 +91,7 @@
         "footer-2",
         "newsletter_EgW87N"
       ],
+      "disabled": true,
       "custom_css": [
         "span,a {font-weight: 600;}"
       ],
@@ -73,6 +104,7 @@
     }
   },
   "order": [
+    "oligarch_footer_HA3tHc",
     "footer"
   ]
 }
