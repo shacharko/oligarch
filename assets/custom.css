@@ -2030,3 +2030,62 @@ html[dir="rtl"] .product__primary .accordion__content p {
     height: auto !important;
   }
 }
+
+
+/* OLIGARCH - Monochrome Sample Picker */
+
+#kit-selector .kit-picker {
+  background: #f4f4f4 !important;
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 10px;
+}
+
+#kit-selector .kit-picker__title {
+  color: #171717 !important;
+  font-weight: 600;
+}
+
+#kit-selector .kit-picker__count {
+  color: #666666 !important;
+}
+
+#kit-selector .kit-picker__toggle {
+  background: #ffffff !important;
+  border-color: #d5d5d5 !important;
+  color: #222222 !important;
+}
+
+#kit-selector .kit-picker__panel {
+  background: #ffffff !important;
+  border-color: #d5d5d5 !important;
+}
+
+#kit-selector .kit-picker__search input,
+#kit-selector .kit-option__title {
+  color: #222222 !important;
+}
+
+/* Progress circles */
+
+#kit-selector .kit-dot {
+  border-color: #bcbcbc !important;
+}
+
+#kit-selector .kit-dot--filled {
+  background: #222222 !important;
+  border-color: #222222 !important;
+  color: #ffffff !important;
+}
+
+/* Selected samples */
+
+#kit-selector .kit-option--selected {
+  background: #f0f0f0 !important;
+}
+
+#kit-selector .kit-option--selected
+.kit-option__check {
+  background: #222222 !important;
+  border-color: #222222 !important;
+  color: #ffffff !important;
+}
