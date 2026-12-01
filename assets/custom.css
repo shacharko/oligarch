@@ -2190,3 +2190,20 @@ html[dir="rtl"] .product__primary .accordion__content p {
 .store-availability__information-stores {
   margin-top: 5px;
 }
+
+/* OLIGARCH - Center Pickup Icon */
+
+.store-availability__icon {
+  position: relative !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.store-availability__icon::before {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
