@@ -10,12 +10,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if settings.favicon != blank -%}
-    <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+    <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 32 }}" type="image/png">
   {%- endif -%}
 
   {%- capture seo_title -%}
     {%- if template == 'search' and search.performed == true -%}
-      {{ 'general.search.heading' | t: count: search.results_count }}: {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+      
+{{ 'search.heading' | t: count: search.results_count }}: {{ search.terms | escape }} ({{ search.results_count }})
     {%- else -%}
       {{ page_title }}
     {%- endif -%}
@@ -48,8 +49,8 @@
     {%- assign og_title = product.title | strip_html -%}
     {%- assign og_type = 'product' -%}
     {% if product.images.size > 0 %}
-      {%- capture og_image_tags -%}{% for image in product.images limit:3 -%}<meta property="og:image" content="http:{{ image.src | product_img_url: '1200x1200' }}">{% endfor -%}{% endcapture -%}
-      {%- capture og_image_secure_url_tags -%}{% for image in product.images limit:3 -%}<meta property="og:image:secure_url" content="https:{{ image.src | product_img_url: '1200x1200' }}">{% endfor -%}{% endcapture -%}
+      {%- capture og_image_tags -%}{% for image in product.images limit:3 -%}<meta property="og:image" content="http:{{ image | image_url: width: 1200 }}">{% endfor -%}{% endcapture -%}
+      {%- capture og_image_secure_url_tags -%}{% for image in product.images limit:3 -%}<meta property="og:image:secure_url" content="https:{{ image | image_url: width: 1200 }}">{% endfor -%}{% endcapture -%}
     {% endif %}
 
   {% elsif template.name == 'article' %}
