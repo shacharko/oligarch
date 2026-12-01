@@ -2097,3 +2097,27 @@ html[dir="rtl"] .product__primary .accordion__content p {
   display: none !important;
 }
 
+
+/* OLIGARCH - Mobile Wishlist Icon */
+
+.oligarch-header-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+}
+
+.oligarch-header-heart svg {
+  width: 23px;
+  height: 23px;
+}
+
+@media (min-width: 960px) {
+  .oligarch-header-heart {
+    display: none !important;
+  }
+}
+
