@@ -430,6 +430,139 @@
 })();
 </script>
 
+{% unless request.page_type == 'product' or request.page_type == 'cart' %}
+
+<!-- OLIGARCH - Mobile Bottom Navigation -->
+
+<nav class="oligarch-bottom-nav" aria-label="ניווט מהיר">
+
+  <!-- New Arrivals -->
+
+  <a href="/collections/new-arrivals"
+     {% if collection.handle == 'new-arrivals' %}aria-current="page"{% endif %}>
+    <span class="obn-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>
+        <path d="M20 2v4M18 4h4"/>
+      </svg>
+    </span>
+    <span>חדש על המדף</span>
+  </a>
+
+  <!-- Samples -->
+
+  <a href="/collections/sampels"
+     {% if collection.handle == 'sampels' %}aria-current="page"{% endif %}>
+    <span class="obn-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11Z"/>
+        <path d="M9 15a3 3 0 0 0 3 3"/>
+      </svg>
+    </span>
+    <span>דוגמיות</span>
+  </a>
+
+  <!-- Best Sellers -->
+
+  <a href="/collections/best-seller"
+     {% if collection.handle == 'best-seller' %}aria-current="page"{% endif %}>
+    <span class="obn-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2c2 5-2 7 2 10 2-1 3-3 3-5 3 4 4 6 4 9a9 9 0 0 1-18 0c0-5 4-8 9-14Z"/>
+        <path d="M12 14c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5Z"/>
+      </svg>
+    </span>
+    <span>הנמכרים ביותר</span>
+  </a>
+
+</nav>
+
+<div class="oligarch-nav-spacer"
+     aria-hidden="true"></div>
+
+<style>
+
+.oligarch-bottom-nav,
+.oligarch-nav-spacer {
+  display: none;
+}
+
+@media screen and (max-width: 959px) {
+
+  .oligarch-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    direction: rtl;
+    background: #ffffff;
+    border-top: 1px solid #e5e5e5;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.05);
+    padding: 8px 12px
+      calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .oligarch-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    color: #171717;
+    text-decoration: none !important;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .oligarch-bottom-nav .obn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #f4f4f4;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    transition: background .2s, color .2s;
+  }
+
+  .oligarch-bottom-nav svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .oligarch-bottom-nav a:active .obn-icon,
+  .oligarch-bottom-nav a[aria-current="page"] .obn-icon {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+  }
+
+  .oligarch-nav-spacer {
+    display: block;
+    height: calc(
+      85px + env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+</style>
+
+<!-- END OLIGARCH - Mobile Bottom Navigation -->
+
+{% endunless %}
+
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
     rel="preload"
