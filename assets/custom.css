@@ -2244,3 +2244,25 @@ html[dir="rtl"] .product__primary .accordion__content p {
     margin: 8px 4px !important;
   }
 }
+
+
+/* OLIGARCH - Compact Brands Menu Header */
+
+@media (max-width: 959px) {
+
+  .oligarch-brands-menu
+  .drawer-menu__item--heading
+  [data-heading] {
+    display: none !important;
+  }
+
+  .oligarch-brands-menu
+  .drawer-menu__item--heading {
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+
+}
