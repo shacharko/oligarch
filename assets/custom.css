@@ -2089,3 +2089,11 @@ html[dir="rtl"] .product__primary .accordion__content p {
   border-color: #222222 !important;
   color: #ffffff !important;
 }
+
+
+/* OLIGARCH - Hide Floating Wishlist */
+
+[id*="3915993389370480168"] {
+  display: none !important;
+}
+
