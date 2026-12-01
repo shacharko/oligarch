@@ -2207,3 +2207,40 @@ html[dir="rtl"] .product__primary .accordion__content p {
   margin: 0 !important;
   transform: translate(-50%, -50%) !important;
 }
+
+
+/* OLIGARCH - Compact Mobile Product Gallery */
+
+@media screen and (max-width: 959px) {
+
+  .product .product__breadcrumbs {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    padding: 0 16px;
+  }
+
+  .product__breadcrumbs .breadcrumbs {
+    font-size: 11px !important;
+    color: #777777;
+  }
+
+  .product__media-container.below-mobile.carousel {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .product__media-container.below-mobile
+  .swiper-pagination {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .product__media-container.below-mobile
+  .swiper-pagination-bullet {
+    width: 6px !important;
+    height: 6px !important;
+    margin: 8px 4px !important;
+  }
+}
