@@ -9,8 +9,8 @@
   id="bb-{{ section.id }}"
   class="bb-sec"
   data-bb-section
-  data-visible-desktop="3"
-  data-visible-mobile="1"
+  data-visible-desktop="4"
+data-visible-mobile="2"
 >
   <link rel="stylesheet" href="{{ 'bb-carousel.css' | asset_url }}">
 
@@ -105,7 +105,17 @@
                 | image_tag: class: 'bb-thumb', loading: 'lazy', alt: meta_title | escape }}
             {%- endif -%}
             {%- if meta_title -%}
-              <span class="bb-meta__title">{{ meta_title }}</span>
+              
+{% if product_obj.vendor != blank %}
+  <span class="bb-meta__brand">
+    {{ product_obj.vendor | escape }}
+  </span>
+{% endif %}
+
+<span class="bb-meta__title">
+  {{ meta_title | escape }}
+</span>
+
             {%- endif -%}
           {%- endcapture -%}
 
