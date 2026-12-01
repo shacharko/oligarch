@@ -16,11 +16,11 @@
       </div>
       <div class="store-availability__information fs-body-100">
         <div class="store-availability__information-title">
-          {{ 'store_availability.general.pick_up_available_at' | t: location_name: closest_location.location.name }}
+          איסוף עצמי מבוטיק OLIGARCH
         </div>
         <p class="store-availability__information-stock fs-body-75 t-opacity-80">
           <span class="flex items-center">
-            {{- 'store_availability.general.pick_up_available_time' | t: pickup_time: closest_location.pick_up_time -}}
+            הסתדרות 4, פתח תקווה
           </span>
         </p>
         <div class="store-availability__information-stores">
@@ -31,7 +31,7 @@
             aria-haspopup="dialog"
           >
             {%- if pick_up_availabilities.size == 1 -%}
-              {{ 'store_availability.general.view_store_info' | t }}
+              פרטי החנות ושעות פעילות
             {%- else -%}
               {{ 'store_availability.general.check_other_stores' | t }}
             {%- endif -%}
