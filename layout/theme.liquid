@@ -430,6 +430,362 @@
 })();
 </script>
 
+<!-- OLIGARCH - Mobile Brands Menu -->
+
+<style>
+
+@media (max-width: 959px) {
+
+  .oligarch-brands-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+
+  .oligarch-brands-menu >
+  .drawer-menu__item--heading {
+    grid-column: 1 / -1;
+    border: 0 !important;
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .oligarch-brands-menu > .oligarch-brand-item {
+    min-width: 0;
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid #e2e2e2 !important;
+    border-radius: 7px;
+    background: #fff;
+  }
+
+  .oligarch-brand-item > .drawer-menu__link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center !important;
+    text-align: center !important;
+    min-height: 44px;
+    height: auto !important;
+    padding: 10px 5px !important;
+    font-size: 12px !important;
+    line-height: 1.4;
+  }
+
+  .oligarch-brand-item .drawer-menu__link-title {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .oligarch-brand-controls {
+    grid-column: 1 / -1;
+    list-style: none;
+    margin-bottom: 6px;
+  }
+
+  .oligarch-brand-search {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #171717;
+    padding: 12px;
+    font-size: 16px;
+    direction: rtl;
+  }
+
+  .oligarch-brand-letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 12px 0 4px;
+    direction: ltr;
+  }
+
+  .oligarch-brand-letters button {
+    min-width: 30px;
+    min-height: 32px;
+    border: 1px solid #e2e2e2;
+    border-radius: 5px;
+    background: #fff;
+    color: #171717;
+    font-size: 12px;
+    padding: 5px;
+    cursor: pointer;
+  }
+
+  .oligarch-brand-letters
+  button[aria-pressed="true"] {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+  }
+
+  .oligarch-brand-letter-heading {
+    grid-column: 1 / -1;
+    background: #f3f3f3;
+    color: #171717;
+    border-radius: 5px;
+    padding: 7px 12px;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    list-style: none;
+  }
+
+  .oligarch-brands-menu [hidden] {
+    display: none !important;
+  }
+
+  .oligarch-brand-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 14px;
+    list-style: none;
+  }
+
+  /* Hide WhatsApp while mobile menu is open */
+
+  body:has(
+    [data-js-menu-button][aria-expanded="true"]
+  ) .whatsapp-float {
+    display: none !important;
+  }
+
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  function initBrandsMenu() {
+
+    const lists = document.querySelectorAll(
+      '.drawer-menu__list--sub'
+    );
+
+    lists.forEach(function (list) {
+
+      if (list.dataset.oligarchReady) return;
+
+      const heading = list.querySelector(
+        ':scope > .drawer-menu__item--heading'
+      );
+
+      if (!heading) return;
+
+      const title = heading.querySelector(
+        '[data-heading]'
+      );
+
+      if (!title) return;
+
+      const name = title.textContent.trim();
+
+      if (![
+        'מותגים',
+        'כל המותגים',
+        'בתי הבישום',
+        'Brands'
+      ].includes(name)) return;
+
+      const items = Array.from(list.children)
+        .filter(function (item) {
+          return item.querySelector(
+            ':scope > a[data-item="link"]'
+          );
+        });
+
+      if (!items.length) return;
+
+      list.dataset.oligarchReady = 'true';
+      list.classList.add('oligarch-brands-menu');
+
+      const brands = items.map(function (item) {
+
+        const link = item.querySelector(
+          ':scope > a[data-item="link"]'
+        );
+
+        const brand = link.textContent.trim();
+
+        item.classList.add('oligarch-brand-item');
+
+        return {
+          item: item,
+          name: brand,
+          letter: brand.charAt(0).toUpperCase()
+        };
+
+      });
+
+      brands.sort(function (a, b) {
+        return a.name.localeCompare(
+          b.name, 'en', { sensitivity: 'base' }
+        );
+      });
+
+      const controls = document.createElement('li');
+      controls.className = 'oligarch-brand-controls';
+
+      controls.innerHTML = `
+        <input
+          type="search"
+          class="oligarch-brand-search"
+          placeholder="חיפוש לפי שם המותג..."
+          aria-label="חיפוש מותג"
+          autocomplete="off"
+        >
+        <div class="oligarch-brand-letters"></div>
+      `;
+
+      heading.after(controls);
+
+      const input = controls.querySelector('input');
+
+      const lettersBar = controls.querySelector(
+        '.oligarch-brand-letters'
+      );
+
+      const letters = [...new Set(
+        brands.map(b => b.letter)
+      )];
+
+      const groups = {};
+      let activeLetter = '';
+
+      brands.forEach(function (brand) {
+
+        if (!groups[brand.letter]) {
+
+          const label = document.createElement('li');
+
+          label.className =
+            'oligarch-brand-letter-heading';
+
+          label.textContent = brand.letter;
+
+          groups[brand.letter] = label;
+
+          list.appendChild(label);
+        }
+
+        list.appendChild(brand.item);
+
+      });
+
+      const empty = document.createElement('li');
+
+      empty.className = 'oligarch-brand-empty';
+      empty.textContent = 'לא נמצאו מותגים';
+      empty.hidden = true;
+
+      list.appendChild(empty);
+
+      function filterBrands() {
+
+        const query = input.value
+          .trim().toLowerCase();
+
+        let count = 0;
+
+        Object.values(groups).forEach(
+          label => label.hidden = true
+        );
+
+        brands.forEach(function (brand) {
+
+          const matches =
+            brand.name.toLowerCase().includes(query)
+            && (!activeLetter ||
+                brand.letter === activeLetter);
+
+          brand.item.hidden = !matches;
+
+          if (matches) {
+            groups[brand.letter].hidden = false;
+            count++;
+          }
+
+        });
+
+        empty.hidden = count !== 0;
+
+        lettersBar.querySelectorAll('button')
+          .forEach(function (button) {
+
+            button.setAttribute(
+              'aria-pressed',
+              String(button.dataset.letter ===
+                     activeLetter)
+            );
+
+          });
+
+      }
+
+      ['', ...letters].forEach(function (letter) {
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.textContent = letter || 'הכל';
+        button.dataset.letter = letter;
+
+        button.addEventListener('click', function (e) {
+
+          e.stopPropagation();
+          activeLetter = letter;
+          filterBrands();
+
+        });
+
+        lettersBar.appendChild(button);
+
+      });
+
+      input.addEventListener('input', function () {
+        activeLetter = '';
+        filterBrands();
+      });
+
+      controls.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
+      filterBrands();
+
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', initBrandsMenu
+    );
+  } else {
+    initBrandsMenu();
+  }
+
+  document.addEventListener(
+    'shopify:section:load', initBrandsMenu
+  );
+
+})();
+
+</script>
+
+<!-- END OLIGARCH - Mobile Brands Menu -->
+
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
     rel="preload"
