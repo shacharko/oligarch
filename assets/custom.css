@@ -2121,3 +2121,72 @@ html[dir="rtl"] .product__primary .accordion__content p {
   }
 }
 
+
+/* OLIGARCH - Boutique Pickup Card */
+
+.store-availability {
+  display: flex !important;
+  align-items: center;
+  direction: rtl;
+  gap: 14px;
+  padding: 16px;
+  background: #f5f5f5;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+}
+
+.store-availability__icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  margin: 0 !important;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+}
+
+.store-availability__icon svg {
+  display: none !important;
+}
+
+.store-availability__icon::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: center / contain no-repeat
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l2-6h14l2 6M3 9v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v7h14v-7M10 21v-6h4v6M3 9h18'/%3E%3C/svg%3E");
+}
+
+.store-availability__information {
+  flex: 1;
+  text-align: right;
+  min-width: 0;
+}
+
+.store-availability__information-title {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: #171717;
+  margin-bottom: 5px;
+}
+
+.store-availability__information-stock {
+  font-size: 13px !important;
+  color: #666666;
+  line-height: 1.7;
+  opacity: 1 !important;
+  margin: 0;
+}
+
+.store-availability__information-link {
+  font-size: 12px !important;
+  color: #222222 !important;
+  text-decoration: underline;
+}
+
+.store-availability__information-stores {
+  margin-top: 5px;
+}
