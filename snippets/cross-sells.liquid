@@ -1,5 +1,5 @@
 {%- liquid
-  assign product_limit = settings.cross_sells_max_products
+  assign product_limit = 30
   assign product_count = 0
   assign cart_item_ids = cart.items | map: 'product_id'
 
