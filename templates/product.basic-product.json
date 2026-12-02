@@ -355,6 +355,16 @@
     "behind_brands_7wzL97": {
       "type": "behind-brands",
       "blocks": {
+        "video_card_fKezrK": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-02 at 16.37.13.mp4",
+            "video_url": "",
+            "product_ref": "זולוגיסט-לאב-בירד-יוניסקס",
+            "product_link": "",
+            "product_title": ""
+          }
+        },
         "video_card_LJUBeL": {
           "type": "video_card",
           "settings": {
@@ -362,16 +372,6 @@
             "video_url": "",
             "poster": "shopify://shop_images/IMG_9775.jpg",
             "product_ref": "bybozo-immoral",
-            "product_link": "",
-            "product_title": ""
-          }
-        },
-        "video_card_fKezrK": {
-          "type": "video_card",
-          "settings": {
-            "video": "shopify://files/videos/WhatsApp Video 2026-12-02 at 16.37.13.mp4",
-            "video_url": "",
-            "product_ref": "זולוגיסט-לאב-בירד-יוניסקס",
             "product_link": "",
             "product_title": ""
           }
@@ -400,8 +400,8 @@
         }
       },
       "block_order": [
-        "video_card_LJUBeL",
         "video_card_fKezrK",
+        "video_card_LJUBeL",
         "video_card_AVL3nN",
         "video_card_LpqPLX"
       ],
