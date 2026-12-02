@@ -2491,3 +2491,83 @@ html[dir="rtl"] .product__primary .accordion__content p {
   body[mobile-menu-open="true"] .whatsapp-float { display: none !important; }
 }
 /* END OLIGARCH - OM26 mobile menu */
+
+/* ===== OLIGARCH MENU - 8 RECTANGLE BUTTONS ===== */
+@media screen and (max-width: 959px) {
+
+  /* עוטף הרשימה */
+  .oligarch-menu-links,
+  .oligarch-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  /* כל פריט ברשימה */
+  .oligarch-menu-links .drawer-menu__item,
+  .oligarch-menu-list .drawer-menu__item,
+  .oligarch-menu-links li,
+  .oligarch-menu-list li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  /* הכפתור עצמו */
+  .oligarch-menu-links .drawer-menu__link,
+  .oligarch-menu-list .drawer-menu__link,
+  .oligarch-menu-links li > a,
+  .oligarch-menu-list li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    padding: 0 22px;
+    background: #ffffff;
+    border: 1.5px solid #111111;
+    border-radius: 16px;
+    color: #111111 !important;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+
+  /* טקסט בתוך הלינק */
+  .oligarch-menu-links .drawer-menu__link *,
+  .oligarch-menu-list .drawer-menu__link *,
+  .oligarch-menu-links li > a *,
+  .oligarch-menu-list li > a * {
+    color: #111111 !important;
+  }
+
+  /* החץ */
+  .oligarch-menu-links .drawer-menu__link .icon,
+  .oligarch-menu-list .drawer-menu__link .icon,
+  .oligarch-menu-links li > a .icon,
+  .oligarch-menu-list li > a .icon,
+  .oligarch-menu-links .drawer-menu__link svg,
+  .oligarch-menu-list .drawer-menu__link svg,
+  .oligarch-menu-links li > a svg,
+  .oligarch-menu-list li > a svg {
+    color: #111111 !important;
+    fill: none;
+    stroke: #111111 !important;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* hover קטן */
+  .oligarch-menu-links .drawer-menu__link:hover,
+  .oligarch-menu-list .drawer-menu__link:hover,
+  .oligarch-menu-links li > a:hover,
+  .oligarch-menu-list li > a:hover {
+    background: #fafafa;
+  }
+}
