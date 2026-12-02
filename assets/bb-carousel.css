@@ -208,3 +208,29 @@ a.bb-meta:hover::after {
     height: 30px;
   }
 }
+
+/* OLIGARCH - Video Heading Typography */
+
+@media screen and (max-width: 959px) {
+
+  section[data-bb-section] .bb-head h2.bb-title {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: 2px !important;
+    line-height: 1.2 !important;
+    color: #111111 !important;
+    opacity: 1 !important;
+    margin: 0 0 8px !important;
+  }
+
+  section[data-bb-section] .bb-head .bb-sub,
+  section[data-bb-section] .bb-head .bb-sub p {
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: #171717 !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+  }
+
+}
