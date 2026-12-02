@@ -105,160 +105,90 @@
             </div>
 
             {% if secondary_links %}
-              <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
-                <ul
-                  class="drawer-menu__secondary-links"
-                  data-depth="0"
-                  data-secondary-container="true"
-                  style="--item-height: 42px"
-                >
-                  {% render 'drawer-menu-list', parents_only: true, links: secondary_links %}
-                  {% if account_visible -%}
-                    <li class="drawer-menu__item drawer-menu__item--account-item" data-list-item>
-                      {%- if customer -%}
-                        {% render 'icon', icon: 'header-account' %}
+<div class="oligarch-menu-footer">
 
-                        <a class="drawer-menu__link" href="{{ routes.account_url }}">
-                          {{ 'sections.drawer_menu.account.logged_in' | t }}
-                        </a>
-                        <span class="drawer-menu__link">
-                          (
-                          <a class="drawer-menu__logout_link" href="{{ routes.account_logout_url }}">
-                            {{ 'sections.drawer_menu.account.logout' | t }}
-                          </a>
-                          )
-                        </span>
+  <div class="oligarch-footer-grid">
 
-                      {% else %}
-                        {% render 'icon', icon: 'header-account' %}
-                        <a class="drawer-menu__link" href="{{ routes.account_url }}">
-                          {{ 'sections.drawer_menu.account.logged_out' | t }}
-                        </a>
-                      {%- endif -%}
-                    </li>
-                  {% endif %}
-                  {% if social_icons_mobile != blank %}
-                    <li class="drawer-menu__item drawer-menu__item--social-icons" data-list-item>
-                      {{ social_icons_mobile }}
-                    </li>
-                  {% endif %}
-                </ul>
-              </div>
-            {% endif %}
-          </div>
-        </div>
+    {% for link in secondary_links %}
 
-        {%- if locale_selector or country_selector -%}
-          {%- form 'localization', class: 'drawer-menu__form' -%}
-            <ul
-              class="drawer-menu__footer"
-              data-footer
-              data-localization-option-count="{{ localization_option_count }}"
-              style="--item-height: 38px"
-            >
-              {%- if country_selector -%}
-                <li class="drawer-menu__item localization-item-trigger" data-list-item>
-                  <a class="drawer-menu__link fs-body-50" href="#" data-item="viewCurrency">
-                    <span class="flag-icon flag-icon-{{ localization.country.iso_code | handleize }}"></span>
-                    <span class="drawer-menu__link--label">
-                      {{- localization.country.name }} ({{ localization.country.currency.iso_code }}
-                      {{ localization.country.currency.symbol }})</span
-                    >
-                  </a>
-                  <ul class="drawer-menu__list drawer-menu__list--sub drawer-menu__list--country-selector">
-                    <li class="drawer-menu__item drawer-menu__item--heading">
-                      <span
-                        class="drawer-menu__item--heading-back-link"
-                        data-item="secondaryHeading"
-                        aria-label="{{ 'general.accessibility.back' | t }}"
-                      >
-                        {% render 'icon', icon: 'arrow-long', class: 'back-link-icon' %}
-                      </span>
-                      <span class="drawer-menu__link without-link">
-                        <span class="fs-body-300">{{ 'sections.drawer_menu.currency' | t }}</span>
-                      </span>
-                    </li>
-                    {% for country in localization.available_countries %}
-                      <li class="drawer-menu__item localization-item" data-list-item>
-                        <a
-                          class="drawer-menu__link drawer-menu__link--cb"
-                          href="#"
-                          data-item="currency"
-                          data-value="{{ country.iso_code }}"
-                        >
-                          <span class="flag-icon flag-icon-{{ country.iso_code | handleize }}"></span>
-                          <span>
-                            {{- country.name }} ({{ country.currency.iso_code }}
-                            {{ country.currency.symbol }})
-                          </span>
-                          {% if country.iso_code == localization.country.iso_code %}
-                            {% render 'icon', icon: 'checkmark', class: 'drawer-menu__checkmark-icon' %}
-                          {% endif %}
-                        </a>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </li>
-                {% capture localization_inputs %}
-                  {{ localization_inputs }}
-                  <input type="hidden" name="country_code" id="CurrencySelector" value="{{ localization.country.iso_code }}" data-currency-input />
-                {% endcapture %}
-              {%- endif -%}
+      <a href="{{ link.url }}"
+         class="oligarch-footer-tile">
 
-              {%- if locale_selector -%}
-                <li class="drawer-menu__item localization-item-trigger" data-list-item>
-                  <a class="drawer-menu__link fs-body-50" href="#" data-item="viewLanguage">
-                    {% render 'icon', icon: 'globe' %}
-                    <span class="drawer-menu__link--label">{{ form.current_locale.endonym_name | capitalize }}</span>
-                  </a>
-                  <ul class="drawer-menu__list drawer-menu__list--sub drawer-menu__list--language-selector">
-                    <li class="drawer-menu__item drawer-menu__item--heading">
-                      <span
-                        class="drawer-menu__item--heading-back-link"
-                        data-item="secondaryHeading"
-                        aria-label="{{ 'general.accessibility.back' | t }}"
-                      >
-                        {% render 'icon', icon: 'arrow-long', class: 'back-link-icon' %}
-                      </span>
-                      <span class="drawer-menu__link without-link">
-                        {% render 'icon', icon: 'chevron-left' %}
-                        <span class="fs-body-300">{{ 'sections.drawer_menu.language' | t }}</span>
-                      </span>
-                    </li>
-                    {% for locale in form.available_locales %}
-                      <li class="drawer-menu__item  localization-item" data-list-item>
-                        <a
-                          class="drawer-menu__link drawer-menu__link--cb"
-                          href="#"
-                          data-item="locale"
-                          data-value="{{ locale.iso_code }}"
-                        >
-                          <span>{{ locale.endonym_name }}</span>
-                          {% if locale.iso_code == form.current_locale.iso_code %}
-                            {% render 'icon', icon: 'checkmark', class: 'drawer-menu__checkmark-icon' %}
-                          {% endif %}
-                        </a>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </li>
-                {% capture localization_inputs %}
-                  {{ localization_inputs }}
-                  <input type="hidden" name="locale_code" id="LocaleSelector" value="{{ form.current_locale.iso_code }}" data-locale-input />
-                {% endcapture %}
-              {%- endif -%}
-            </ul>
+        {% if link.title contains 'בלוג' or link.title contains 'מגזין' %}
 
-            {{ localization_inputs }}
-          {%- endform -%}
-          <link
-            rel="preload"
-            fetchpriority="low"
-            href="{{ 'partial-flag-icons.css' | asset_url }}"
-            as="style"
-            onload="this.onload=null;this.rel='stylesheet'"
-          >
-          <noscript><link rel="stylesheet" href="{{ 'partial-flag-icons.css' | asset_url }}"></noscript>
+          <svg width="24" height="24" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5C9 2 5 2 2 3V20C6 18 9 18 12 21C15 18 18 18 22 20V3C19 2 15 2 12 5Z"/>
+            <path d="M12 5V21"/>
+          </svg>
+
+          <span>מגזין OLIGARCH</span>
+
+        {% elsif link.title contains 'סיפור' or link.title contains 'אודות' %}
+
+          <svg width="24" height="24" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 9L5 3H19L21 9H3Z"/>
+            <path d="M4 9V21H20V9"/>
+            <path d="M9 21V13H15V21"/>
+          </svg>
+
+          <span>אודות OLIGARCH</span>
+
+        {% else %}
+
+          <span>{{ link.title | escape }}</span>
+
+        {% endif %}
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+  {% if account_visible %}
+
+    <div class="oligarch-footer-account">
+
+      <a href="{{ routes.account_url }}"
+         class="oligarch-account-button">
+
+        <svg width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M4 22V19C4 12 20 12 20 19V22"/>
+        </svg>
+
+        {% if customer %}
+          החשבון שלי
+        {% else %}
+          התחברות לחשבון שלי
+        {% endif %}
+
+      </a>
+
+      {% if customer %}
+        <a href="{{ routes.account_logout_url }}"
+           class="oligarch-account-logout">
+          התנתקות
+        </a>
+      {% endif %}
+
+    </div>
+
+  {% endif %}
+
+  {% if social_icons_mobile != blank %}
+
+    <div class="oligarch-footer-social">
+      {{ social_icons_mobile }}
+    </div>
+
+  {% endif %}
+
+</div>
+
         {%- endif -%}
       </div>
     </div>
