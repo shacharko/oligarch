@@ -12,6 +12,17 @@
     "oligarch_hero_GkA8ee": {
       "type": "oligarch-hero",
       "blocks": {
+        "slide_9cJjQp": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/JR.png",
+            "mobile_image": "shopify://shop_images/TEE.png",
+            "title": "Anddy Tauer",
+            "description": "גלו עולם של ניחוחות יוצאי דופן",
+            "button": "SHOP NOW",
+            "link": "shopify://products/אנדי-טאוור-להאיר-דו-דזרט-מרוקיאנה-נואר-אלקסיר-יוניסקס"
+          }
+        },
         "slide_kEEUid": {
           "type": "slide",
           "settings": {
@@ -36,6 +47,7 @@
         }
       },
       "block_order": [
+        "slide_9cJjQp",
         "slide_kEEUid",
         "slide_yzGgXE"
       ],
