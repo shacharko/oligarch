@@ -546,12 +546,10 @@
       "blocks": {
         "video_card_kbUyQD": {
           "type": "video_card",
-          "disabled": true,
           "settings": {
-            "video": "shopify://files/videos/68e78c28-efea-4a00-907f-9037822e7bbf.mov",
+            "video": "shopify://files/videos/v0f025gc0000cnvfgt7og65tbp9e16bg.mov",
             "video_url": "",
-            "poster": "shopify://shop_images/IMG_9775.jpg",
-            "product_ref": "bybozo-immoral",
+            "product_ref": "לואי-ויטון-אימגיניישן-יוניסקס",
             "product_link": "shopify://collections/bybozo",
             "product_title": ""
           }
