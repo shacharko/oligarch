@@ -12,17 +12,6 @@
     "oligarch_hero_GkA8ee": {
       "type": "oligarch-hero",
       "blocks": {
-        "slide_iW3xNW": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/ANDY.png",
-            "mobile_image": "shopify://shop_images/RE.png",
-            "title": "Andy Tauer",
-            "description": "",
-            "button": "SHOP NOW",
-            "link": "shopify://products/אנדי-טאוור-להאיר-דו-דזרט-מרוקיאנה-נואר-אלקסיר-יוניסקס"
-          }
-        },
         "slide_yzGgXE": {
           "type": "slide",
           "settings": {
@@ -36,7 +25,6 @@
         }
       },
       "block_order": [
-        "slide_iW3xNW",
         "slide_yzGgXE"
       ],
       "name": "OLIGARCH Hero",
