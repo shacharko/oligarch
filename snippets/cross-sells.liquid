@@ -8,7 +8,14 @@
   elsif settings.cross_sells_recommendations_type == 'product-list'
     assign product_pool = settings.product_list
   endif
-
+assign pool_size = product_pool.size
+if pool_size > 1
+  assign seed = 'now' | date: '%s' | plus: 0
+  assign start_index = seed | modulo: pool_size
+  assign first_part = product_pool | slice: start_index, pool_size
+  assign second_part = product_pool | slice: 0, start_index
+  assign product_pool = first_part | concat: second_part
+endif
   assign product_will_show = false
 
   for item in product_pool
