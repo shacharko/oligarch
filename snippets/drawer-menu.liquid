@@ -78,7 +78,31 @@
   </button>
 </form>
             <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
-              <ul class="drawer-menu__primary-links" data-depth="0" data-primary-container="true">
+              
+<ul class="drawer-menu__primary-links oligarch-compact-menu"
+    data-depth="0"
+    data-primary-container="true">
+
+  {% assign menu_groups = 'featured,regular' | split: ',' %}
+
+  {% for menu_group in menu_groups %}
+    {% render 'drawer-menu-list',
+      links: links,
+      oligarch_compact: true,
+      oligarch_menu_group: menu_group,
+      oligarch_samples_image: section.settings.luxury_samples_image,
+      oligarch_discovery_image: section.settings.luxury_discovery_image,
+      mobile_menu_image_blocks: mobile_menu_image_blocks,
+      has_mobile_menu_images: false,
+      mobile_menu_image_aspect_ratio: mobile_menu_image_aspect_ratio,
+      mobile_menu_image_width: mobile_menu_image_width,
+      mobile_menu_image_link_handles: mobile_menu_image_link_handles,
+      featured_link_label: section.settings.featured_link_label
+    %}
+  {% endfor %}
+
+</ul>
+
                 {% render 'drawer-menu-list',
                   links: links,
                   mobile_menu_image_blocks: mobile_menu_image_blocks,
