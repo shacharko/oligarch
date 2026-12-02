@@ -1,89 +1,54 @@
-
 {%- liquid
   assign handleized_featured_link_label = featured_link_label | handleize
-  assign menu_depth = depth | plus: 1 | default: 1
-
+  assign menu_depth = depth | plus: 1
   assign children_allowed = true
   if parents_only
     assign children_allowed = false
   endif
 -%}
-
 {%- for link in links -%}
-
   {%- liquid
-    assign oligarch_card = false
-    assign oligarch_card_image = blank
-    assign oligarch_title = link.title | strip
     assign display_title = link.title
-
-    if menu_depth == 1
-
-      if oligarch_title contains 'דוגמיות' or oligarch_title contains 'דיקנטים'
+    assign menu_title = link.title | strip
+    assign card = false
+    assign card_image = blank
+    if om26_root
+      if menu_title contains 'דוגמיות' or menu_title contains 'דיקנטים'
         assign display_title = 'דוגמיות'
-
-      elsif oligarch_title contains 'דיסקברי' or oligarch_title == 'מארזי היכרות'
+        assign card = true
+        assign card_image = om26_samples
+      elsif menu_title contains 'דיסקברי' or menu_title == 'מארזי היכרות'
         assign display_title = 'דיסקברי סט'
-
-      elsif oligarch_title == 'בשמים'
+        assign card = true
+        assign card_image = om26_discovery
+      elsif menu_title == 'בשמים'
         assign display_title = 'קולקציית הבשמים'
-
-      elsif oligarch_title == 'מותגים'
+      elsif menu_title == 'מותגים'
         assign display_title = 'בתי הבישום'
-
-      elsif oligarch_title contains 'מוצרים לבית'
+      elsif menu_title contains 'מוצרים לבית'
         assign display_title = 'ניחוחות לבית ואקססוריז'
-
-      elsif oligarch_title contains 'גיפט'
+      elsif menu_title contains 'גיפט'
         assign display_title = 'כרטיס מתנה'
-
-      elsif oligarch_title == 'הבלוג שלנו'
-        assign display_title = 'מגזין OLIGARCH'
-
-      elsif oligarch_title == 'הסיפור שלנו'
-        assign display_title = 'אודות OLIGARCH'
-
       endif
-
-    endif
-
-    if oligarch_compact
-
-      if display_title == 'דוגמיות'
-        assign oligarch_card = true
-        assign oligarch_card_image = oligarch_samples_image
-
-      elsif display_title == 'דיסקברי סט'
-        assign oligarch_card = true
-        assign oligarch_card_image = oligarch_discovery_image
-      endif
-
-      if oligarch_menu_group == 'featured' and oligarch_card == false
+      if om26_group == 'featured' and card == false
         continue
       endif
-
-      if oligarch_menu_group == 'regular' and oligarch_card
+      if om26_group == 'regular' and card
         continue
       endif
-
-      if oligarch_card_image == blank
-        assign oligarch_card_image = link.object.metafields.stiletto.mobile_menu_thumbnail.value
+      if card and card_image == blank
+        assign card_image = link.object.metafields.stiletto.mobile_menu_thumbnail.value
       endif
-
-      if oligarch_card_image == blank
-        assign oligarch_card_image = link.object.image | default: link.object.featured_image
+      if card and card_image == blank
+        assign card_image = link.object.image | default: link.object.featured_image | default: link.object.products.first.featured_image
       endif
-
     endif
-
     assign child_has_mobile_menu_images = false
     assign child_mobile_menu_image_aspect_ratio = blank
     assign child_mobile_menu_image_width = blank
-
     if mobile_menu_image_link_handles contains link.handle
       for block in mobile_menu_image_blocks
         assign current_menu_handle = block.settings.menu_name | handle
-
         if current_menu_handle == link.handle
           assign child_has_mobile_menu_images = true
           assign child_mobile_menu_image_aspect_ratio = block.settings.aspect_ratio
@@ -92,15 +57,11 @@
         endif
       endfor
     endif
-
     assign has_children = false
-
     if link.levels > 0 and children_allowed
       assign has_children = true
     endif
-
     assign child_is_active = false
-
     for child_link in link.links
       if child_link.active
         assign child_is_active = true
@@ -115,136 +76,34 @@
       endif
     endfor
   -%}
-
-  <li
-    class="
-      drawer-menu__item
-      {% if oligarch_card %}
-        oligarch-featured-card
-      {% endif %}
-      {% if emphasized %}
-        drawer-menu__item--emphasized
-      {% endif %}
-      {% if emphasized and forloop.last %}
-        drawer-menu__item--emphasized-last
-      {% endif %}
-    "
-    data-list-item
-  >
-
-    <a
-      data-item="{% if has_children %}parent{% else %}link{% endif %}"
-      class="drawer-menu__link{% if has_children %} no-transition{% endif %}{% if link.active or child_is_active %} active{% endif %}{% if link.handle == handleized_featured_link_label %} featured-link{% endif %}"
-      href="{{ link.url }}"
-      {% if has_children %}
-        data-link="primary"
-        aria-haspopup="true"
-        aria-expanded="false"
-      {% endif %}
-    >
-
+  <li class="drawer-menu__item{% if om26_root %} om26-item{% if card %} om26-card{% endif %}{% endif %}{% if emphasized %} drawer-menu__item--emphasized{% endif %}{% if emphasized and forloop.last %} drawer-menu__item--emphasized-last{% endif %}" data-list-item>
+    <a data-item="{% if has_children %}parent{% else %}link{% endif %}" class="drawer-menu__link{% if has_children %} no-transition{% endif %}{% if link.active or child_is_active %} active{% endif %}{% if link.handle == handleized_featured_link_label %} featured-link{% endif %}" href="{{ link.url }}"{% if has_children %} data-link="primary" aria-haspopup="true" aria-expanded="false"{% endif %}>
       <div class="drawer-menu__link-title">
-
-        {% if oligarch_compact and oligarch_card %}
-
-          <div class="oligarch-menu-photo">
-
-            {% if oligarch_card_image != blank %}
-
-              {{ oligarch_card_image
-                | image_url: width: 480
-                | image_tag:
-                  loading: 'lazy',
-                  widths: '180, 240, 360, 480',
-                  sizes: '45vw',
-                  alt: ''
-              }}
-
+        {% if om26_root and card %}
+          <div class="om26-photo">
+            {% if card_image != blank %}
+              {{ card_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '180, 240, 360, 480', sizes: '45vw', alt: '' }}
             {% else %}
-
               {{ 'collection-1' | placeholder_svg_tag }}
-
             {% endif %}
-
           </div>
-
         {% elsif has_mobile_menu_images %}
-
-          {% render 'mobile-menu-image-thumbnail',
-            link: link,
-            aspect_ratio: mobile_menu_image_aspect_ratio,
-            thumbnail_width: mobile_menu_image_width
-          %}
-
+          {% render 'mobile-menu-image-thumbnail', link: link, aspect_ratio: mobile_menu_image_aspect_ratio, thumbnail_width: mobile_menu_image_width %}
         {% endif %}
-
         <span>{{ display_title | escape }}</span>
-
       </div>
-
-      {% if has_children %}
-        {% render 'icon',
-          icon: 'chevron',
-          class: 'menu-icon'
-        %}
-      {% endif %}
-
+      {% if has_children %}{% render 'icon', icon: 'chevron', class: 'menu-icon' %}{% endif %}
     </a>
-
     {% if has_children %}
-
-      <ul
-        class="drawer-menu__list drawer-menu__list--sub drawer-menu-list--{{ menu_depth }}"
-        aria-hidden="true"
-      >
-
+      <ul class="drawer-menu__list drawer-menu__list--sub drawer-menu-list--{{ menu_depth }}" aria-hidden="true">
         {% assign header_has_link = false %}
-
-        {% if link.url != '#nolink' %}
-          {% assign header_has_link = true %}
-        {% endif %}
-
+        {% if link.url != '#nolink' %}{% assign header_has_link = true %}{% endif %}
         <li class="drawer-menu__item drawer-menu__item--heading">
-
-          <span
-            class="drawer-menu__item--heading-back-link"
-            data-item="back"
-            aria-label="{{ 'general.accessibility.back' | t }}"
-          >
-            {% render 'icon',
-              icon: 'arrow-long',
-              class: 'back-link-icon'
-            %}
-          </span>
-
-          <a
-            class="drawer-menu__link"
-            data-heading="true"
-            {% if header_has_link %}
-              href="{{ link.url }}"
-            {% endif %}
-          >
-            <span class="fs-body-300">
-              {{ link.title | escape }}
-            </span>
-          </a>
-
+          <span class="drawer-menu__item--heading-back-link" data-item="back" aria-label="{{ 'general.accessibility.back' | t }}">{% render 'icon', icon: 'arrow-long', class: 'back-link-icon' %}</span>
+          <a class="drawer-menu__link" data-heading="true"{% if header_has_link %} href="{{ link.url }}"{% endif %}><span class="fs-body-300">{{ link.title | escape }}</span></a>
         </li>
-
-        {% render 'drawer-menu-list',
-          links: link.links,
-          depth: menu_depth,
-          has_mobile_menu_images: child_has_mobile_menu_images,
-          mobile_menu_image_aspect_ratio: child_mobile_menu_image_aspect_ratio,
-          mobile_menu_image_width: child_mobile_menu_image_width,
-          mobile_menu_image_link_handles: mobile_menu_image_link_handles,
-          mobile_menu_image_blocks: mobile_menu_image_blocks
-        %}
-
+        {% render 'drawer-menu-list', links: link.links, depth: menu_depth, has_mobile_menu_images: child_has_mobile_menu_images, mobile_menu_image_aspect_ratio: child_mobile_menu_image_aspect_ratio, mobile_menu_image_width: child_mobile_menu_image_width, mobile_menu_image_link_handles: mobile_menu_image_link_handles, mobile_menu_image_blocks: mobile_menu_image_blocks %}
       </ul>
-
     {% endif %}
-
   </li>
-
 {%- endfor -%}
