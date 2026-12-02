@@ -2601,3 +2601,147 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 /* END OLIGARCH - 8 Category Grid */
+
+
+/* OLIGARCH - Luxury Mobile Menu */
+
+@media screen and (max-width: 959px) {
+
+  .drawer-menu.om26-drawer {
+    background: #ffffff !important;
+  }
+
+  /* Main menu layout */
+  .drawer-menu.om26-drawer ul.om26-primary {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    padding: 12px !important;
+    margin: 0 !important;
+  }
+
+  /* Regular categories */
+  .drawer-menu.om26-drawer ul.om26-primary
+  > li.om26-item:not(.om26-card) {
+    grid-column: 1 / -1 !important;
+    border: 1px solid #dedede !important;
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+  }
+
+  .drawer-menu.om26-drawer ul.om26-primary
+  > li.om26-item:not(.om26-card) > a {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 48px !important;
+    padding: 12px 15px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: #171717 !important;
+    border: none !important;
+    text-align: right !important;
+  }
+
+  /* Discovery set and samples */
+  .drawer-menu.om26-drawer
+  ul.om26-primary > li.om26-card {
+    grid-column: span 1 !important;
+    border: 1px solid #dedede !important;
+    border-radius: 12px !important;
+    background: #f4f4f4 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+  }
+
+  .drawer-menu.om26-drawer
+  .om26-card img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1.6 !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 0 !important;
+  }
+
+  .drawer-menu.om26-drawer
+  .om26-card > a {
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Submenu arrows */
+  .drawer-menu.om26-drawer ul.om26-primary
+  > li.om26-item:not(.om26-card)
+  > a[data-item="parent"] {
+    padding-left: 32px !important;
+  }
+
+  .drawer-menu.om26-drawer ul.om26-primary
+  > li.om26-item:not(.om26-card)
+  > a[data-item="parent"] > .menu-icon {
+    left: 14px !important;
+    width: 12px !important;
+    height: 12px !important;
+    color: #777777 !important;
+  }
+
+  /* Footer */
+  .drawer-menu.om26-drawer .om26-footer {
+    padding: 0 12px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* About and magazine */
+  .drawer-menu.om26-drawer .om26-tiles {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .drawer-menu.om26-drawer
+  .om26-tiles > a.om26-tile {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-height: 76px !important;
+    padding: 12px 5px !important;
+    background: #f4f4f4 !important;
+    border: 1px solid #dedede !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    color: #171717 !important;
+    text-align: center !important;
+  }
+
+  .drawer-menu.om26-drawer
+  .om26-tiles > a.om26-tile svg {
+    display: block !important;
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  /* My account */
+  .drawer-menu.om26-drawer
+  .om26-footer a[href*="/account"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-height: 48px !important;
+    background: #171717 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+  }
+
+}
+
+/* END OLIGARCH - Luxury Mobile Menu */
