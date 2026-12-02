@@ -2846,3 +2846,92 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 /* END OLIGARCH - Discovery Set Submenu */
+
+/* OLIGARCH - Perfume Submenu */
+
+@media screen and (max-width: 959px) {
+
+  .drawer-menu .oligarch-perfume-menu {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    direction: rtl !important;
+    align-content: start !important;
+  }
+
+  .oligarch-perfume-menu > .drawer-menu__item--heading {
+    grid-column: 1 / -1 !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .oligarch-perfume-menu
+  > .drawer-menu__item--heading
+  > [data-heading] {
+    display: none !important;
+  }
+
+  .oligarch-perfume-menu
+  .drawer-menu__item--heading-back-link {
+    padding: 10px !important;
+    margin: 0 !important;
+  }
+
+  .oligarch-perfume-menu
+  > li:not(.drawer-menu__item--heading) {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .oligarch-perfume-menu
+  > li:not(.drawer-menu__item--heading) > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 5px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #171717 !important;
+    border: 1px solid #171717 !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .oligarch-perfume-menu
+  .drawer-menu__link-title {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .oligarch-perfume-menu
+  .drawer-menu__link-title span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+  }
+
+  .oligarch-perfume-menu > li:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .oligarch-perfume-menu
+  .drawer-menu__link-thumbnail {
+    display: none !important;
+  }
+
+}
+
+/* END OLIGARCH - Perfume Submenu */
