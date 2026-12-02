@@ -786,6 +786,44 @@
 
 <!-- END OLIGARCH - Mobile Brands Menu -->
 
+<script>
+(function () {
+  function initDiscoveryMenu() {
+    document.querySelectorAll(
+      '.drawer-menu__list--sub'
+    ).forEach(function (menu) {
+
+      var heading = menu.querySelector(
+        ':scope > .drawer-menu__item--heading [data-heading]'
+      );
+
+      if (!heading) return;
+
+      var title = heading.textContent.trim();
+
+      if (
+        title === 'דיסקברי סט' ||
+        title === 'מארזי היכרות'
+      ) {
+        menu.classList.add('oligarch-discovery-menu');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', initDiscoveryMenu
+    );
+  } else {
+    initDiscoveryMenu();
+  }
+
+  document.addEventListener(
+    'shopify:section:load', initDiscoveryMenu
+  );
+})();
+</script>
+
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
     rel="preload"

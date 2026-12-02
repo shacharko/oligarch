@@ -2745,3 +2745,104 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 /* END OLIGARCH - Luxury Mobile Menu */
+
+
+/* OLIGARCH - Discovery Set Submenu */
+
+@media screen and (max-width: 959px) {
+
+  /* Discovery menu only */
+
+  .om26-drawer .drawer-menu__list--sub:has(
+    > .drawer-menu__item--heading
+    > a[data-heading][href]
+  ) {
+    box-sizing: border-box;
+  }
+
+  .om26-drawer .drawer-menu__list--sub.oligarch-discovery-menu {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    align-content: start !important;
+    direction: rtl !important;
+  }
+
+  .oligarch-discovery-menu > .drawer-menu__item--heading {
+    grid-column: 1 / -1 !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .oligarch-discovery-menu
+  > .drawer-menu__item--heading
+  > [data-heading] {
+    display: none !important;
+  }
+
+  .oligarch-discovery-menu
+  .drawer-menu__item--heading-back-link {
+    margin: 0 !important;
+    padding: 10px !important;
+  }
+
+  .oligarch-discovery-menu
+  > li:not(.drawer-menu__item--heading) {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    border: 0 !important;
+  }
+
+  .oligarch-discovery-menu
+  > li:not(.drawer-menu__item--heading)
+  > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    padding: 5px 6px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #171717 !important;
+    border: 1px solid #171717 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .oligarch-discovery-menu
+  .drawer-menu__link-title {
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .oligarch-discovery-menu
+  .drawer-menu__link-title span {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+  }
+
+  .oligarch-discovery-menu > li:last-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  .oligarch-discovery-menu
+  .drawer-menu__link-thumbnail {
+    display: none !important;
+  }
+
+}
+
+/* END OLIGARCH - Discovery Set Submenu */
