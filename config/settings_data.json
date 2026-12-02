@@ -74,7 +74,7 @@
     "enable_free_shipping_bar": true,
     "free_shipping_threshold": "299",
     "enable_cross_sells": true,
-    "cross_sells_heading": "מוצרים ששווים להוסיף",
+    "cross_sells_heading": "מוצרים ששווה להוסיף",
     "cross_sells_max_products": 5,
     "collection": "best-seller",
     "quick_search_product_style": "columns",
