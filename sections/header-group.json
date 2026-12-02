@@ -146,6 +146,8 @@
         "nav span {font-weight: 500;}"
       ],
       "settings": {
+        "luxury_samples_image": "shopify://shop_images/y78.png",
+        "luxury_discovery_image": "shopify://shop_images/g6.png",
         "layout": "logo-center_nav-below",
         "enable_sticky_header": true,
         "cart_icon": "cart",
