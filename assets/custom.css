@@ -2935,3 +2935,35 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 /* END OLIGARCH - Perfume Submenu */
+
+/* OLIGARCH - Video Section Spacing */
+
+@media screen and (max-width: 959px) {
+
+  .shopify-section:has(+ .shopify-section .bb-sec) {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .shopify-section:has(+ .shopify-section .bb-sec)
+  .section {
+    padding-bottom: 10px !important;
+  }
+
+  .shopify-section:has(.bb-sec),
+  .bb-sec {
+    padding-top: 10px !important;
+    margin-top: 0 !important;
+  }
+
+  .bb-sec .bb-wrap {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .bb-sec .bb-head {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+}
