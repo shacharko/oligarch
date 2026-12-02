@@ -554,24 +554,12 @@
             "product_title": ""
           }
         },
-        "video_card_xGzqYt": {
-          "type": "video_card",
-          "settings": {
-            "video": "shopify://files/videos/v24044gl0000d8pume7og65ms0n8q370.mp4",
-            "video_url": "",
-            "poster": "shopify://shop_images/IMG_0581.jpg",
-            "product_ref": "creed-aventus-for-her",
-            "product_link": "shopify://products/נסומטו-מיקודליריו-יוניסקס",
-            "product_title": ""
-          }
-        },
         "video_card_q7fwd3": {
           "type": "video_card",
           "settings": {
-            "video": "shopify://files/videos/v24025gl0000d6jea87og65lh4ta6c2g.mp4",
+            "video": "shopify://files/videos/v0f044gc0000ch21j63c77u62vbsd33g.MP4",
             "video_url": "",
-            "poster": "shopify://shop_images/IMG_9577.jpg",
-            "product_ref": "קריד-ווילד-וטיבר-יוניסקס",
+            "product_ref": "כריסטיאן-דיור-גריס-דיור-יוניסקס",
             "product_link": "shopify://products/קריד-ווילד-וטיבר-יוניסקס",
             "product_title": ""
           }
@@ -586,13 +574,24 @@
             "product_link": "shopify://products/bybozo-habibi",
             "product_title": ""
           }
+        },
+        "video_card_xGzqYt": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/v24044gl0000d8pume7og65ms0n8q370.mp4",
+            "video_url": "",
+            "poster": "shopify://shop_images/IMG_0581.jpg",
+            "product_ref": "creed-aventus-for-her",
+            "product_link": "shopify://products/נסומטו-מיקודליריו-יוניסקס",
+            "product_title": ""
+          }
         }
       },
       "block_order": [
         "video_card_kbUyQD",
-        "video_card_xGzqYt",
         "video_card_q7fwd3",
-        "video_card_UVbDix"
+        "video_card_UVbDix",
+        "video_card_xGzqYt"
       ],
       "name": "Behind the brands",
       "settings": {
