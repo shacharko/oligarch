@@ -9,8 +9,29 @@
  */
 {
   "sections": {
+    "oligarch_hero_GkA8ee": {
+      "type": "oligarch-hero",
+      "blocks": {
+        "slide_yzGgXE": {
+          "type": "slide",
+          "settings": {
+            "mobile_image": "shopify://shop_images/ZA.webp",
+            "title": "Zoologist Seahorse",
+            "description": "גלו עולם של ניחוחות יוצאי דופן",
+            "button": "SHOP NOW",
+            "link": "shopify://products/זולוגיסט-סיהורס-יוניסקס"
+          }
+        }
+      },
+      "block_order": [
+        "slide_yzGgXE"
+      ],
+      "name": "OLIGARCH Hero",
+      "settings": {}
+    },
     "image_hero_UiqdNR": {
       "type": "image-hero",
+      "disabled": true,
       "name": "t:sections.image_hero.presets.name",
       "settings": {
         "image_aspect": "original",
@@ -997,6 +1018,7 @@
     }
   },
   "order": [
+    "oligarch_hero_GkA8ee",
     "image_hero_UiqdNR",
     "custom_liquid_Yhm46m",
     "rich_text_dmzFYM",
