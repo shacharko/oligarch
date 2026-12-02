@@ -12,15 +12,15 @@
     "oligarch_hero_GkA8ee": {
       "type": "oligarch-hero",
       "blocks": {
-        "slide_9cJjQp": {
+        "slide_yzGgXE": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/JR.png",
-            "mobile_image": "shopify://shop_images/TEE.png",
-            "title": "Anddy Tauer",
+            "image": "shopify://shop_images/seee.png",
+            "mobile_image": "shopify://shop_images/ZA.webp",
+            "title": "Zoologist Seahorse",
             "description": "גלו עולם של ניחוחות יוצאי דופן",
             "button": "SHOP NOW",
-            "link": "shopify://products/אנדי-טאוור-להאיר-דו-דזרט-מרוקיאנה-נואר-אלקסיר-יוניסקס"
+            "link": "shopify://products/זולוגיסט-סיהורס-יוניסקס"
           }
         },
         "slide_kEEUid": {
@@ -34,22 +34,23 @@
             "link": "shopify://products/ביירדו-בלאנש-אבסולו-יוניסקס"
           }
         },
-        "slide_yzGgXE": {
+        "slide_9cJjQp": {
           "type": "slide",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/seee.png",
-            "mobile_image": "shopify://shop_images/ZA.webp",
-            "title": "Zoologist Seahorse",
+            "image": "shopify://shop_images/JR.png",
+            "mobile_image": "shopify://shop_images/TEE.png",
+            "title": "Anddy Tauer",
             "description": "גלו עולם של ניחוחות יוצאי דופן",
             "button": "SHOP NOW",
-            "link": "shopify://products/זולוגיסט-סיהורס-יוניסקס"
+            "link": "shopify://products/אנדי-טאוור-להאיר-דו-דזרט-מרוקיאנה-נואר-אלקסיר-יוניסקס"
           }
         }
       },
       "block_order": [
-        "slide_9cJjQp",
+        "slide_yzGgXE",
         "slide_kEEUid",
-        "slide_yzGgXE"
+        "slide_9cJjQp"
       ],
       "name": "OLIGARCH Hero",
       "settings": {}
