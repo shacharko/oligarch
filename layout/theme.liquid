@@ -823,6 +823,45 @@
   );
 })();
 </script>
+<script>
+(function () {
+  function initPerfumeMenu() {
+    document.querySelectorAll(
+      '.drawer-menu__list--sub'
+    ).forEach(function (menu) {
+
+      var heading = menu.querySelector(
+        ':scope > .drawer-menu__item--heading [data-heading]'
+      );
+
+      if (!heading) return;
+
+      var title = heading.textContent.trim();
+
+      if (
+        title === 'בשמים' ||
+        title === 'קולקציית הבשמים' ||
+        title === 'קטגוריית הבשמים'
+      ) {
+        menu.classList.add('oligarch-perfume-menu');
+      }
+
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', initPerfumeMenu
+    );
+  } else {
+    initPerfumeMenu();
+  }
+
+  document.addEventListener(
+    'shopify:section:load', initPerfumeMenu
+  );
+})();
+</script>
 
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
