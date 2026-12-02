@@ -12,6 +12,17 @@
     "oligarch_hero_GkA8ee": {
       "type": "oligarch-hero",
       "blocks": {
+        "slide_kEEUid": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/BBB.png",
+            "mobile_image": "shopify://shop_images/BB.png",
+            "title": "Byredo Blanche",
+            "description": "גלו עולם של ניחוחות יוצאי דופן",
+            "button": "SHOP NOW",
+            "link": "shopify://products/ביירדו-בלאנש-אבסולו-יוניסקס"
+          }
+        },
         "slide_yzGgXE": {
           "type": "slide",
           "settings": {
@@ -25,6 +36,7 @@
         }
       },
       "block_order": [
+        "slide_kEEUid",
         "slide_yzGgXE"
       ],
       "name": "OLIGARCH Hero",
