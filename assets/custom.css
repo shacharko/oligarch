@@ -2969,11 +2969,9 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 /* END OLIGARCH - Video Section Spacing */
 
-
 /* OLIGARCH - WhatsApp Button */
 
 @media screen and (max-width: 959px) {
-
   .whatsapp-button,
   .whatsapp-float,
   .whatsapp-chat-button,
@@ -2981,19 +2979,25 @@ html[dir="rtl"] .product__primary .accordion__content p {
   #whatsapp-button,
   #whatsapp-chat,
   .floating-whatsapp {
-
+    position: fixed !important;
     width: 38px !important;
     height: 38px !important;
     min-width: 38px !important;
     min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+    aspect-ratio: 1 / 1 !important;
     bottom: 94px !important;
     right: 25px !important;
     left: auto !important;
+    top: auto !important;
     border-radius: 50% !important;
+    box-sizing: border-box !important;
     padding: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    transition: none !important;
   }
 
   .whatsapp-button svg,
@@ -3006,5 +3010,4 @@ html[dir="rtl"] .product__primary .accordion__content p {
     width: 22px !important;
     height: 22px !important;
   }
-
 }
