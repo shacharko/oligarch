@@ -862,7 +862,44 @@
   );
 })();
 </script>
+<script>
+function shuffleCrossSells() {
+  document.querySelectorAll('[data-cross-sells]').forEach(box => {
+    const items = Array.from(
+      box.querySelectorAll('.cross-sells__item')
+    );
 
+    if (!items.length) return;
+
+    const shuffled = [...items];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    shuffled.forEach((item, index) => {
+      item.style.display = index < 3 ? '' : 'none';
+    });
+
+    const slider = box.querySelector('.swiper');
+
+    if (slider && slider.swiper) {
+      slider.swiper.update();
+      slider.swiper.slideTo(0, 0);
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', shuffleCrossSells);
+
+['quick-cart:open', 'flu:quick-cart:open',
+ 'cart:updated', 'flu:cart:updated'].forEach(event => {
+  document.addEventListener(event, () => {
+    setTimeout(shuffleCrossSells, 150);
+  });
+});
+</script>
   {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
   <link
     rel="preload"
