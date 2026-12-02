@@ -1,195 +1,134 @@
 {% liquid
-  comment
-    Renders the mobile drawer including navigation, localization, account login
-
-    Required parameters:
-      - links: { Object } The linklists[menu].linkslinks passed through from the header.
-      - secondary_links: { Object } linklists[secondary_menu].links passed through from the header.
-      - locale_selector: { Boolean } True if locale settings enabled and there is more than 1 locale in the admin.
-      - country_selector: { Boolean } True if country settings enabled and there is more than 1 country in the admin.
-      - mobile_menu_image_blocks: { Object } Enabled mobile menu image blocks to pass into the drawer-menu-list snippet.
-  endcomment
-
-  assign account_visible = false
-  if shop.customer_accounts_enabled
-    assign account_visible = true
-  endif
-
+  assign account_visible = shop.customer_accounts_enabled
   assign localization_option_count = 0
-
   if shop.published_locales.size > 1
     assign localization_option_count = localization_option_count | plus: 1
   endif
-
   if localization.available_countries.size > 1
     assign localization_option_count = localization_option_count | plus: 1
   endif
-
-  assign has_first_level_mobile_menu_images = false
   assign mobile_menu_image_link_handles = ''
-
   for mobile_menu_image_block in mobile_menu_image_blocks
-    if mobile_menu_image_block.settings.menu_name == blank
-      # Check for first-level images and save settings
-      assign has_first_level_mobile_menu_images = true
-      assign mobile_menu_image_aspect_ratio = mobile_menu_image_block.settings.aspect_ratio
-      assign mobile_menu_image_width = mobile_menu_image_block.settings.thumbnail_width
-
-    else
-      # Save list of parent links for second-level images
+    if mobile_menu_image_block.settings.menu_name != blank
       assign current_menu_handle = mobile_menu_image_block.settings.menu_name | handle
       assign mobile_menu_image_link_handles = mobile_menu_image_link_handles | append: current_menu_handle | append: ', '
     endif
   endfor
-
   assign mobile_menu_image_link_handles = mobile_menu_image_link_handles | remove_last: ', ' | strip | split: ', '
 %}
-
-<section
-  class="
-    drawer-menu
-    {% if settings.enable_section_animations %}
-      animation
-      animation--drawer-menu
-    {% endif %}
-  "
-  data-drawer-menu
-  data-scroll-lock-ignore
-  style="--item-height: 52px"
->
+<section class="drawer-menu om26-drawer{% if settings.enable_section_animations %} animation animation--drawer-menu{% endif %}" data-drawer-menu data-scroll-lock-ignore style="--item-height: 52px">
   <div class="drawer-menu__overlay" data-overlay></div>
-
   <div class="drawer-menu__panel">
     <div class="drawer-menu__bottom">
       <div class="drawer-menu__all-links" data-depth="0" data-all-links data-in-initial-position="true">
         <div class="drawer-menu__contents" data-scroll-lock-ignore>
           <div class="drawer-menu__main" data-main role="navigation">
-            <form action="{{ routes.search_url }}"
-      method="get"
-      class="oligarch-menu-search"
-      role="search">
-  <input type="hidden" name="type" value="product">
-  <input type="search"
-         name="q"
-         aria-label="חיפוש בשמים"
-         placeholder="חפשו את הניחוח שלכם">
-  <button type="submit" aria-label="חיפוש">
-    {% render 'icon', icon: 'header-search' %}
-  </button>
-</form>
             <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
-              
-<ul class="drawer-menu__primary-links oligarch-compact-menu"
-    data-depth="0"
-    data-primary-container="true">
-
-  {% assign menu_groups = 'featured,regular' | split: ',' %}
-
-  {% for menu_group in menu_groups %}
-    {% render 'drawer-menu-list',
-      links: links,
-      oligarch_compact: true,
-      oligarch_menu_group: menu_group,
-      oligarch_samples_image: section.settings.luxury_samples_image,
-      oligarch_discovery_image: section.settings.luxury_discovery_image,
-      mobile_menu_image_blocks: mobile_menu_image_blocks,
-      has_mobile_menu_images: false,
-      mobile_menu_image_aspect_ratio: mobile_menu_image_aspect_ratio,
-      mobile_menu_image_width: mobile_menu_image_width,
-      mobile_menu_image_link_handles: mobile_menu_image_link_handles,
-      featured_link_label: section.settings.featured_link_label
-    %}
-  {% endfor %}
-
-</ul>
+              <ul class="drawer-menu__primary-links om26-primary" data-depth="0" data-primary-container="true">
+                {% assign menu_groups = 'featured,regular' | split: ',' %}
+                {% for menu_group in menu_groups %}
+                  {% render 'drawer-menu-list', links: links, om26_root: true, om26_group: menu_group, om26_samples: section.settings.luxury_samples_image, om26_discovery: section.settings.luxury_discovery_image, mobile_menu_image_blocks: mobile_menu_image_blocks, mobile_menu_image_link_handles: mobile_menu_image_link_handles, featured_link_label: section.settings.featured_link_label %}
+                {% endfor %}
+              </ul>
             </div>
-
-            {% if secondary_links %}
-<div class="oligarch-menu-footer">
-
-  <div class="oligarch-footer-grid">
-
-    {% for link in secondary_links %}
-
-      <a href="{{ link.url }}"
-         class="oligarch-footer-tile">
-
-        {% if link.title contains 'בלוג' or link.title contains 'מגזין' %}
-
-          <svg width="24" height="24" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 5C9 2 5 2 2 3V20C6 18 9 18 12 21C15 18 18 18 22 20V3C19 2 15 2 12 5Z"/>
-            <path d="M12 5V21"/>
-          </svg>
-
-          <span>מגזין OLIGARCH</span>
-
-        {% elsif link.title contains 'סיפור' or link.title contains 'אודות' %}
-
-          <svg width="24" height="24" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M3 9L5 3H19L21 9H3Z"/>
-            <path d="M4 9V21H20V9"/>
-            <path d="M9 21V13H15V21"/>
-          </svg>
-
-          <span>אודות OLIGARCH</span>
-
-        {% else %}
-
-          <span>{{ link.title | escape }}</span>
-
-        {% endif %}
-
-      </a>
-
-    {% endfor %}
-
-  </div>
-
-  {% if account_visible %}
-
-    <div class="oligarch-footer-account">
-
-      <a href="{{ routes.account_url }}"
-         class="oligarch-account-button">
-
-        <svg width="20" height="20" viewBox="0 0 24 24"
-             fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="12" cy="7" r="4"/>
-          <path d="M4 22V19C4 12 20 12 20 19V22"/>
-        </svg>
-
-        {% if customer %}
-          החשבון שלי
-        {% else %}
-          התחברות לחשבון שלי
-        {% endif %}
-
-      </a>
-
-      {% if customer %}
-        <a href="{{ routes.account_logout_url }}"
-           class="oligarch-account-logout">
-          התנתקות
-        </a>
-      {% endif %}
-
-    </div>
-
-  {% endif %}
-
-  {% if social_icons_mobile != blank %}
-
-    <div class="oligarch-footer-social">
-      {{ social_icons_mobile }}
-    </div>
-
-  {% endif %}
-
-</div>
-
+            <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
+              <div class="om26-footer" data-secondary-container data-depth="0">
+                {% if secondary_links != blank %}
+                  <div class="om26-tiles">
+                    {% for link in secondary_links %}
+                      <a class="om26-tile" href="{{ link.url }}">
+                        {% if link.title contains 'בלוג' or link.title contains 'מגזין' %}
+                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 5C9 2 5 2 2 3V20C6 18 9 18 12 21C15 18 18 18 22 20V3C19 2 15 2 12 5Z M12 5V21"/></svg>
+                          <span>מגזין OLIGARCH</span>
+                        {% elsif link.title contains 'סיפור' or link.title contains 'אודות' %}
+                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 9L5 3H19L21 9H3Z M4 9V21H20V9 M9 21V13H15V21"/></svg>
+                          <span>אודות OLIGARCH</span>
+                        {% else %}
+                          <span>{{ link.title | escape }}</span>
+                        {% endif %}
+                      </a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                {% if account_visible %}
+                  <div class="om26-account">
+                    <a class="om26-account-main" href="{{ routes.account_url }}">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M4 22V19C4 12 20 12 20 19V22"/></svg>
+                      <span>{% if customer %}החשבון שלי{% else %}התחברות לחשבון שלי{% endif %}</span>
+                    </a>
+                    {% if customer %}<a class="om26-logout" href="{{ routes.account_logout_url }}">התנתקות</a>{% endif %}
+                  </div>
+                {% endif %}
+                {% if social_icons_mobile != blank %}<div class="om26-social">{{ social_icons_mobile }}</div>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {%- if locale_selector or country_selector -%}
+          {%- form 'localization', class: 'drawer-menu__form' -%}
+            <ul class="drawer-menu__footer" data-footer data-localization-option-count="{{ localization_option_count }}" style="--item-height: 38px">
+              {%- if country_selector -%}
+                <li class="drawer-menu__item localization-item-trigger" data-list-item>
+                  <a class="drawer-menu__link fs-body-50" href="#" data-item="viewCurrency">
+                    <span class="flag-icon flag-icon-{{ localization.country.iso_code | handleize }}"></span>
+                    <span class="drawer-menu__link--label">{{ localization.country.name }} ({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})</span>
+                  </a>
+                  <ul class="drawer-menu__list drawer-menu__list--sub drawer-menu__list--country-selector">
+                    <li class="drawer-menu__item drawer-menu__item--heading">
+                      <span class="drawer-menu__item--heading-back-link" data-item="secondaryHeading" aria-label="{{ 'general.accessibility.back' | t }}">{% render 'icon', icon: 'arrow-long', class: 'back-link-icon' %}</span>
+                      <span class="drawer-menu__link without-link"><span class="fs-body-300">{{ 'sections.drawer_menu.currency' | t }}</span></span>
+                    </li>
+                    {% for country in localization.available_countries %}
+                      <li class="drawer-menu__item localization-item" data-list-item>
+                        <a class="drawer-menu__link drawer-menu__link--cb" href="#" data-item="currency" data-value="{{ country.iso_code }}">
+                          <span class="flag-icon flag-icon-{{ country.iso_code | handleize }}"></span>
+                          <span>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
+                          {% if country.iso_code == localization.country.iso_code %}{% render 'icon', icon: 'checkmark', class: 'drawer-menu__checkmark-icon' %}{% endif %}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </li>
+                {% capture localization_inputs %}{{ localization_inputs }}<input type="hidden" name="country_code" id="CurrencySelector" value="{{ localization.country.iso_code }}" data-currency-input>{% endcapture %}
+              {%- endif -%}
+              {%- if locale_selector -%}
+                <li class="drawer-menu__item localization-item-trigger" data-list-item>
+                  <a class="drawer-menu__link fs-body-50" href="#" data-item="viewLanguage">{% render 'icon', icon: 'globe' %}<span class="drawer-menu__link--label">{{ form.current_locale.endonym_name | capitalize }}</span></a>
+                  <ul class="drawer-menu__list drawer-menu__list--sub drawer-menu__list--language-selector">
+                    <li class="drawer-menu__item drawer-menu__item--heading">
+                      <span class="drawer-menu__item--heading-back-link" data-item="secondaryHeading" aria-label="{{ 'general.accessibility.back' | t }}">{% render 'icon', icon: 'arrow-long', class: 'back-link-icon' %}</span>
+                      <span class="drawer-menu__link without-link">{% render 'icon', icon: 'chevron-left' %}<span class="fs-body-300">{{ 'sections.drawer_menu.language' | t }}</span></span>
+                    </li>
+                    {% for locale in form.available_locales %}
+                      <li class="drawer-menu__item localization-item" data-list-item>
+                        <a class="drawer-menu__link drawer-menu__link--cb" href="#" data-item="locale" data-value="{{ locale.iso_code }}"><span>{{ locale.endonym_name }}</span>{% if locale.iso_code == form.current_locale.iso_code %}{% render 'icon', icon: 'checkmark', class: 'drawer-menu__checkmark-icon' %}{% endif %}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </li>
+                {% capture localization_inputs %}{{ localization_inputs }}<input type="hidden" name="locale_code" id="LocaleSelector" value="{{ form.current_locale.iso_code }}" data-locale-input>{% endcapture %}
+              {%- endif -%}
+            </ul>
+            {{ localization_inputs }}
+          {%- endform -%}
+          <link rel="preload" fetchpriority="low" href="{{ 'partial-flag-icons.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+          <noscript><link rel="stylesheet" href="{{ 'partial-flag-icons.css' | asset_url }}"></noscript>
         {%- endif -%}
       </div>
     </div>
   </div>
+</section>
+<script>
+(function () {
+  const drawer = document.currentScript.previousElementSibling;
+  if (!drawer || !drawer.classList.contains('om26-drawer')) return;
+  const contents = drawer.querySelector('.drawer-menu__contents');
+  if (!contents) return;
+  let wasOpen = drawer.classList.contains('active');
+  new MutationObserver(function () {
+    const isOpen = drawer.classList.contains('active');
+    if (isOpen && !wasOpen) contents.scrollTop = 0;
+    wasOpen = isOpen;
+  }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
