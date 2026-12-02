@@ -22,35 +22,10 @@
             "button": "SHOP NOW",
             "link": "shopify://collections/sampels"
           }
-        },
-        "slide_kEEUid": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/BBB.png",
-            "mobile_image": "shopify://shop_images/BB.png",
-            "title": "Byredo Blanche Absolu",
-            "description": "גלו עולם של ניחוחות יוצאי דופן",
-            "button": "SHOP NOW",
-            "link": "shopify://products/ביירדו-בלאנש-אבסולו-יוניסקס"
-          }
-        },
-        "slide_9cJjQp": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/JR.png",
-            "mobile_image": "shopify://shop_images/TEE.png",
-            "title": "Anddy Tauer",
-            "description": "גלו עולם של ניחוחות יוצאי דופן",
-            "button": "SHOP NOW",
-            "link": "shopify://products/אנדי-טאוור-להאיר-דו-דזרט-מרוקיאנה-נואר-אלקסיר-יוניסקס"
-          }
         }
       },
       "block_order": [
-        "slide_yzGgXE",
-        "slide_kEEUid",
-        "slide_9cJjQp"
+        "slide_yzGgXE"
       ],
       "name": "OLIGARCH Hero",
       "settings": {}
