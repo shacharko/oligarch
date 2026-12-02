@@ -133,25 +133,51 @@
 </div>
 
 <style>
+ .whatsapp-float {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 200px !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 9999;
+}
+
+.whatsapp-float a {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  border-radius: 50% !important;
+  background: #25D366;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  text-decoration: none;
+  transition: none !important;
+}
+
+@media screen and (max-width: 959px) {
   .whatsapp-float {
-    position: fixed;
-    right: 18px;   /* אם תרצי שמאל – החליפי ל: left: 18px; */
-    bottom: 200px;
-    z-index: 9999;
+    bottom: 94px !important;
+    right: 25px !important;
   }
 
   .whatsapp-float a {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: #25D366;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
-    text-decoration: none;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
   }
+
+  .whatsapp-float svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
 
   .whatsapp-float a:hover {
     transform: translateY(-2px) scale(1.03);
