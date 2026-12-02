@@ -31,6 +31,36 @@
 -%}
 
 {%- for link in links -%}
+  {% liquid
+  assign oligarch_card = false
+  assign oligarch_card_image = blank
+
+  if oligarch_compact
+    if link.title contains 'דוגמיות' or link.title contains 'דיקנטים'
+      assign oligarch_card = true
+      assign oligarch_card_image = oligarch_samples_image
+    elsif link.title contains 'דיסקברי'
+      assign oligarch_card = true
+      assign oligarch_card_image = oligarch_discovery_image
+    endif
+
+    if oligarch_menu_group == 'featured' and oligarch_card == false
+      continue
+    endif
+
+    if oligarch_menu_group == 'regular' and oligarch_card
+      continue
+    endif
+
+    if oligarch_card_image == blank
+      assign oligarch_card_image = link.object.metafields.stiletto.mobile_menu_thumbnail.value
+    endif
+
+    if oligarch_card_image == blank
+      assign oligarch_card_image = link.object.image
+    endif
+  endif
+%}
   {%- liquid
     assign child_has_mobile_menu_images = false
     assign child_mobile_menu_image_aspect_ratio = blank
