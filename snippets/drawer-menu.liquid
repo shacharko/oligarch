@@ -79,6 +79,23 @@
 </form>
             <div class="drawer-menu__links-wrapper animation--drawer-menu-item">
               
+{% if oligarch_compact and oligarch_card %}
+  <div class="oligarch-menu-photo">
+    {% if oligarch_card_image != blank %}
+      {{ oligarch_card_image
+        | image_url: width: 480
+        | image_tag:
+          loading: 'lazy',
+          widths: '180, 240, 360, 480',
+          sizes: '45vw',
+          alt: ''
+      }}
+    {% else %}
+      {{ 'collection-1' | placeholder_svg_tag }}
+    {% endif %}
+  </div>
+{% endif %}
+
 <ul class="drawer-menu__primary-links oligarch-compact-menu"
     data-depth="0"
     data-primary-container="true">
