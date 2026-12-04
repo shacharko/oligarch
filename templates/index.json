@@ -40,8 +40,8 @@
       "name": "t:sections.video_hero.presets.name",
       "settings": {
         "image_aspect": "custom",
-        "desktop_height": 100,
-        "mobile_height": 100,
+        "desktop_height": 50,
+        "mobile_height": 80,
         "video": "shopify://files/videos/v12044gd0000d4rulvfog65kikrfjig0.mp4",
         "video_mobile": "shopify://files/videos/v12044gd0000d4rulvfog65kikrfjig0.mp4",
         "media_link": "",

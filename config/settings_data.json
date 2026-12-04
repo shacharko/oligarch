@@ -42,7 +42,7 @@
     "product_listing_title_letter_spacing": 0,
     "capitalize_buttons": false,
     "buttons_letter_spacing": 0,
-    "enable_section_animations": false,
+    "enable_section_animations": true,
     "swatch_shape": "rectangle",
     "swatch_image_fit": "cover",
     "sold_out_product_price_display": "show",
