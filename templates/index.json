@@ -9,6 +9,53 @@
  */
 {
   "sections": {
+    "video_hero_kLikTX": {
+      "type": "video-hero",
+      "blocks": {
+        "heading_Cfen8t": {
+          "type": "heading",
+          "settings": {
+            "title": "BYBOZO",
+            "heading_tag": "h2",
+            "heading_font_class": "fs-heading-display-2"
+          }
+        },
+        "play_button_Bzghc4": {
+          "type": "play-button",
+          "settings": {
+            "video_source": "shopify",
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "aspect_ratio": "square",
+            "text": "SHOP NOW",
+            "icon_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Cfen8t",
+        "play_button_Bzghc4"
+      ],
+      "name": "t:sections.video_hero.presets.name",
+      "settings": {
+        "image_aspect": "custom",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "video_mobile": "shopify://files/videos/v12044gd0000d4rulvfog65kikrfjig0.mp4",
+        "media_link": "",
+        "focal_point": "center",
+        "focal_point_mobile": "center",
+        "text_position": "center_center",
+        "text_position_mobile": "center_center",
+        "text_color": "#FFFFFF",
+        "button_background_color": "#FFFFFF",
+        "button_text_color": "#000000",
+        "color_overlay": "#000000",
+        "color_overlay_gradient": "",
+        "overlay_opacity": 0,
+        "enable_animation": true,
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
     "oligarch_hero_GkA8ee": {
       "type": "oligarch-hero",
       "blocks": {
@@ -27,6 +74,7 @@
       "block_order": [
         "slide_yzGgXE"
       ],
+      "disabled": true,
       "name": "OLIGARCH Hero",
       "settings": {}
     },
@@ -1019,6 +1067,7 @@
     }
   },
   "order": [
+    "video_hero_kLikTX",
     "oligarch_hero_GkA8ee",
     "image_hero_UiqdNR",
     "custom_liquid_Yhm46m",
