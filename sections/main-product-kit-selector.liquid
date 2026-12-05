@@ -398,10 +398,7 @@
 
            {% for media in product.media -%}
   {% liquid
-    # לוגיקה חדשה: הצג רק את המדיה שתואמת בדיוק ל-ID של הווריאציה הנבחרת
-    if media.id != featured_media.id
-      continue
-    endif
+  
 
     assign media_aspect_ratio = image_aspect_ratio
     
