@@ -37,6 +37,7 @@
         "heading_Cfen8t",
         "play_button_Bzghc4"
       ],
+      "disabled": true,
       "name": "t:sections.video_hero.presets.name",
       "settings": {
         "image_aspect": "custom",
@@ -65,8 +66,8 @@
         "slide_yzGgXE": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/U7U.png",
-            "mobile_image": "shopify://shop_images/54ju.png",
+            "image": "shopify://shop_images/B5A8AD9E-C168-415E-A4F2-0065E591510F.png",
+            "mobile_image": "shopify://shop_images/3C121EFF-4C98-4200-9048-04EDA3769BB2.png",
             "title": "",
             "description": "",
             "button": "SHOP NOW",
@@ -77,7 +78,6 @@
       "block_order": [
         "slide_yzGgXE"
       ],
-      "disabled": true,
       "name": "OLIGARCH Hero",
       "settings": {}
     },
