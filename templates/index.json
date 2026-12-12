@@ -27,6 +27,7 @@
       "block_order": [
         "play_button_Bzghc4"
       ],
+      "disabled": true,
       "name": "t:sections.video_hero.presets.name",
       "settings": {
         "image_aspect": "original",
@@ -55,19 +56,18 @@
         "slide_yzGgXE": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/E0C0F724-1447-4CB0-A169-7E909E6FE5EE.png",
-            "mobile_image": "shopify://shop_images/3C121EFF-4C98-4200-9048-04EDA3769BB2.png",
+            "image": "shopify://shop_images/865D7F54-BD8E-4B2D-A71F-DED49821D458.png",
+            "mobile_image": "shopify://shop_images/6BFF062F-97CC-4FF0-9C0C-52321ABF802D.png",
             "title": "",
             "description": "",
             "button": "SHOP NOW",
-            "link": "shopify://products/לואי-ויטון-סטלר-טימס-יוניסקס"
+            "link": "shopify://products/אקס-ניהילו-בלו-טליסמן-אקסטריט"
           }
         }
       },
       "block_order": [
         "slide_yzGgXE"
       ],
-      "disabled": true,
       "name": "OLIGARCH Hero",
       "settings": {}
     },
