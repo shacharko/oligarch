@@ -13,6 +13,10 @@ Usage:
 
 {%- assign brands = shop.metaobjects['brand_info'].values | default: empty -%}
 {%- if brands != blank -%}
+  <div class="oligarch-brand-heading" dir="rtl">
+  <h2>בתי הבישום</h2>
+  <span>THE PERFUME HOUSES</span>
+</div>
 <div class="af-logos" dir="ltr" data-af-logos
      style="--af-speed: {{ speed_s }}s; --af-logo-h: {{ logo_h }}px; --af-gap: {{ gap_px }}px;">
   <div class="af-logos__vp" aria-label="מותגים">
