@@ -39,6 +39,56 @@ Usage:
 </div>
 
 <style>
+  .oligarch-brand-heading {
+  text-align: center;
+  padding: 24px 20px 8px;
+  color: #111;
+}
+
+.oligarch-brand-heading h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.oligarch-brand-heading h2::before,
+.oligarch-brand-heading h2::after {
+  content: "";
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+  background: #bdbdbd;
+}
+
+.oligarch-brand-heading span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+  color: #555;
+  direction: ltr;
+}
+
+@media (max-width: 600px) {
+  .af-logos[data-af-logos] {
+    --af-gap: 24px !important;
+    --af-logo-h: 65px !important;
+  }
+
+  .af-logos__item {
+    width: calc((100vw - 80px) / 3);
+    flex-shrink: 0;
+    justify-content: center;
+  }
+
+  .af-logos__img {
+    max-width: 100% !important;
+  }
+}
 /* Wrapper: שומר LTR כדי שהאנימציה תהיה חלקה בכל אתר RTL */
 .af-logos{
   --af-distance: 0px; /* ימולא ב-JS */
