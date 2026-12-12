@@ -12,15 +12,6 @@
     "video_hero_kLikTX": {
       "type": "video-hero",
       "blocks": {
-        "heading_Cfen8t": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "title": "BYBOZO",
-            "heading_tag": "h2",
-            "heading_font_class": "fs-heading-display-2"
-          }
-        },
         "play_button_Bzghc4": {
           "type": "play-button",
           "disabled": true,
@@ -34,17 +25,14 @@
         }
       },
       "block_order": [
-        "heading_Cfen8t",
         "play_button_Bzghc4"
       ],
-      "disabled": true,
       "name": "t:sections.video_hero.presets.name",
       "settings": {
-        "image_aspect": "custom",
+        "image_aspect": "original",
         "desktop_height": 50,
         "mobile_height": 80,
-        "video": "shopify://files/videos/v12044gd0000d4rulvfog65kikrfjig0.mp4",
-        "video_mobile": "shopify://files/videos/v12044gd0000d4rulvfog65kikrfjig0.mp4",
+        "video_mobile": "shopify://files/videos/v26044gc0000dc26ih7og65shtk9k11g.mp4",
         "media_link": "",
         "focal_point": "center",
         "focal_point_mobile": "center",
@@ -78,6 +66,7 @@
       "block_order": [
         "slide_yzGgXE"
       ],
+      "disabled": true,
       "name": "OLIGARCH Hero",
       "settings": {}
     },
