@@ -39,6 +39,39 @@ Usage:
 </div>
 
 <style>
+  .af-logos__item {
+  box-sizing: border-box;
+  border: 1px solid #c5c5c5;
+  border-radius: 0;
+  background: #fff;
+  width: 150px;
+  height: 110px;
+  padding: 12px;
+  flex-shrink: 0;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+.af-logos__item:hover {
+  border-color: #111;
+}
+
+.af-logos__img {
+  max-width: 100% !important;
+  filter: grayscale(100%);
+}
+
+@media (max-width: 600px) {
+  .af-logos[data-af-logos] {
+    --af-gap: 12px !important;
+  }
+
+  .af-logos__item {
+    width: calc((100vw - 56px) / 3);
+    height: 95px;
+    padding: 10px;
+  }
+}
   .oligarch-brand-heading {
   text-align: center;
   padding: 24px 20px 8px;
