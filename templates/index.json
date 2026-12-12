@@ -29,9 +29,10 @@
       ],
       "name": "t:sections.video_hero.presets.name",
       "settings": {
-        "image_aspect": "original",
-        "desktop_height": 50,
+        "image_aspect": "custom",
+        "desktop_height": 60,
         "mobile_height": 80,
+        "video": "shopify://files/videos/v26044gc0000dc26ih7og65shtk9k11g.mp4",
         "video_mobile": "shopify://files/videos/v26044gc0000dc26ih7og65shtk9k11g.mp4",
         "media_link": "",
         "focal_point": "center",
