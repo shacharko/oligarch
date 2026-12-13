@@ -219,6 +219,21 @@ Usage:
     --af-gap: 12px !important;
   }
 }
+/* Remove all logo frames */
+.af-logos .af-logos__item,
+.af-logos .af-logos__item a,
+.af-logos .af-logos__img {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.af-logos .af-logos__item::before,
+.af-logos .af-logos__item::after {
+  display: none !important;
+}
 </style>
 
 <script>
