@@ -189,6 +189,36 @@ Usage:
 @media (prefers-reduced-motion: reduce){
   .af-logos__track{ animation:none !important; }
 
+  /* Clean luxury brand logos */
+
+.af-logos__item {
+  border: none !important;
+  background: #fff;
+  box-shadow: none !important;
+  padding: 8px;
+}
+
+.af-logos__img {
+  max-width: 135px !important;
+  max-height: 70px !important;
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .af-logos__item {
+    width: 110px;
+    height: 90px;
+  }
+
+  .af-logos__img {
+    max-width: 100px !important;
+    max-height: 65px !important;
+  }
+
+  .af-logos[data-af-logos] {
+    --af-gap: 12px !important;
+  }
+}
 </style>
 
 <script>
