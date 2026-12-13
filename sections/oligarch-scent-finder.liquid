@@ -1,0 +1,35 @@
+{{ 'oligarch-scent.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'oligarch-scent.js' | asset_url }}" defer="defer"></script>
+<div class="osf" dir="rtl" data-oligarch-scent data-root="{{ routes.root_url | escape }}" data-cart="{{ routes.cart_url | escape }}">
+<section class="hero" aria-labelledby="main-title"><div class="hero-content"><div class="eyebrow" lang="en" dir="ltr">THE SCENT EDIT</div><h1 id="main-title">{{ section.settings.title | escape }}</h1><p>בחרו בושם שאתם כבר אוהבים. נרכיב לכם שלושה ריחות לנסות, בנפח ובתקציב שמתאימים לכם.</p></div></section>
+<section class="chooser" aria-labelledby="how"><div class="section-head"><h2 id="how">ממה מתחילים?</h2><p>חפשו מתוך 50 הבשמים הנמכרים באתר, או בחרו כיוון ריח.</p></div>
+<form id="finder"><label for="anchor">הבושם שאתם אוהבים</label><input id="scent-search" type="search" autocomplete="off" aria-label="חיפוש בשם בעברית או באנגלית" placeholder="חפשו בושם בעברית או באנגלית"><select id="anchor" name="anchor" aria-label="בחרו בושם מהרשימה"></select>
+<fieldset><legend>מה בא לכם הפעם?</legend><div class="pills" id="moods"></div></fieldset>
+<div class="split"><fieldset><legend>נפח לכל בושם</legend><div class="pills compact" id="sizes"></div></fieldset><div><label for="cap">תקציב כולל לשלושה</label><select id="cap" name="cap"></select></div></div>
+<button class="primary" type="submit">מצאו לי שלושה בשמים</button></form></section>
+<section id="results" hidden tabindex="-1" aria-labelledby="result-title"><div class="section-head"><h2 id="result-title"></h2><p id="result-desc"></p></div><div id="cards" class="cards"></div><div id="basket" class="basket" hidden></div><p class="muted" id="result-foot"></p></section>
+
+<script type="application/json" data-scent-stock>
+[
+{%- for p in section.settings.scent_products -%}
+{%- unless forloop.first -%},{%- endunless -%}
+{%- if p.id == blank -%}null{%- else -%}
+{"handle":{{ p.handle | json }},"title":{{ p.title | strip_html | replace: '<', ' ' | json }},"brand":{{ p.vendor | strip_html | replace: '<', ' ' | json }},"families":{{ p.metafields.custom.scent_family.value | json }},"notes":{% capture olf %}{{ p.metafields.custom.head_notes.value }} {{ p.metafields.custom.middle_notes.value }} {{ p.metafields.custom.base_notes.value }}{% endcapture %}{{ olf | strip_html | strip_newlines | replace: '<', ' ' | json }},"url":{{ p.url | json }},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 360 | json }}{% else %}null{% endif %},"sizes":{
+{%- assign added = false -%}
+{%- for v in p.variants -%}
+{%- assign vsize = v.title | downcase | remove: ' ' -%}
+{%- if v.available -%}
+{%- if vsize == '2ml' or vsize == '5ml' or vsize == '10ml' -%}
+{%- if added -%},{%- endif -%}
+{{ vsize | remove: 'ml' | json }}:{"id":{{ v.id | json }},"price":{{ v.price | divided_by: 100.0 | json }}}
+{%- assign added = true -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}}}{%- endif -%}
+{%- endfor -%}
+]
+</script></div>
+{% schema %}
+{"name":"האף של אוליגארך","settings":[{"type":"product_list","id":"scent_products","label":"בשמים להתאמה","limit":50},{"type":"text","id":"title","label":"כותרת","default":"מה הריח הבא שלך?"}],"presets":[{"name":"האף של אוליגארך"}]}
+{% endschema %}
+
