@@ -30,48 +30,6 @@
       "name": "OLIGARCH Hero",
       "settings": {}
     },
-    "rich_text_dmzFYM": {
-      "type": "rich-text",
-      "blocks": {
-        "text_AnWwED": {
-          "type": "text",
-          "settings": {
-            "text": "<h3><strong>יש אנשים שנכנסים לחדר ויש כאלה שמשאירים חותם</strong></h3>",
-            "text_font_class": "fs-body-100"
-          }
-        },
-        "text_4CTBzy": {
-          "type": "text",
-          "settings": {
-            "text": "<p>ניחוחות יוצאי דופן מבתי הבושם המובילים בעולם שהופכים כל הופעה לזיכרון.    </p><p>מעל 600+ ביקורות מפרגנות מלקוחות</p><p> 5\\4.9  ⭐ ⭐ ⭐ ⭐ ⭐ <br/></p><p>אוסף בוטיק של למעלה מ-500 יצירות ניחוח נדירות מ-50+ מותגי נישה בינלאומיים.</p>",
-            "text_font_class": "fs-body-75"
-          }
-        },
-        "button_FymrAL": {
-          "type": "button",
-          "settings": {
-            "link": "shopify://collections/all",
-            "link_text": "למעבר לכל המוצרים",
-            "button_style": "btn--primary"
-          }
-        }
-      },
-      "block_order": [
-        "text_AnWwED",
-        "text_4CTBzy",
-        "button_FymrAL"
-      ],
-      "disabled": true,
-      "name": "t:sections.rich_text.presets.name",
-      "settings": {
-        "alignment": "center_center",
-        "enable_animation": true,
-        "divider_style": "none",
-        "section_padding": "section--vertical-padding-bottom-only",
-        "content_width": "custom",
-        "custom_content_width": 400
-      }
-    },
     "custom_liquid_XTW9NR": {
       "type": "custom-liquid",
       "name": "t:sections.custom_liquid.presets.name",
@@ -88,31 +46,6 @@
         "custom_liquid": "{% render 'brand-logos-marquee', speed_s: 30, logo_h: 80, gap_px: 80, link_to_collections: true %}",
         "divider_style": "none",
         "section_padding": "section--vertical-padding-bottom-only"
-      }
-    },
-    "image_hero_UiqdNR": {
-      "type": "image-hero",
-      "disabled": true,
-      "name": "t:sections.image_hero.presets.name",
-      "settings": {
-        "image_aspect": "original",
-        "desktop_height": 100,
-        "mobile_height": 100,
-        "image": "shopify://shop_images/oligarch-black-friday-desktop.png",
-        "image_mobile": "shopify://shop_images/oligarch-black-friday-mobile.png",
-        "focal_point": "image_presentation",
-        "mobile_focal_point": "image_presentation",
-        "media_link": "shopify://collections/sampels",
-        "text_position": "center_center",
-        "text_position_mobile": "center_center",
-        "text_color": "#ffffff",
-        "button_background_color": "#ffffff",
-        "button_text_color": "#000000",
-        "color_overlay": "#000000",
-        "color_overlay_gradient": "",
-        "overlay_opacity": 0,
-        "enable_animation": true,
-        "section_padding": "section--vertical-padding-none"
       }
     },
     "featured_collection_slider_XGaJkm": {
@@ -142,6 +75,15 @@
         "columns": "5",
         "mobile_columns": "2",
         "enable_animation": true,
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
+    "custom_liquid_bNCRHe": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<a id=\"osf-home-shortcut\" class=\"osf-home-shortcut\" href=\"{{ routes.collections_url }}/sampels?view=oligarch-scent\" dir=\"rtl\">\n  <span class=\"osf-home-shortcut__icon\" aria-hidden=\"true\">\n    <svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\">\n      <path d=\"M9 3h6v4H9zM8.5 8h7a4 4 0 0 1 4 4v6.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5V12a4 4 0 0 1 4-4Z\"/>\n      <path d=\"M12 11v6m-3-3h6\"/>\n    </svg>\n  </span>\n  <span>התאמת בושם</span>\n</a>\n<style>\n.osf-home-shortcut {\n  position:fixed; z-index:25; right:var(--osf-float-right,16px);\n  bottom:var(--osf-float-bottom,calc(145px + env(safe-area-inset-bottom,0px)));\n  min-height:52px; display:inline-flex; align-items:center; gap:8px;\n  padding:3px 3px 3px 13px; border-radius:999px; border:1px solid #fff;\n  background:#111; color:#fff; font-size:15px; line-height:1.2;\n  font-weight:700; box-shadow:0 4px 14px #20140840; text-decoration:none;\n  white-space:nowrap; max-width:calc(100vw - 32px);\n}\n.osf-home-shortcut:hover { color:white; background:#292929; text-decoration:none }\n.osf-home-shortcut:focus-visible { outline:3px solid #555; outline-offset:3px }\n.osf-home-shortcut__icon {\n  height:44px; width:44px; flex:0 0 44px; border-radius:50%;\n  display:grid; place-items:center; background:#fff; color:#111;\n}\nbody:has(dialog[open]) .osf-home-shortcut {visibility:hidden}\n@media(max-width:749px) {.osf-home-shortcut{right:var(--osf-float-right,12px);bottom:var(--osf-float-bottom,calc(145px + env(safe-area-inset-bottom,0px)));}}\n</style>\n<script>\n(() => {\n  const shortcut = document.getElementById('osf-home-shortcut');\n  if (!shortcut) return;\n  const reposition = () => {\n    const primary = document.getElementById('whatsapp-float-link');\n    const candidates = primary ? [primary] : [...document.querySelectorAll('a[href*=\"wa.me/\"], a[href*=\"api.whatsapp.com/\"]')];\n    for (const anchor of candidates) {\n      let el = anchor;\n      for (let up = 0; el && up < 4; up++, el = el.parentElement) {\n        if (getComputedStyle(el).position !== 'fixed') continue;\n        const r = el.getBoundingClientRect();\n        const h = document.documentElement.clientHeight;\n        const w = document.documentElement.clientWidth;\n        if (!r.width || !r.height || r.top < h * .42 || r.top > h || r.right < w * .66 || r.width > 150) continue;\n        shortcut.style.setProperty('--osf-float-right', Math.max(8, w-r.right) + 'px');\n        shortcut.style.setProperty('--osf-float-bottom', Math.max(70, h-r.top+12) + 'px');\n        return;\n      }\n    }\n  };\n  reposition();\n  window.addEventListener('resize',reposition,{passive:true});\n  window.addEventListener('load',reposition,{once:true});\n  setTimeout(reposition,900); setTimeout(reposition,2500);\n})();\n</script>",
         "divider_style": "none",
         "section_padding": "section--vertical-padding-top-bottom"
       }
@@ -1030,10 +972,9 @@
   },
   "order": [
     "oligarch_hero_GkA8ee",
-    "rich_text_dmzFYM",
+    "custom_liquid_bNCRHe",
     "custom_liquid_XTW9NR",
     "custom_liquid_Yhm46m",
-    "image_hero_UiqdNR",
     "featured_collection_slider_XGaJkm",
     "collection_list_slider_X66xn8",
     "custom_liquid_97CHAd",
