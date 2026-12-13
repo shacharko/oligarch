@@ -30,6 +30,15 @@
       "name": "OLIGARCH Hero",
       "settings": {}
     },
+    "custom_liquid_bNCRHe": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<a id=\"osf-home-shortcut\" class=\"osf-home-shortcut\" href=\"{{ routes.collections_url }}/sampels?view=oligarch-scent\" dir=\"rtl\">\n  <span class=\"osf-home-shortcut__icon\" aria-hidden=\"true\"><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\">\n      <path d=\"M9 3h6v4H9zM8.5 8h7a4 4 0 0 1 4 4v6.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5V12a4 4 0 0 1 4-4Z\"/>\n      <path d=\"M12 11v6m-3-3h6\"/>\n    </svg></span>\n  <span>מצאו את הבושם שלכם</span>\n</a>\n<style>\n#osf-home-shortcut {\n  position: fixed !important; left: 18px !important; right: auto !important;\n  bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important;\n  z-index: 2147483000 !important; opacity: 1 !important; visibility: visible !important;\n  display: inline-flex !important; align-items: center; gap: 10px;\n  background: #ffffff !important; color: #111111 !important; border: 1px solid #111111;\n  border-radius: 999px; padding: 7px 13px; min-height: 54px;\n  box-sizing: border-box; font-size: 15px; line-height: 1.2; font-weight: 700;\n  text-decoration: none !important; white-space: nowrap;\n  box-shadow: 0 5px 22px rgba(0,0,0,.25); max-width: calc(100vw - 24px);\n}\n#osf-home-shortcut:hover { filter: brightness(1.08); }\n#osf-home-shortcut:focus-visible { outline: 3px solid #111111; outline-offset: 3px; }\n#osf-home-shortcut .osf-home-shortcut__icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #111111; color: #ffffff; }\n@media(max-width:749px) { #osf-home-shortcut { left: 12px !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; font-size: 14px; } }\n</style>\n<script>\n(() => {\n  const button = document.getElementById('osf-home-shortcut');\n  if (button && !window.Shopify?.designMode) document.body.appendChild(button);\n})();\n</script>",
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-top-bottom"
+      }
+    },
     "custom_liquid_XTW9NR": {
       "type": "custom-liquid",
       "name": "t:sections.custom_liquid.presets.name",
@@ -75,15 +84,6 @@
         "columns": "5",
         "mobile_columns": "2",
         "enable_animation": true,
-        "divider_style": "none",
-        "section_padding": "section--vertical-padding-top-bottom"
-      }
-    },
-    "custom_liquid_bNCRHe": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom_liquid.presets.name",
-      "settings": {
-        "custom_liquid": "<a id=\"osf-home-shortcut\" class=\"osf-home-shortcut\" href=\"{{ routes.collections_url }}/sampels?view=oligarch-scent\" dir=\"rtl\">\n  <span class=\"osf-home-shortcut__icon\" aria-hidden=\"true\">\n    <svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" focusable=\"false\">\n      <path d=\"M9 3h6v4H9zM8.5 8h7a4 4 0 0 1 4 4v6.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5V12a4 4 0 0 1 4-4Z\"/>\n      <path d=\"M12 11v6m-3-3h6\"/>\n    </svg>\n  </span>\n  <span>התאמת בושם</span>\n</a>\n<style>\n.osf-home-shortcut {\n  position:fixed; z-index:25; right:var(--osf-float-right,16px);\n  bottom:var(--osf-float-bottom,calc(145px + env(safe-area-inset-bottom,0px)));\n  min-height:52px; display:inline-flex; align-items:center; gap:8px;\n  padding:3px 3px 3px 13px; border-radius:999px; border:1px solid #fff;\n  background:#111; color:#fff; font-size:15px; line-height:1.2;\n  font-weight:700; box-shadow:0 4px 14px #20140840; text-decoration:none;\n  white-space:nowrap; max-width:calc(100vw - 32px);\n}\n.osf-home-shortcut:hover { color:white; background:#292929; text-decoration:none }\n.osf-home-shortcut:focus-visible { outline:3px solid #555; outline-offset:3px }\n.osf-home-shortcut__icon {\n  height:44px; width:44px; flex:0 0 44px; border-radius:50%;\n  display:grid; place-items:center; background:#fff; color:#111;\n}\nbody:has(dialog[open]) .osf-home-shortcut {visibility:hidden}\n@media(max-width:749px) {.osf-home-shortcut{right:var(--osf-float-right,12px);bottom:var(--osf-float-bottom,calc(145px + env(safe-area-inset-bottom,0px)));}}\n</style>\n<script>\n(() => {\n  const shortcut = document.getElementById('osf-home-shortcut');\n  if (!shortcut) return;\n  const reposition = () => {\n    const primary = document.getElementById('whatsapp-float-link');\n    const candidates = primary ? [primary] : [...document.querySelectorAll('a[href*=\"wa.me/\"], a[href*=\"api.whatsapp.com/\"]')];\n    for (const anchor of candidates) {\n      let el = anchor;\n      for (let up = 0; el && up < 4; up++, el = el.parentElement) {\n        if (getComputedStyle(el).position !== 'fixed') continue;\n        const r = el.getBoundingClientRect();\n        const h = document.documentElement.clientHeight;\n        const w = document.documentElement.clientWidth;\n        if (!r.width || !r.height || r.top < h * .42 || r.top > h || r.right < w * .66 || r.width > 150) continue;\n        shortcut.style.setProperty('--osf-float-right', Math.max(8, w-r.right) + 'px');\n        shortcut.style.setProperty('--osf-float-bottom', Math.max(70, h-r.top+12) + 'px');\n        return;\n      }\n    }\n  };\n  reposition();\n  window.addEventListener('resize',reposition,{passive:true});\n  window.addEventListener('load',reposition,{once:true});\n  setTimeout(reposition,900); setTimeout(reposition,2500);\n})();\n</script>",
         "divider_style": "none",
         "section_padding": "section--vertical-padding-top-bottom"
       }
