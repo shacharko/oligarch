@@ -181,3 +181,14 @@
  .oc #results .oc-v3-add {font-size:12px}
  .oc #results .oc-v3-actions .oc-v3-add,.oc #results .oc-v3-next {font-size:15px}
 }
+
+/* OLIGARCH - Full Width Mobile */
+
+@media (max-width: 768px) {
+  .oc .oc-cabinet {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+}
