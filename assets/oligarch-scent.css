@@ -137,87 +137,62 @@
 .oc #oc-by-family{margin-block-start:16px}
 @media(max-width:620px){.oc #results{padding:15px 13px;}.oc .oc-actions .primary span{margin-inline-start:7px;}}
 
-/* OLIGARCH - Results Fix */
 
-.oc .card {
+/* OLIGARCH - Mobile Card Fix */
+
+.oc #results .card {
   display: grid !important;
-  grid-template-columns: 95px minmax(0, 1fr) !important;
-  grid-template-rows: auto auto auto auto !important;
-  gap: 6px 14px !important;
+  grid-template-columns: 90px minmax(0, 1fr) !important;
+  grid-template-rows: repeat(4, auto) !important;
+  gap: 8px 12px !important;
+  padding: 14px !important;
+  background: #fff !important;
+  border: 1px solid #ddd !important;
+}
+
+.oc #results .card > .media {
   position: relative !important;
-  padding: 16px !important;
-  background: #fff !important;
-  border: 1px solid #e5e5e5 !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.oc .card .media {
-  position: static !important;
-  grid-column: 1 !important;
-  grid-row: 1 / 5 !important;
-  width: 100% !important;
-  height: 140px !important;
-  margin: 0 !important;
-  transform: none !important;
+  inset: auto !important;
+  grid-area: 1 / 1 / 5 / 2 !important;
+  width: 90px !important;
+  height: 145px !important;
+  aspect-ratio: auto !important;
   background: #fff !important;
 }
 
-.oc .card .media img {
+.oc #results .media img {
   position: static !important;
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  transform: none !important;
 }
 
-.oc .card > :not(.media) {
-  position: static !important;
+.oc #results .card > .brand,
+.oc #results .card > h3,
+.oc #results .card > p,
+.oc #results .card > .card-bottom {
   grid-column: 2 !important;
+  position: static !important;
   min-width: 0 !important;
-  width: auto !important;
-  max-width: 100% !important;
-  overflow: visible !important;
+  width: 100% !important;
   white-space: normal !important;
+  overflow: visible !important;
   overflow-wrap: anywhere !important;
-  transform: none !important;
+  text-align: right !important;
 }
 
-.oc .card h3 {
+.oc #results .card h3 {
   font-size: 18px !important;
-  line-height: 1.3 !important;
-  color: #111 !important;
-  margin: 0 !important;
+  line-height: 1.4 !important;
 }
 
-.oc .card .brand {
-  font-size: 11px !important;
-  color: #666 !important;
-}
-
-.oc .card .note {
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-}
-
-.oc .card-bottom {
+.oc #results .card-bottom {
   display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
 }
 
 .oc #results {
   background: #fff !important;
   border-radius: 0 !important;
-}
-
-.oc .buttons {
-  display: flex !important;
-  flex-direction: column-reverse !important;
-  gap: 10px !important;
-}
-
-.oc .buttons button {
-  width: 100% !important;
-  min-height: 52px !important;
 }
