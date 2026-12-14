@@ -81,3 +81,58 @@
 .osf .basket strong {font-size:1.2rem}
 }
 .osf #scent-search {font:inherit;min-height:44px;width:100%;border:1px solid #b9ad9a;border-radius:12px;background:white;padding:8px 12px;color:#211e1a}
+/* Oligarch consultation: styles do not affect the theme header or fixed widgets. */
+.oc{--ink:#171715;--muted:#53534f;--paper:#fbfaf7;--line:#cfcfc8;--oc-border:#cfcfc8;--osf-ink:#171715;--osf-muted:#53534f;--osf-line:#cfcfc8;--osf-panel:#fff;max-width:1120px;margin:0 auto;padding:24px 24px 110px;color:#171715;background:#fff;}
+.oc [hidden]{display:none!important}
+.oc .oc-intro{display:grid;align-content:center;justify-items:center;text-align:center;min-height:288px;padding:36px 20px;color:#fff;background:#171715;border:1px solid #171715;border-radius:0;position:relative;}
+.oc .oc-intro:after{content:"";position:absolute;inset:9px;border:1px solid #62625c;pointer-events:none}
+.oc .oc-edition{font-family:Georgia,serif;font-size:12px;letter-spacing:.27em;color:#e8e7df;margin-block-end:15px}
+.oc .oc-intro h1{font-size:clamp(32px,5vw,62px);font-weight:500;line-height:1.05;max-width:28ch;margin:0;text-wrap:balance;color:inherit}
+.oc .oc-intro p{font-size:15px;line-height:1.55;color:#f2f1ea;margin:15px 0 0;max-width:34ch;text-wrap:balance}
+.oc .oc-cabinet{max-width:760px;margin:24px auto 0;padding:23px 26px 26px;border:1px solid #d4d3ce;background:#fbfaf7}
+.oc .oc-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 23px;padding:0;list-style:none;text-align:center}
+.oc .oc-progress li{border-block-start:2px solid #cccac1;padding-block-start:8px;font-size:12px;color:#51514c}
+.oc .oc-progress [aria-current]{border-color:#171715;font-weight:700;color:#171715}
+.oc .oc-step h2{font-size:clamp(25px,4vw,43px);line-height:1.12;color:#171715;margin:0 0 10px;font-weight:500}
+.oc .oc-step p{margin:0 0 18px;color:#51514c;font-size:14px}
+.oc .oc-step label,.oc .oc-step legend{color:#171715;}
+.oc .oc-step input[type=search],.oc .oc-step select{width:100%;border:1px solid #9e9e96;background:#fff;color:#171715;border-radius:0;min-height:47px;}
+.oc .oc-step input[type=search]::placeholder{color:#686861}
+.oc .oc-select-label{margin-block-start:13px}
+.oc .oc-step fieldset{margin:12px 0 16px}
+.oc .pill,.oc .pill span{border-radius:0;}
+.oc .pill span{min-height:44px;background:#fff;color:#171715;border:1px solid #a5a59c}
+.oc .pill input:checked+span{background:#171715;color:#fff;border:1px solid #171715}
+.oc .oc-actions{display:flex;justify-content:space-between;gap:10px;margin-block-start:17px}
+.oc .oc-actions .primary{flex:1;margin:0;}
+.oc .primary,.oc .secondary{border-radius:0}
+.oc .primary{background:#171715;color:white;border:1px solid #171715;min-height:47px}
+.oc .secondary{background:#fff;color:#171715;border:1px solid #a5a59c;min-height:47px}
+.oc .oc-extra{border-block:1px solid #c8c7c1;margin:12px 0;padding:11px 0}
+.oc .oc-extra summary{cursor:pointer;color:#171715;padding:5px 0;min-height:42px}
+.oc .oc-extra summary span{font-size:12px;color:#51514c;margin-inline-start:5px;}
+.oc .oc-error{color:#931c13;margin-block-start:8px}
+.oc #results{max-width:1040px;margin:28px auto 0;scroll-margin-block-start:110px}
+.oc .card,.oc .media,.oc .basket{border-radius:0;background:#fbfaf7;}
+.oc .card{border:1px solid #d4d3ce;}
+.oc .media{aspect-ratio:1.25;}
+.oc .media img{object-fit:contain;}
+.oc .card-bottom a{color:#171715;}
+.oc :is(button,select,input,summary,a):focus-visible,.oc .pill input:focus-visible+span{outline:2px solid #171715;outline-offset:3px}
+@media(max-width:620px){
+.oc{padding:10px 12px 120px;}
+.oc .oc-intro{min-height:205px;padding:30px 17px}
+.oc .oc-cabinet,.oc #results{margin-inline-start:60px;margin-inline-end:0}
+.oc .oc-cabinet{margin-block-start:13px;padding:14px 13px 17px}
+.oc .oc-progress{margin-block-end:18px}
+.oc .oc-progress li{font-size:11px}
+.oc .oc-step h2{font-size:25px}
+.oc .cards{grid-template-columns:minmax(0,1fr)}
+}
+
+.oc .oc-step select{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23171715' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 10px center;}
+.oc #oc-path,.oc #oc-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.oc #oc-path .pill span,.oc #oc-family .pill span{display:grid;place-items:center;text-align:center;height:100%;padding:7px 4px;line-height:1.25;font-size:13px}
+.oc #oc-path .pill span{font-weight:700}
+.oc #oc-by-family{margin-block-start:16px}
+@media(max-width:620px){.oc #results{padding:15px 13px;}.oc .oc-actions .primary span{margin-inline-start:7px;}}
