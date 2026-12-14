@@ -136,3 +136,143 @@
 .oc #oc-path .pill span{font-weight:700}
 .oc #oc-by-family{margin-block-start:16px}
 @media(max-width:620px){.oc #results{padding:15px 13px;}.oc .oc-actions .primary span{margin-inline-start:7px;}}
+
+
+/* OLIGARCH — Luxury Results */
+
+.oc #results {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  padding: 20px 16px;
+}
+
+.oc #results .cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.oc #results .card {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  gap: 5px 16px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.oc #results .card .media {
+  grid-column: 1;
+  grid-row: 1 / 5;
+  width: 100%;
+  height: 150px;
+  aspect-ratio: auto;
+  background: #fff;
+  overflow: hidden;
+}
+
+.oc #results .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.oc #results .card .brand,
+.oc #results .card h3,
+.oc #results .card .note,
+.oc #results .card .card-bottom {
+  grid-column: 2;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.oc #results .brand {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #777;
+  margin: 0;
+}
+
+.oc #results .card h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #111;
+  margin: 0;
+}
+
+.oc #results .note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+}
+
+.oc #results .card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.oc #results .card-bottom strong {
+  font-size: 16px;
+  color: #111;
+}
+
+.oc #results .card-bottom a {
+  font-size: 12px;
+  text-decoration: underline;
+  color: #111;
+}
+
+.oc #results .basket {
+  background: #fff;
+  border: 0;
+  padding: 20px 0;
+}
+
+.oc #results .buttons {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+
+.oc #results .buttons button {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 0;
+}
+
+.oc #results .primary {
+  background: #000;
+  color: #fff;
+}
+
+.oc #results .secondary {
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+}
+
+@media (max-width: 620px) {
+  .oc #results .card {
+    grid-template-columns: 85px minmax(0, 1fr);
+    padding: 12px;
+    column-gap: 12px;
+  }
+
+  .oc #results .card h3 {
+    font-size: 17px;
+  }
+}
