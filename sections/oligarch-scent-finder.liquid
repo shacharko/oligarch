@@ -1,144 +1,73 @@
 
 {{ 'oligarch-scent.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'oligarch-scent.js' | asset_url }}" defer></script>
-
-<div class="osf oc" dir="rtl" data-oligarch-scent data-root="{{ routes.root_url | escape }}" data-cart="{{ routes.cart_url | escape }}">
-
+<div class="osf oc" dir="rtl" data-oligarch-scent data-section-id="{{ section.id | escape }}" data-root="{{ routes.root_url | escape }}" data-cart="{{ routes.cart_url | escape }}">
 <header class="oc-intro" aria-labelledby="oc-title">
   <div class="oc-edition" lang="en" dir="ltr">{{ section.settings.edition | escape }}</div>
   <h1 id="oc-title">{{ section.settings.title | escape }}</h1>
   <p>{{ section.settings.intro | escape }}</p>
 </header>
-
 <section class="oc-cabinet" aria-label="שאלון התאמת בשמים">
-
 <ol class="oc-progress" role="list" data-progress>
-  <li aria-current="step">הטעם שלכם</li>
-  <li>האופי</li>
-  <li>נפח ותקציב</li>
+  <li aria-current="step">הטעם שלכם</li><li>האופי</li><li>נפח ותקציב</li>
 </ol>
-
+<p data-catalog-status role="status">טוענים את קטלוג הבשמים…</p>
 <form id="finder">
-
 <div class="oc-step" data-stage="0">
   <h2 tabindex="-1">{{ section.settings.intro1 | escape }}</h2>
   <p>שתי דרכים למצוא את הריח הבא שלכם.</p>
-
-  <fieldset class="oc-path">
-    <legend>איך תרצו לחפש?</legend>
-    <div class="pills" id="oc-path"></div>
-  </fieldset>
-
-  <div id="oc-by-perfume" hidden>
-    <label for="scent-search">חיפוש בושם</label>
-    <input id="scent-search" type="search" autocomplete="off" placeholder="למשל Imagination">
-
-    <label for="anchor" class="oc-select-label">בושם או משפחת ריח</label>
-    <select id="anchor" name="anchor"></select>
+<fieldset class="oc-path"><legend>איך תרצו לחפש?</legend><div class="pills" id="oc-path"></div></fieldset>
+<div id="oc-by-perfume" hidden>
+  <label for="scent-search">חיפוש בושם</label>
+  <input id="scent-search" type="search" autocomplete="off" placeholder="למשל Imagination">
+  <label for="anchor" class="oc-select-label">בושם או משפחת ריח</label>
+  <select id="anchor" name="anchor"></select>
   </div>
-
-  <fieldset id="oc-by-family">
-    <legend>בחרו משפחת ריח</legend>
-    <div class="pills" id="oc-family"></div>
-  </fieldset>
-
-  <p class="oc-error" id="oc-error" role="status" hidden>בחרו בושם או משפחת ריח כדי להמשיך.</p>
+<fieldset id="oc-by-family"><legend>בחרו משפחת ריח</legend><div class="pills" id="oc-family"></div></fieldset>
+<p class="oc-error" id="oc-error" role="status" hidden>בחרו בושם או משפחת ריח כדי להמשיך.</p>
 </div>
-
 <div class="oc-step" data-stage="1" hidden>
   <h2 tabindex="-1">{{ section.settings.intro2 | escape }}</h2>
-
-  <fieldset>
-    <legend>מה בא לכם הפעם?</legend>
-    <div class="pills" id="moods"></div>
-  </fieldset>
-
-  <details class="oc-extra">
-    <summary>עוד שני דיוקים <span>לא חובה</span></summary>
-
-    <fieldset>
-      <legend>לאיזה רגע?</legend>
-      <div class="pills" id="occasion"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>כמה נוכחות?</legend>
-      <div class="pills" id="presence"></div>
-    </fieldset>
+  <fieldset><legend>מה בא לכם הפעם?</legend><div class="pills" id="moods"></div></fieldset>
+  <details class="oc-extra"><summary>עוד שני דיוקים <span>לא חובה</span></summary>
+    <fieldset><legend>לאיזה רגע?</legend><div class="pills" id="occasion"></div></fieldset>
+    <fieldset><legend>כמה נוכחות?</legend><div class="pills" id="presence"></div></fieldset>
   </details>
 </div>
-
 <div class="oc-step" data-stage="2" hidden>
   <h2 tabindex="-1">{{ section.settings.intro3 | escape }}</h2>
-
-  <fieldset>
-    <legend>בחרו נפח</legend>
-    <div class="pills" id="sizes"></div>
-  </fieldset>
-
-  <label for="cap" id="oc-cap-label">תקציב כולל לשלושה</label>
-  <select id="cap" name="cap"></select>
+  <fieldset><legend>בחרו נפח</legend><div class="pills" id="sizes"></div></fieldset>
+  <label for="cap" id="oc-cap-label">תקציב כולל לשלושה</label><select id="cap" name="cap"></select>
   <p class="oc-cap-hint" id="oc-cap-hint"></p>
 </div>
-
-<div class="oc-actions">
-  <button type="button" class="secondary" id="oc-back" hidden>חזרה</button>
-
-  <button class="primary" id="oc-next" type="button">
-    להמשך <span aria-hidden="true">←</span>
-  </button>
-
-  <button class="primary" id="oc-submit" type="submit" hidden>גלו את ההתאמות</button>
-</div>
-
-</form>
-</section>
-
+<div class="oc-actions"><button type="button" class="secondary" id="oc-back" hidden>חזרה</button><button class="primary" id="oc-next" type="button">להמשך <span aria-hidden="true">←</span></button><button class="primary" id="oc-submit" type="submit" hidden>גלו את ההתאמות</button></div>
+</form></section>
 <section id="results" hidden tabindex="-1" aria-labelledby="result-title">
-  <div class="section-head">
-    <h2 id="result-title"></h2>
-    <p id="result-desc"></p>
-  </div>
-
-  <div id="cards" class="cards"></div>
-  <div id="basket" class="basket" hidden></div>
-  <p class="muted" id="result-foot" role="status"></p>
+<div class="section-head"><h2 id="result-title"></h2><p id="result-desc"></p></div><div id="cards" class="cards"></div><div id="basket" class="basket" hidden></div><p class="muted" id="result-foot" role="status"></p>
 </section>
-
-<script type="application/json" data-scent-stock>
+{%- assign scent_catalog = section.settings.scent_collection | default: collections['all'] -%}
+{%- paginate scent_catalog.products by 100 -%}
+<script type="application/json" data-scent-stock data-page="{{ paginate.current_page }}" data-pages="{{ paginate.pages }}" data-page-param="{{ paginate.page_param | escape }}">
+{%- capture scent_json -%}
 [
-{%- for p in section.settings.scent_products -%}
+{%- for p in scent_catalog.products -%}
 {%- unless forloop.first -%},{%- endunless -%}
-{%- if p.id == blank -%}null{%- else -%}
-{
-  "handle":{{ p.handle | json }},
-  "title":{{ p.title | strip_html | replace: '<', ' ' | json }},
-  "brand":{{ p.vendor | strip_html | replace: '<', ' ' | json }},
-  "families":{{ p.metafields.custom.scent_family.value | json }},
-  "notes":{% capture olf %}{{ p.metafields.custom.head_notes.value }} {{ p.metafields.custom.middle_notes.value }} {{ p.metafields.custom.base_notes.value }}{% endcapture %}{{ olf | strip_html | strip_newlines | replace: '<', ' ' | json }},
-  "url":{{ p.url | json }},
-  "image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 560 | json }}{% else %}null{% endif %},
-  "sizes":{
-    {%- assign added = false -%}
-    {%- for v in p.variants -%}
-    {%- assign vsize = v.title | downcase | remove: ' ' -%}
-    {%- if v.available -%}
-    {%- if vsize == '2ml' or vsize == '5ml' or vsize == '10ml' or vsize == '100ml' -%}
-    {%- if added -%},{%- endif -%}
-    {{ vsize | remove: 'ml' | json }}:{
-      "id":{{ v.id | json }},
-      "price":{{ v.price | divided_by: 100.0 | json }}
-    }
-    {%- assign added = true -%}
-    {%- endif -%}
-    {%- endif -%}
-    {%- endfor -%}
-  }
-}
+{"handle":{{ p.handle | json }},"title":{{ p.title | strip_html | json }},"brand":{{ p.vendor | strip_html | json }},"families":{{ p.metafields.custom.scent_family.value | json }},"notes":{% capture olf %}{{ p.metafields.custom.head_notes.value }} {{ p.metafields.custom.middle_notes.value }} {{ p.metafields.custom.base_notes.value }}{% endcapture %}{{ olf | strip_html | strip_newlines | json }},"url":{{ p.url | json }},"image":{% if p.featured_image %}{{ p.featured_image | image_url: width: 560 | json }}{% else %}null{% endif %},"variants":[
+{%- assign added = false -%}
+{%- for v in p.variants -%}
+{%- if v.available -%}
+{%- if added -%},{%- endif -%}
+{"title":{{ v.title | json }},"id":{{ v.id | json }},"price":{{ v.price | divided_by: 100.0 | json }}}
+{%- assign added = true -%}
 {%- endif -%}
 {%- endfor -%}
+]}
+{%- endfor -%}
 ]
+{%- endcapture -%}
+{{ scent_json | replace: '<', '\u003c' }}
 </script>
+{%- endpaginate -%}
 </div>
 
 {% schema %}
@@ -146,10 +75,9 @@
   "name": "יועץ הבישום",
   "settings": [
     {
-      "type": "product_list",
-      "id": "scent_products",
-      "label": "בשמים להתאמה",
-      "limit": 50
+      "type": "collection",
+      "id": "scent_collection",
+      "label": "קטלוג בשמים (ריק = כל מוצרי החנות)"
     },
     {
       "type": "text",
