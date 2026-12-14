@@ -1,4 +1,20 @@
-(()=>{ "use strict"; const root=document.querySelector("[data-oligarch-scent]"); if(!root)return; const inventory=JSON.parse(root.querySelector("[data-scent-stock]").textContent).map(x=>x?{...x,families:Array.isArray(x.families)?x.families:[]}:null);const metadata=[{"handle":"לואי-ויטון-אימגיניישן-יוניסקס","alias":"Imagination"},{"handle":"le-labo-another-13","alias":"Another 13"},{"handle":"amouage-guidance","alias":"Guidance"},{"handle":"marc-antoine-barrois-tilia","alias":"Tilia"},{"handle":"marc-antoine-barrois-ganymede","alias":"Ganymede"},{"handle":"קיליאן-גוד-גירל-גון-בד-לאישה","alias":"Good Girl Gone Bad"},{"handle":"מייסון-פרנסיס-קורקדגיאן-724-יוניסקס","alias":"724"},{"handle":"ביירדו-בל-דפריק-אבסולו-יוניסקס","alias":"Bal d’Afrique Absolu"},{"handle":"לואי-ויטון-מטאור-לגבר","alias":"Météore"},{"handle":"sospiro-vibrato","alias":"Vibrato"},{"handle":"לואי-ויטון-אומברה-נומאד-יוניסקס","alias":"Ombre Nomade"},{"handle":"מייסון-פרנסיס-קורקדגאן-ג-נטל-פלואידיטי-סילבר-יוניסקס","alias":"Gentle Fluidity Silver"},{"handle":"essential-parfums-bois-imperial-1","alias":"Bois Impérial"},{"handle":"initio-side-effect","alias":"Side Effect"},{"handle":"ex-nihilo-blue-talisman","alias":"Blue Talisman"},{"handle":"לחואי","alias":"Afternoon Swim"},{"handle":"אקס-ניהילו-לאסט-אין-פרדייז-יוניסקס","alias":"Lust in Paradise"},{"handle":"le-labo-santal-33","alias":"Santal 33"},{"handle":"attar-collection-musk-kashmir","alias":"Musk Kashmir"},{"handle":"bybozo-sea-breeze","alias":"Sea Breeze"},{"handle":"nishane-wulong-cha-x","alias":"Wūlóng Chá X"},{"handle":"לואי-ויטון-למיינסטי-יוניסקס","alias":"L’Immensité"},{"handle":"מייסון-פרנסיס-קורקדגאן-בקרט-רוז-540-יוניסקס","alias":"Baccarat Rouge 540"},{"handle":"amouage-reflection","alias":"Reflection Man"},{"handle":"ex-nihilo-fleur-narcotique","alias":"Fleur Narcotique"},{"handle":"xerjoff-naxos","alias":"Naxos"},{"handle":"אסנשיאל-פרפיומס-אמבר-לאטה-יוניסקס","alias":"Ambre Latte"},{"handle":"ווידיאן-לונדון-יוניסקס","alias":"London"},{"handle":"לב-לאבו-דה-מאטצ-ה","alias":"Thé Matcha 26"},{"handle":"parfums-de-marly-layton","alias":"Layton"},{"handle":"le-labo-the-noir-29","alias":"Thé Noir 29"},{"handle":"קריד-ווילד-וטיבר-יוניסקס","alias":"Wild Vetiver"},{"handle":"גרלן-אנגליקיו-נויר-יוניסקס","alias":"Angélique Noire"},{"handle":"bybozo-habibi","alias":"Habibi"},{"handle":"רוג-ה-אליסיום-נואר-יוניסקס","alias":"Elysium Noir"},{"handle":"initio-narcotic-delight","alias":"Narcotic Delight"},{"handle":"initio-psychedelic-love","alias":"Psychedelic Love"},{"handle":"לואי-ויטון-סימפוני-יוניסקס","alias":"Symphony"},{"handle":"creed-aventus-absolu","alias":"Aventus Absolu"},{"handle":"גרלן-נרולי-פליין-יוניסקס","alias":"Néroli Outrenoir"},{"handle":"parfums-de-marly-delina-exclusif","alias":"Delina Exclusif"},{"handle":"קיליאן-אנגל-שייר-און-דה-רוקס-יוניסקס","alias":"Angels’ Share On the Rocks"},{"handle":"ביירדו-לה-טוליפ-יוניסקס","alias":"La Tulipe"},{"handle":"בי-די-קיי-גריס-צ-רנל-יוניסקס","alias":"Gris Charnel"},{"handle":"מטייר-פרימר-ונילה-פאודר-אקסטריט-יוניסקס","alias":"Vanilla Powder Extrait"},{"handle":"לואי-ויטון-אטרף-רוויס-לאישה","alias":"Attrape-Rêves"},{"handle":"אקס-ניהילו-דה-הדוניסט-יוניסקס","alias":"The Hedonist"},{"handle":"קיליאן-אנגל-שייר-יוניסקס","alias":"Angels’ Share"},{"handle":"attar-al-has-skin-musk","alias":"Skin Musk"},{"handle":"איניטיו-ליפט-מי-אפ-יוניסקס","alias":"Lift Me Up"}];
+(async()=>{ "use strict"; const root=document.querySelector("[data-oligarch-scent]"); if(!root)return; const status=root.querySelector('[data-catalog-status]'), loadingForm=root.querySelector('#finder');
+loadingForm.inert=true;
+const readPage=el=>{if(!el)throw new Error('Missing catalog data');const data=JSON.parse(el.textContent);if(!Array.isArray(data))throw new Error('Invalid catalog');return data;};
+let inventory;
+try{
+ const first=root.querySelector('[data-scent-stock]'); const pages=Number(first.dataset.pages), current=Number(first.dataset.page), param=first.dataset.pageParam;
+ if(!Number.isInteger(pages)||pages<0||!param)throw new Error('Invalid pagination');
+ const rows=readPage(first), pending=[];
+ for(let p=1;p<=pages;p++)if(p!==current)pending.push(p);
+ async function loadPage(p){const url=new URL(location.href);url.hash='';url.searchParams.set(param,String(p));url.searchParams.set('section_id',root.dataset.sectionId);url.searchParams.delete('sections');const response=await fetch(url,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Catalog request failed');const doc=new DOMParser().parseFromString(await response.text(),'text/html');const el=doc.querySelector('[data-scent-stock]');if(!el||Number(el.dataset.page)!==p||Number(el.dataset.pages)!==pages)throw new Error('Catalog pagination changed');return readPage(el);}
+ for(let i=0;i<pending.length;i+=3){const batch=await Promise.all(pending.slice(i,i+3).map(loadPage));for(const page of batch)rows.push(...page);}
+ const parseVolume=t=>{const m=String(t||'').toLowerCase().replace(/[\s"״׳']/g,'').match(/^(\d+(?:[.,]\d+)?)(?:ml|מל)$/u);return m?Number(m[1].replace(',','.')):NaN;};
+ inventory=[...new Map(rows.filter(Boolean).map(p=>[p.handle,p])).values()].map(p=>({...p,families:Array.isArray(p.families)?p.families.map(String):typeof p.families==='string'?p.families.split(/[,;|·]/).map(x=>x.trim()).filter(Boolean):[],variants:(p.variants||[]).map(v=>({...v,volume:parseVolume(v.title)})).filter(v=>Number.isFinite(v.volume)&&Number.isFinite(v.price)&&v.id&&([2,5,10].includes(v.volume)||v.volume>=30))})).filter(p=>p.variants.length);
+ if(!inventory.length)throw new Error('Empty catalog');
+ status.hidden=true;loadingForm.inert=false;
+}catch(error){status.textContent='לא הצלחנו לטעון את קטלוג הבשמים במלואו. רעננו את העמוד כדי לנסות שוב.';status.hidden=false;return;}
+const metadata=[{"handle":"לואי-ויטון-אימגיניישן-יוניסקס","alias":"Imagination"},{"handle":"le-labo-another-13","alias":"Another 13"},{"handle":"amouage-guidance","alias":"Guidance"},{"handle":"marc-antoine-barrois-tilia","alias":"Tilia"},{"handle":"marc-antoine-barrois-ganymede","alias":"Ganymede"},{"handle":"קיליאן-גוד-גירל-גון-בד-לאישה","alias":"Good Girl Gone Bad"},{"handle":"מייסון-פרנסיס-קורקדגיאן-724-יוניסקס","alias":"724"},{"handle":"ביירדו-בל-דפריק-אבסולו-יוניסקס","alias":"Bal d’Afrique Absolu"},{"handle":"לואי-ויטון-מטאור-לגבר","alias":"Météore"},{"handle":"sospiro-vibrato","alias":"Vibrato"},{"handle":"לואי-ויטון-אומברה-נומאד-יוניסקס","alias":"Ombre Nomade"},{"handle":"מייסון-פרנסיס-קורקדגאן-ג-נטל-פלואידיטי-סילבר-יוניסקס","alias":"Gentle Fluidity Silver"},{"handle":"essential-parfums-bois-imperial-1","alias":"Bois Impérial"},{"handle":"initio-side-effect","alias":"Side Effect"},{"handle":"ex-nihilo-blue-talisman","alias":"Blue Talisman"},{"handle":"לחואי","alias":"Afternoon Swim"},{"handle":"אקס-ניהילו-לאסט-אין-פרדייז-יוניסקס","alias":"Lust in Paradise"},{"handle":"le-labo-santal-33","alias":"Santal 33"},{"handle":"attar-collection-musk-kashmir","alias":"Musk Kashmir"},{"handle":"bybozo-sea-breeze","alias":"Sea Breeze"},{"handle":"nishane-wulong-cha-x","alias":"Wūlóng Chá X"},{"handle":"לואי-ויטון-למיינסטי-יוניסקס","alias":"L’Immensité"},{"handle":"מייסון-פרנסיס-קורקדגאן-בקרט-רוז-540-יוניסקס","alias":"Baccarat Rouge 540"},{"handle":"amouage-reflection","alias":"Reflection Man"},{"handle":"ex-nihilo-fleur-narcotique","alias":"Fleur Narcotique"},{"handle":"xerjoff-naxos","alias":"Naxos"},{"handle":"אסנשיאל-פרפיומס-אמבר-לאטה-יוניסקס","alias":"Ambre Latte"},{"handle":"ווידיאן-לונדון-יוניסקס","alias":"London"},{"handle":"לב-לאבו-דה-מאטצ-ה","alias":"Thé Matcha 26"},{"handle":"parfums-de-marly-layton","alias":"Layton"},{"handle":"le-labo-the-noir-29","alias":"Thé Noir 29"},{"handle":"קריד-ווילד-וטיבר-יוניסקס","alias":"Wild Vetiver"},{"handle":"גרלן-אנגליקיו-נויר-יוניסקס","alias":"Angélique Noire"},{"handle":"bybozo-habibi","alias":"Habibi"},{"handle":"רוג-ה-אליסיום-נואר-יוניסקס","alias":"Elysium Noir"},{"handle":"initio-narcotic-delight","alias":"Narcotic Delight"},{"handle":"initio-psychedelic-love","alias":"Psychedelic Love"},{"handle":"לואי-ויטון-סימפוני-יוניסקס","alias":"Symphony"},{"handle":"creed-aventus-absolu","alias":"Aventus Absolu"},{"handle":"גרלן-נרולי-פליין-יוניסקס","alias":"Néroli Outrenoir"},{"handle":"parfums-de-marly-delina-exclusif","alias":"Delina Exclusif"},{"handle":"קיליאן-אנגל-שייר-און-דה-רוקס-יוניסקס","alias":"Angels’ Share On the Rocks"},{"handle":"ביירדו-לה-טוליפ-יוניסקס","alias":"La Tulipe"},{"handle":"בי-די-קיי-גריס-צ-רנל-יוניסקס","alias":"Gris Charnel"},{"handle":"מטייר-פרימר-ונילה-פאודר-אקסטריט-יוניסקס","alias":"Vanilla Powder Extrait"},{"handle":"לואי-ויטון-אטרף-רוויס-לאישה","alias":"Attrape-Rêves"},{"handle":"אקס-ניהילו-דה-הדוניסט-יוניסקס","alias":"The Hedonist"},{"handle":"קיליאן-אנגל-שייר-יוניסקס","alias":"Angels’ Share"},{"handle":"attar-al-has-skin-musk","alias":"Skin Musk"},{"handle":"איניטיו-ליפט-מי-אפ-יוניסקס","alias":"Lift Me Up"}];
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/[’'״׳`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const words=s=>norm(s).split(' ').filter(x=>x.length>2&&!['and','the','notes','absolute','oil','accord','extract'].includes(x));
 const set=a=>new Set(a);
@@ -9,7 +25,7 @@ const moodFamilies={fresh:['הדרים','פרשי','ירוק','אקוואטי'],
 const moodTokens={fresh:['bergamot','lemon','neroli','citrus','grapefruit','tea','mandarin','mint'],sweet:['vanilla','caramel','honey','praline','tonka','cinnamon'],wood:['sandalwood','cedar','oud','vetiver','patchouli','leather','wood'],clean:['musk','iris','aldehydes','ambroxan']};
 const catalog=inventory.filter(Boolean).map((p,i)=>{const known=metadata.find(m=>m.handle===p.handle);return {...known,...p,alias:known?.alias||p.title,name:known?.alias||p.title,rank:i+1};});
 const moods={balanced:'באותו כיוון',fresh:'יותר רענן',sweet:'יותר מתוק',wood:'יותר עצי',clean:'יותר נקי'};
-const volumes=[2,5,10,100], caps=[149,249,399,699], bottleCaps=[700,1000,1500,2000,3000];
+const volumes=[2,5,10,'full'], caps=[149,249,399,699], bottleCaps=[700,1000,1500,2000,3000,Infinity];
 const familyName={wood:'עצי',fresh:'פרשי והדרי',sweet:'מתוק וגורמנדי',floral:'פרחוני',clean:'נקי ומאסקי',spice:'ענברי ומתובל',oud:'עור ועוּד',water:'ימי ואקוואטי'};
 Object.assign(moodFamilies,{floral:['פרחוני','פרחים לבנים','פרחוני לבן','ורדי','ורד','floral','white floral'],spice:['ענברי','אמבר','מתובלן','מתובל','תבלינים','אוריינטלי','amber','spicy'],oud:['עוד','עור','עורי','מעושן','oud','leather','smoky'],water:['אקוואטי','ימי','מימי','מים','מלוח','aquatic','marine','ozonic']});
 Object.assign(moodTokens,{floral:['rose','jasmine','tuberose','peony','magnolia','violet','ylang','orange blossom','ורד','יסמין','טוברוז'],spice:['amber','cardamom','cinnamon','pepper','saffron','clove','ginger','nutmeg','אמבר','קינמון','הל','זעפרן'],oud:['oud','agarwood','leather','suede','smoke','incense','birch','עור','קטורת'],water:['marine','aquatic','water','salt','seaweed','ozonic','calone','מלח','אצות','אוזוני']});
@@ -19,40 +35,34 @@ function match(profile,mood,volume,cap,occasion,presence){
  const af=set(anchor?accords(anchor):(moodFamilies[group]||[]).map(norm));
  const nt=set(anchor?words(anchor.notes):moodTokens[group]||[]);
  const mf=set((moodFamilies[mood]||[]).map(norm)),mt=set(moodTokens[mood]||[]);
- const scored=catalog.filter(x=>x.handle!==profile&&x.sizes[volume]).map(x=>{
+ const bottle=volume==='full';
+ const scored=catalog.filter(x=>x.handle!==profile).map(x=>{
+  const variant=x.variants.filter(v=>bottle?v.volume>=30&&v.price<=cap:v.volume===volume&&v.price<=cap).sort((a,b)=>a.price-b.price||b.volume-a.volume)[0];
+  if(!variant)return null;
   const fam=accords(x), notes=words(x.notes), shared=overlap(fam,af), common=[...new Set(overlap(notes,nt))], wanted=overlap(fam,mf).length*2+[...new Set(overlap(notes,mt))].length;
-  const score=shared.length*9+common.length*3+wanted*4+(new Set(overlap(notes,set([...(prefs[occasion]||[]),...(prefs[presence]||[])]))).size)*1.5+(51-x.rank)/100;
+  const score=shared.length*9+common.length*3+wanted*4+(new Set(overlap(notes,set([...(prefs[occasion]||[]),...(prefs[presence]||[])]))).size)*1.5+1/(100+x.rank);
   const shown=x.families.filter(f=>af.has(norm(f))).slice(0,2);
   const reason=shown.length?'משפחת ריח משותפת: '+shown.join(' · '):x.families.length?'אופי הריח: '+x.families.slice(0,3).join(' · '):'נבחר לפי תווי ריח משותפים';
-  return {...x,...x.sizes[volume],volume,score,reason,related:shared.length+common.length+wanted};
- }).filter(x=>x.related>0).sort((a,b)=>b.score-a.score||a.rank-b.rank);
- if(volume===100){
-  const eligible=scored.filter(x=>x.price<=Math.min(3000,cap));
+  return {...x,...variant,score,reason,related:shared.length+common.length+wanted};
+ }).filter(x=>x&&x.related>0).sort((a,b)=>b.score-a.score||a.rank-b.rank);
+ if(bottle){
+  const eligible=scored.filter(x=>x.price<=cap);
   const valid=[];
   for(let i=0;i<eligible.length;i+=3){const items=eligible.slice(i,i+3);valid.push({items,total:items.reduce((s,x)=>s+x.price,0)});}
   return {bottle:true,valid,min:Infinity,profile:{goal:anchor?'בהשראת '+anchor.alias:'כיוון ריח: '+(familyName[group]||'לפי הבחירה')}};
  }
  const cheapest=scored.slice().sort((a,b)=>a.price-b.price).slice(0,3);
- const pool=[...new Map([...scored.slice(0,20),...cheapest].map(x=>[x.handle,x])).values()];
- const valid=[];
- for(let i=0;i<pool.length;i++)for(let j=i+1;j<pool.length;j++)for(let k=j+1;k<pool.length;k++){
-  const items=[pool[i],pool[j],pool[k]].sort((a,b)=>b.score-a.score), total=items.reduce((t,x)=>t+x.price,0);
-  if(total<=cap)valid.push({items,total,score:items.reduce((t,x)=>t+x.score,0)});
+ // Consider every ranked candidate, not just the first 20. Build non-overlapping groups.
+ const remaining=scored.slice(),valid=[];
+ function affordableTail(start,count,budget){if(count===0)return true;const costs=[];for(let i=start;i<remaining.length;i++){costs.push(remaining[i].price);costs.sort((a,b)=>a-b);if(costs.length>count)costs.pop();}return costs.length===count&&costs.reduce((a,b)=>a+b,0)<=budget+1e-8;}
+ while(remaining.length){
+  let count=3;while(count>0&&!affordableTail(0,count,cap))count--;if(!count)break;
+  const items=[],indices=[];let total=0,start=0;
+  for(let k=count;k>0;k--){for(let i=start;i<remaining.length;i++){const x=remaining[i];if(x.price+total<=cap+1e-8&&affordableTail(i+1,k-1,cap-total-x.price)){items.push(x);indices.push(i);total+=x.price;start=i+1;break;}}}
+  if(items.length!==count)break;
+  valid.push({items,total,score:items.reduce((s,x)=>s+x.score,0)});
+  for(const i of indices.reverse())remaining.splice(i,1);
  }
- if(!valid.length){
-   const singles=pool.filter(x=>x.price<=cap);
-   for(let i=0;i<singles.length;i++){
-     valid.push({items:[singles[i]],total:singles[i].price,score:singles[i].score});
-     for(let j=i+1;j<singles.length;j++){
-       const total=singles[i].price+singles[j].price;
-       if(total<=cap)valid.push({items:[singles[i],singles[j]],total,score:singles[i].score+singles[j].score});
-     }
-   }
- }
- valid.sort((a,b)=>b.items.length-a.items.length||b.score-a.score||a.total-b.total);
- const ranked=valid.slice(), ordered=[]; const used=new Set();
- for(const group of ranked){if(group.items.every(x=>!used.has(x.id))){ordered.push(group);group.items.forEach(x=>used.add(x.id));}}
- const selected=new Set(ordered); valid.splice(0,valid.length,...ordered,...ranked.filter(x=>!selected.has(x)));
  return {valid,min:cheapest.length===3?cheapest.reduce((t,x)=>t+x.price,0):Infinity,profile:{goal:anchor?'בהשראת '+anchor.alias:'כיוון ריח: '+(familyName[group]||'לפי הבחירה')}};
 }
 const $=s=>root.querySelector(s);
@@ -70,9 +80,9 @@ function fill(query=''){
 }
 fill();term.addEventListener('input',()=>fill(term.value));
 function budget(){
- const bottle=$('#finder').elements.volume.value==='100';
+ const bottle=$('#finder').elements.volume.value==='full';
  const sel=$('#cap');sel.replaceChildren();
- for(const cap of (bottle?bottleCaps:caps))option(sel,cap,'עד '+money(cap),cap===(bottle?3000:249));
+ for(const cap of (bottle?bottleCaps:caps))option(sel,cap,Number.isFinite(cap)?'עד '+money(cap):'ללא הגבלת תקציב',cap===(bottle?3000:249));
  $('#oc-cap-label').textContent=bottle?'תקציב לבקבוק':'תקציב כולל';
  $('#oc-cap-hint').textContent=bottle?'המחיר הוא לכל בקבוק בנפרד.':'התקציב חל על כל הבשמים שיוצעו יחד.';
 }
@@ -84,7 +94,7 @@ function choices(root,name,opts,checked){
 choices($('#moods'),'mood',Object.entries(moods),'balanced');
 choices($('#occasion'),'occasion',[['any','לא משנה'],['daily','יום־יום'],['night','ערב ודייט'],['gift','מתנה']], 'any');
 choices($('#presence'),'presence',[['any','פתוח/ה להכול'],['soft','קרוב לעור'],['bold','עם נוכחות']], 'any');
-choices($('#sizes'),'volume',volumes.map(n=>[n,n===100?'בקבוק מלא · 100 מ״ל':n+' מ״ל']),2);
+choices($('#sizes'),'volume',volumes.map(n=>[n,n==='full'?'בקבוק מלא':n+' מ״ל']),2);
 budget();
 $('#sizes').addEventListener('change',budget);
 choices($('#oc-path'),'lookup',[['family','לפי משפחת ריח'],['perfume','לפי בושם שאני אוהב']], 'family');
@@ -160,7 +170,7 @@ function render(focus){
 }
 $('#finder').addEventListener('submit',event=>{
  event.preventDefault();if(step!==2){advance();return;}const f=new FormData(event.currentTarget);index=0;
- const mood=String(f.get('mood'));if(!profileValue()){show(0);return;}state={...match(profileValue(),mood,Number(f.get('volume')),Number(f.get('cap')),String(f.get('occasion')),String(f.get('presence'))),mood};render(true);
+ const mood=String(f.get('mood'));if(!profileValue()){show(0);return;}state={...match(profileValue(),mood,f.get('volume')==='full'?'full':Number(f.get('volume')),Number(f.get('cap')),String(f.get('occasion')),String(f.get('presence'))),mood};render(true);
 });
 
 })();
