@@ -181,3 +181,242 @@
  .oc #results .oc-v3-add {font-size:12px}
  .oc #results .oc-v3-actions .oc-v3-add,.oc #results .oc-v3-next {font-size:15px}
 }
+/* ===== OLIGARCH LUXURY MOBILE FORM ===== */
+
+/* כל אזור השאלון */
+.oc .oc-cabinet,
+.osf .chooser {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* הכרטיס הראשי של השלבים */
+.oc .oc-step,
+.osf .chooser,
+.oc #results {
+  background: #ffffff !important;
+  border: 1px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* אזור השאלון עצמו */
+.osf .chooser {
+  padding: 22px 18px !important;
+  margin-top: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+/* כותרות */
+.oc h1,
+.oc h2,
+.oc h3,
+.osf .chooser h2 {
+  color: #111111 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.osf .chooser h2 {
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  margin-bottom: 18px !important;
+  text-align: center !important;
+}
+
+/* טקסטים משניים */
+.oc p,
+.oc label,
+.oc legend,
+.oc .muted,
+.oc .oc-cap-hint,
+.osf .chooser p {
+  color: #444444 !important;
+}
+
+/* פס התקדמות */
+.oc .oc-progress {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 10px !important;
+  margin-bottom: 28px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.oc .oc-progress li {
+  text-align: center !important;
+  font-size: 15px !important;
+  padding-top: 12px !important;
+  border-top: 3px solid #d9d9d9 !important;
+  color: #777 !important;
+}
+
+.oc .oc-progress li[aria-current="step"] {
+  border-top-color: #111111 !important;
+  color: #111111 !important;
+  font-weight: 700 !important;
+}
+
+/* שדות בחירה / pills */
+.oc .pills {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+
+.oc .pill,
+.oc .pills label,
+.oc .pills button {
+  min-height: 54px !important;
+  padding: 14px 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #111111 !important;
+  border-radius: 0 !important;
+  color: #111111 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+
+/* מצב בחירה */
+.oc .pill.is-active,
+.oc .pill[aria-pressed="true"],
+.oc input:checked + span,
+.oc input:checked + label,
+.oc .pills .active {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+
+/* select + input */
+.oc select,
+.oc input[type="search"],
+.oc input[type="text"] {
+  width: 100% !important;
+  min-height: 58px !important;
+  padding: 0 16px !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 18px !important;
+}
+
+/* details של "עוד שני דיוקים" */
+.oc .oc-extra {
+  border: 1px solid #111111 !important;
+  padding: 14px 14px 8px !important;
+  background: #fff !important;
+  margin-top: 18px !important;
+}
+
+.oc .oc-extra summary {
+  cursor: pointer !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+}
+
+/* אזור כפתורים תחתון */
+.oc .oc-actions {
+  display: grid !important;
+  grid-template-columns: 1fr 160px !important;
+  gap: 12px !important;
+  margin-top: 28px !important;
+}
+
+/* כפתורים */
+.oc .oc-actions .primary,
+.oc .oc-actions .secondary,
+.oc button.primary,
+.oc button.secondary {
+  min-height: 58px !important;
+  border-radius: 0 !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+}
+
+.oc .oc-actions .primary,
+.oc button.primary {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #111111 !important;
+}
+
+.oc .oc-actions .secondary,
+.oc button.secondary {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #111111 !important;
+}
+
+/* מובייל - פריסה מלאה */
+@media (max-width: 768px) {
+  .osf {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .oc .oc-cabinet,
+  .osf .chooser,
+  .oc #results {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .osf .chooser {
+    padding: 20px 14px !important;
+  }
+
+  .oc .pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .oc .oc-actions {
+    grid-template-columns: 1fr 120px !important;
+  }
+
+  .osf .chooser h2 {
+    font-size: 21px !important;
+  }
+}
+
+/* מובייל קטן */
+@media (max-width: 480px) {
+  .oc .pills {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .oc .oc-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .oc .oc-actions .secondary,
+  .oc .oc-actions .primary {
+    width: 100% !important;
+  }
+
+  .osf .chooser h2 {
+    font-size: 20px !important;
+  }
+
+  .oc select,
+  .oc input[type="search"],
+  .oc input[type="text"] {
+    font-size: 16px !important;
+  }
+}
