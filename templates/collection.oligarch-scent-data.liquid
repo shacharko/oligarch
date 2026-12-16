@@ -1,0 +1,22 @@
+{% layout none %}
+<meta name="robots" content="noindex, nofollow">
+{% paginate collection.products by 50 %}
+  <script type="application/json" id="oligarch-catalog-page">
+  {"page":{{ paginate.current_page | json }},"pages":{{ paginate.pages | json }},"products":[null
+  {%- for p in collection.products -%}
+    {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+    {%- assign title_lc = p.title | downcase -%}
+    {%- if p.gift_card? or title_lc contains 'מארז' or title_lc contains 'discovery set' or p.metafields.custom.is_sample_set.value or p.metafields.custom.brand_set_sample.value or p.metafields.custom.sample_kit_products.value != blank -%}{%- continue -%}{%- endif -%}
+    {%- capture catalog_variants -%}
+      {%- for v in p.variants -%}
+        {%- if v.available == false -%}{%- continue -%}{%- endif -%}
+        {%- if v.inventory_management != blank and v.inventory_quantity <= 0 -%}{%- continue -%}{%- endif -%}
+        ,{"id":{{ v.id | append: '' | json }},"price":{{ v.price | divided_by: 100.0 | json }},"options":{{ v.options | json | replace: '<', '\u003c' }}{%- if v.featured_image %},"image":{{ v.featured_image | image_url: width: 480 | json | replace: '<', '\u003c' }}{%- endif -%}}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if catalog_variants == blank -%}{%- continue -%}{%- endif -%}
+    ,{"handle":{{ p.handle | json }},"title":{{ p.title | json | replace: '<', '\u003c' }},"brand":{{ p.vendor | json | replace: '<', '\u003c' }},"url":{{ p.url | json | replace: '<', '\u003c' }},"kind":{{ p.category.full_name | json | replace: '<', '\u003c' }},"families":{{ p.metafields.custom.scent_family.value | json | replace: '<', '\u003c' }},"notes":{% capture notes %}{{ p.metafields.custom.head_notes.value }} {{ p.metafields.custom.middle_notes.value }} {{ p.metafields.custom.base_notes.value }}{% endcapture %}{{ notes | strip_html | strip | json | replace: '<', '\u003c' }}{%- if p.featured_image %},"image":{{ p.featured_image | image_url: width: 480 | json | replace: '<', '\u003c' }}{%- endif -%},"variants":[null{{ catalog_variants }}]}
+  {%- endfor -%}
+  ]}
+  </script>
+{% endpaginate %}
