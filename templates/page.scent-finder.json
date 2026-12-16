@@ -11,10 +11,26 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "enable_animation": true,
+        "content_width": "custom",
+        "custom_content_width": 700
+      }
+    },
+    "oligarch_scent_finder_xjwT8t": {
+      "type": "oligarch-scent-finder",
+      "name": "יועץ הבישום של אוליגארך",
+      "settings": {
+        "edition": "OLIGARCH SCENT ATELIER",
+        "title": "איזה ריח מרגיש כמוכם?",
+        "intro": "",
+        "scent_products": []
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "oligarch_scent_finder_xjwT8t"
   ]
 }
