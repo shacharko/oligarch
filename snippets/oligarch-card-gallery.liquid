@@ -7,7 +7,7 @@
 
 {% assign gallery_count = prod.images.size | at_most: 4 %}
 
-<div class="oli-gallery">
+<div class="oli-gallery swiper-no-swiping">
   <a class="product-item__image-link oli-track"
      href="{{ prod.url | within: collection }}"
      aria-label="{{ prod.title | escape }}"
