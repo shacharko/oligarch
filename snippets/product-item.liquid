@@ -11,7 +11,12 @@
   if settings.product_listing_show_second_image_on_hover and prod.media.size > 1
     assign show_multiple_images = true
   endif
+assign oligarch_card_gallery = false
 
+if request.page_type == 'collection' and prod.images.size > 1
+  assign oligarch_card_gallery = true
+  assign show_multiple_images = false
+endif
   assign current_variant = prod.selected_or_first_available_variant
 
   assign mobile_column_count = 2
@@ -179,6 +184,9 @@
 >
   <div class="product-item__inner">
     <div class="product-item__media {%- if show_multiple_images %} product-item__media--multiple-images {%- endif %}">
+      {% if oligarch_card_gallery %}
+  {% render 'oligarch-card-gallery', prod: prod, sizes: sizes %}
+{% else %}
       <a class="product-item__image-link" href="{{ prod.url | within: collection }}" aria-label="{{ prod.title }}">
         {%- liquid
           assign image_wrapper_class = 'product-item__image'
@@ -216,6 +224,7 @@
           %}
         {%- endif -%}
       </a>
+      {% endif %}
   {% unless placeholder %}
         {%- render 'product-badges',
           prod: prod,
