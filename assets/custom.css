@@ -3880,3 +3880,30 @@ body.template-collection .oligarch-desc .desc-button {
 .quick-product .product__description .rte [style] {
   text-align: center !important;
 }
+/* OLIGARCH - Compact All Homepage Collections */
+
+body.template-index .featured-collection-slider {
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+
+body.template-index
+.featured-collection-slider__meta {
+  margin-bottom: 12px !important;
+}
+
+@media screen and (max-width: 749px) {
+
+  body.template-index .featured-collection-slider {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+
+  body.template-index .featured-collection-slider
+  .section-introduction__subheading {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 6px !important;
+  }
+
+}
