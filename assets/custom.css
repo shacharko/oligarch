@@ -3989,8 +3989,8 @@ body.template-index .oligarch-brand-heading span {
 /* All product carousels */
 
 body.template-index #MainContent .featured-collection-slider {
-  padding-top: 16px !important;
-  padding-bottom: 16px !important;
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
 }
 
 body.template-index #MainContent
