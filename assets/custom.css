@@ -3229,3 +3229,10 @@ html[dir="rtl"] .product__primary .accordion__content p {
   padding: 0 !important;
   line-height: 1.3 !important;
 }
+/* OLIGARCH - Clearer product badges */
+
+.product-item .product-badges .product-badge {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+}
