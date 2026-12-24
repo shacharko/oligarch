@@ -3770,3 +3770,43 @@ body.template-collection .oligarch-desc .desc-button {
     font-size: 23px !important;
   }
 }
+/* OLIGARCH - Quick View Desktop Alignment */
+
+@media screen and (min-width: 960px) {
+
+  .quick-product--right-viewport {
+    padding-inline: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .quick-product--right-inner {
+    padding-inline: 0 !important;
+    text-align: center !important;
+  }
+
+  .quick-product--right-viewport--footer {
+    padding: 0 24px 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .quick-product .product__color-chips {
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .quick-product .product__chip {
+    margin: 0 !important;
+  }
+
+  .quick-product .inventory-counter {
+    text-align: center !important;
+  }
+
+  .quick-product .product-form__cart-submit {
+    width: 100% !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+  }
+
+}
