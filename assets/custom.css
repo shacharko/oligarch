@@ -3342,3 +3342,98 @@ body.template-collection .mobile-filters__button {
   color: #B22222 !important;
   font-weight: 600 !important;
 }
+
+/* OLIGARCH - Editorial brand collection */
+
+body.template-collection
+#MainContent:has(> [id$="__image_hero_hhamkD"]):has(> [id$="__custom_liquid_CCGYUK"] .oligarch-desc) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  direction: rtl;
+  column-gap: 0;
+  row-gap: 8px;
+}
+
+/* Keep product catalog full width */
+body.template-collection #MainContent > .shopify-section {
+  grid-column: 1 / -1;
+}
+
+/* Brand image - left */
+body.template-collection
+#MainContent > [id$="__image_hero_hhamkD"] {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 10px !important;
+  margin: 0 !important;
+}
+
+/* Brand description - right */
+body.template-collection
+#MainContent > [id$="__custom_liquid_CCGYUK"] {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 10px !important;
+  margin: 0 !important;
+}
+
+body.template-collection
+[id$="__image_hero_hhamkD"] .image-hero {
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 auto !important;
+}
+
+/* Description styling */
+body.template-collection
+[id$="__custom_liquid_CCGYUK"] .oligarch-desc {
+  text-align: right !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  max-width: 480px;
+}
+
+.oligarch-desc .desc-content {
+  line-height: 1.5 !important;
+}
+
+.oligarch-desc .desc-button {
+  margin: 2px 0 0 !important;
+  padding: 4px 0 !important;
+}
+
+/* Reduce space before product filters */
+body.template-collection
+#MainContent > .shopify-section > .collection {
+  padding-top: 8px !important;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 749px) {
+
+  body.template-collection
+  [id$="__custom_liquid_CCGYUK"] .desc-content {
+    font-size: 13px !important;
+    max-height: 9em !important;
+  }
+
+  body.template-collection
+  [id$="__custom_liquid_CCGYUK"] .desc-content
+  :is(h1, h2, h3) {
+    font-size: 20px !important;
+    margin: 0 0 6px !important;
+  }
+
+  .oligarch-desc .desc-button {
+    font-size: 12px !important;
+  }
+
+  .oligarch-desc .desc-toggle:checked
+  ~ .desc-content {
+    max-height: none !important;
+  }
+}
