@@ -1,0 +1,224 @@
+
+{% doc %}
+  Product card image carousel.
+  @param {product} prod - Product
+  @param {string} sizes - Responsive image sizes
+{% enddoc %}
+
+{% assign gallery_count = prod.images.size | at_most: 4 %}
+
+<div class="oli-gallery">
+  <a class="product-item__image-link oli-track"
+     href="{{ prod.url | within: collection }}"
+     aria-label="{{ prod.title | escape }}"
+     dir="ltr">
+
+    <div class="oli-slide">
+      {{ prod.featured_image
+        | image_url: width: 900
+        | image_tag: sizes: sizes, widths: '180,270,360,540,720,900'
+      }}
+    </div>
+
+    {% assign shown = 1 %}
+    {% for photo in prod.images %}
+      {% if photo.id != prod.featured_image.id %}
+        {% if shown >= gallery_count %}
+          {% break %}
+        {% endif %}
+
+        <div class="oli-slide">
+          {{ photo
+            | image_url: width: 900
+            | image_tag: loading: 'lazy', sizes: sizes, widths: '180,270,360,540,720,900'
+          }}
+        </div>
+
+        {% assign shown = shown | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </a>
+
+  <button type="button"
+          class="oli-arrow oli-prev"
+          data-oli-step="-1"
+          aria-label="{{ 'general.accessibility.carousel_previous' | t }}">
+    &#8249;
+  </button>
+
+  <button type="button"
+          class="oli-arrow oli-next"
+          data-oli-step="1"
+          aria-label="{{ 'general.accessibility.carousel_next' | t }}">
+    &#8250;
+  </button>
+
+  <div class="oli-progress" dir="ltr">
+    {% for i in (1..gallery_count) %}
+      <button type="button"
+              data-oli-slide="{{ forloop.index0 }}"
+              aria-label="{{ 'general.accessibility.carousel_select' | t: number: i }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+      </button>
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+.oli-gallery {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.oli-gallery .oli-track {
+  display: flex !important;
+  width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  direction: ltr;
+}
+
+.oli-track::-webkit-scrollbar {
+  display: none;
+}
+
+.oli-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  scroll-snap-align: start;
+  background: #fff;
+}
+
+.oli-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.oli-progress {
+  display: flex;
+  width: 100%;
+  margin: 2px 0;
+}
+
+.oli-progress button {
+  flex: 1;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.oli-progress button::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: #dedede;
+}
+
+.oli-progress button[aria-current="true"]::after {
+  background: #171717;
+}
+
+.oli-arrow {
+  position: absolute;
+  top: 45%;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: #fff;
+  color: #171717;
+  border: 1px solid #ddd;
+  border-radius: 0;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.oli-prev {
+  left: 4px;
+}
+
+.oli-next {
+  right: 4px;
+}
+
+.oli-gallery:hover .oli-arrow,
+.oli-gallery:focus-within .oli-arrow {
+  opacity: 1;
+}
+
+@media (max-width: 959px) {
+  .oli-gallery .oli-arrow {
+    display: none;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(() => {
+  const update = (track) => {
+    if (!track.clientWidth) return;
+
+    const gallery = track.closest('.oli-gallery');
+    const index = Math.round(
+      track.scrollLeft / track.clientWidth
+    );
+
+    gallery.querySelectorAll('[data-oli-slide]').forEach((button, i) => {
+      button.setAttribute(
+        'aria-current',
+        i === index ? 'true' : 'false'
+      );
+    });
+  };
+
+  document.addEventListener('scroll', (event) => {
+    if (event.target.matches?.('.oli-track')) {
+      update(event.target);
+    }
+  }, true);
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest(
+      '[data-oli-slide], [data-oli-step]'
+    );
+
+    if (!button) return;
+
+    const gallery = button.closest('.oli-gallery');
+    if (!gallery) return;
+
+    const track = gallery.querySelector('.oli-track');
+    if (!track.clientWidth) return;
+
+    let index = Math.round(
+      track.scrollLeft / track.clientWidth
+    );
+
+    index = button.hasAttribute('data-oli-slide')
+      ? Number(button.dataset.oliSlide)
+      : index + Number(button.dataset.oliStep);
+
+    index = Math.max(
+      0, Math.min(track.children.length - 1, index)
+    );
+
+    track.scrollTo({
+      left: index * track.clientWidth,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth'
+    });
+  });
+})();
+{% endjavascript %}
