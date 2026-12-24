@@ -45,7 +45,7 @@
       "settings": {
         "custom_liquid": "{% render 'brand-logos-marquee', speed_s: 30, logo_h: 80, gap_px: 80, link_to_collections: true %}",
         "divider_style": "none",
-        "section_padding": "section--vertical-padding-none"
+        "section_padding": "section--vertical-padding-bottom-only"
       }
     },
     "custom_liquid_bNCRHe": {
