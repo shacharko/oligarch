@@ -3336,3 +3336,9 @@ body.template-collection .mobile-filters__button {
   font-weight: 500 !important;
   min-height: 44px !important;
 }
+/* OLIGARCH - Sold out badge */
+
+.product-item .product-badges .product-badge--sold-out {
+  color: #B22222 !important;
+  font-weight: 600 !important;
+}
