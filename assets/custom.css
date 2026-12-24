@@ -3411,29 +3411,3 @@ body.template-collection
 #MainContent > .shopify-section > .collection {
   padding-top: 8px !important;
 }
-
-/* Mobile layout */
-@media screen and (max-width: 749px) {
-
-  body.template-collection
-  [id$="__custom_liquid_CCGYUK"] .desc-content {
-    font-size: 13px !important;
-    max-height: 9em !important;
-  }
-
-  body.template-collection
-  [id$="__custom_liquid_CCGYUK"] .desc-content
-  :is(h1, h2, h3) {
-    font-size: 20px !important;
-    margin: 0 0 6px !important;
-  }
-
-  .oligarch-desc .desc-button {
-    font-size: 12px !important;
-  }
-
-  .oligarch-desc .desc-toggle:checked
-  ~ .desc-content {
-    max-height: none !important;
-  }
-}
