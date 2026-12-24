@@ -3660,3 +3660,113 @@ body.template-collection .oligarch-desc .desc-button {
     line-height: 1.8;
   }
 }
+/* OLIGARCH - Luxury Quick View */
+
+.quick-product .product__block--product-header-inner {
+  gap: 5px !important;
+}
+
+.quick-product .oligarch-vendor-logo img {
+  width: 100px !important;
+  height: 40px !important;
+  object-fit: contain !important;
+}
+
+.quick-product .product__title {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+.quick-product .product__sku {
+  display: none !important;
+}
+
+/* Prices */
+
+.quick-product [data-price] {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+}
+
+.quick-product .product__price:has(
+  [data-compare-price]:not(:empty)
+) [data-price] {
+  color: #80603c !important;
+}
+
+.quick-product [data-compare-price] {
+  font-size: 14px !important;
+  color: #888888 !important;
+}
+
+.quick-product .product__price-displayed-discount:not(:empty) {
+  color: #80603c !important;
+  border-color: #80603c !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  padding: 3px 6px !important;
+}
+
+/* Size selection */
+
+.quick-product .product__color-chips {
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.quick-product .product__option[dir="rtl"] .product__chip {
+  border-radius: 0 !important;
+  min-height: 62px !important;
+  min-width: 0 !important;
+  padding: 8px 4px !important;
+  font-size: 15px !important;
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+  box-shadow: none !important;
+}
+
+.quick-product .product__option[dir="rtl"] .product__chip.selected {
+  background: #f4f0ea !important;
+  border: 1px solid #80603c !important;
+  box-shadow: none !important;
+}
+
+.quick-product .oligarch-size-price {
+  font-size: 12px !important;
+}
+
+/* Compact information */
+
+.quick-product .product__description,
+.quick-product .inventory-counter__bar {
+  display: none !important;
+}
+
+.quick-product .inventory-counter__message {
+  font-size: 13px !important;
+}
+
+.quick-product .product__block--medium {
+  margin-top: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+.quick-product .quick-view-view-product-details-link {
+  font-size: 12px !important;
+  margin-top: 6px !important;
+}
+
+/* Add to cart */
+
+.quick-product .product-form__cart-submit {
+  border-radius: 0 !important;
+  min-height: 48px !important;
+  font-size: 16px !important;
+}
+
+@media screen and (min-width: 750px) {
+  .quick-product .product__title {
+    font-size: 23px !important;
+  }
+}
