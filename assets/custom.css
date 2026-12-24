@@ -4029,8 +4029,8 @@ body.template-index .featured-collection-slider
 
   body.template-index #MainContent
 .featured-collection-slider {
-  padding-top: 18px !important;
-  padding-bottom: 20px !important;
+  padding-top: 8px !important;
+padding-bottom: 10px !important;
 }
 
   body.template-index .af-logos__vp {
