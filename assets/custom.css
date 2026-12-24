@@ -2968,3 +2968,125 @@ html[dir="rtl"] .product__primary .accordion__content p {
 
 }
 /* END OLIGARCH - Video Section Spacing */
+
+
+/* OLIGARCH - Luxury product cards */
+
+/* Remove product card borders */
+.product-item .product-item__inner {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff;
+  height: 100%;
+}
+
+/* Product image */
+.product-item .product-item__media {
+  border-radius: 0 !important;
+  background: #ffffff;
+}
+
+.product-item .product-item__image img {
+  object-fit: contain !important;
+}
+
+/* Product information */
+.product-item .product-item__meta {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1;
+  padding: 12px 4px 0 !important;
+  gap: 10px;
+  text-align: center;
+}
+
+.product-item .product-item__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* Brand name */
+.product-item .product-item__product-vendor {
+  order: -1;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #111111 !important;
+  margin: 0 !important;
+}
+
+/* Product name */
+.product-item .product-item__product-title {
+  font-family: Arial, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+  min-height: 2.8em;
+  margin: 0 !important;
+}
+
+/* Prices */
+.product-item .product-item__price {
+  font-family: Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5;
+  margin: 4px 0 0 !important;
+}
+
+.product-item .old_price {
+  color: #777777 !important;
+  text-decoration: line-through;
+  font-weight: 400 !important;
+}
+
+.product-item .sale {
+  color: #80613d !important;
+  font-weight: 600 !important;
+}
+
+/* Hide reviews only in product catalog */
+.product-item .jdgm-preview-badge {
+  display: none !important;
+}
+
+/* Align purchase buttons */
+.product-item .product-item__product-form {
+  width: 100%;
+  margin-top: auto !important;
+}
+
+/* Elegant rectangular button */
+.product-item .product-item__meta
+.btn[data-quick-shop-trigger] {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100% !important;
+  min-height: 44px !important;
+  margin-top: auto !important;
+  padding: 10px 8px !important;
+  border: 1px solid #222222 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #222222 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Button hover */
+.product-item .product-item__meta
+.btn[data-quick-shop-trigger]:hover {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
