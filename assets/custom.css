@@ -3880,6 +3880,67 @@ body.template-collection .oligarch-desc .desc-button {
 .quick-product .product__description .rte [style] {
   text-align: center !important;
 }
+/* OLIGARCH - Compact Homepage Spacing */
+
+/* Brand logos */
+
+#MainContent > [id$="__custom_liquid_Yhm46m"] > .section {
+  padding-bottom: 6px !important;
+}
+
+#MainContent .oligarch-brand-heading {
+  padding: 8px 15px 2px !important;
+}
+
+/* Homepage product collections */
+
+#MainContent > [id$="__featured_collection_slider_XGaJkm"]
+.featured-collection-slider {
+  padding-top: 16px !important;
+}
+
+#MainContent .featured-collection-slider__meta {
+  margin-bottom: 12px !important;
+  padding-bottom: 0 !important;
+}
+
+#MainContent .featured-collection-slider
+.section-introduction__heading::after {
+  margin: 8px auto !important;
+}
+
+#MainContent .featured-collection-slider
+.section-introduction__subheading {
+  margin: 0 auto 6px !important;
+  line-height: 1.55 !important;
+}
+
+#MainContent .featured-collection-slider
+.section-introduction__button {
+  margin-top: 6px !important;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 749px) {
+
+  #MainContent > [id$="__custom_liquid_Yhm46m"]
+  .af-logos__vp {
+    min-height: 78px !important;
+  }
+
+  #MainContent > [id$="__custom_liquid_Yhm46m"]
+  .af-logos__item {
+    height: 78px !important;
+    padding: 6px !important;
+  }
+
+  #MainContent > [id$="__featured_collection_slider_XGaJkm"]
+  .featured-collection-slider {
+    padding-top: 8px !important;
+  }
+
+}
 /* OLIGARCH - Compact All Homepage Collections */
 
 body.template-index .featured-collection-slider {
@@ -3904,6 +3965,81 @@ body.template-index
     font-size: 14px !important;
     line-height: 1.5 !important;
     margin-bottom: 6px !important;
+  }
+
+}
+/* OLIGARCH - Compact Homepage Final */
+
+/* Brand logos */
+
+body.template-index #MainContent
+[id$="__custom_liquid_Yhm46m"] > .section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body.template-index .oligarch-brand-heading {
+  padding: 6px 12px 4px !important;
+}
+
+body.template-index .oligarch-brand-heading span {
+  margin-top: 3px !important;
+}
+
+/* All product carousels */
+
+body.template-index #MainContent .featured-collection-slider {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+body.template-index #MainContent
+.featured-collection-slider__meta {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  padding: 0 !important;
+}
+
+body.template-index .featured-collection-slider
+.section-introduction {
+  gap: 0 !important;
+  padding-block: 0 !important;
+}
+
+body.template-index .featured-collection-slider
+.section-introduction__heading::after {
+  margin: 6px auto !important;
+}
+
+body.template-index .featured-collection-slider
+.section-introduction__subheading {
+  margin: 0 auto 4px !important;
+  line-height: 1.5 !important;
+}
+
+body.template-index .featured-collection-slider
+.section-introduction__button {
+  margin: 4px auto 0 !important;
+  padding: 0 !important;
+}
+
+/* Mobile - extra compact */
+
+@media screen and (max-width: 749px) {
+
+  body.template-index #MainContent
+  .featured-collection-slider {
+    padding-top: 8px !important;
+    padding-bottom: 10px !important;
+  }
+
+  body.template-index .af-logos__vp {
+    min-height: 78px !important;
+  }
+
+  body.template-index .af-logos__item {
+    height: 78px !important;
+    padding: 6px !important;
   }
 
 }
