@@ -118,7 +118,7 @@
         "overlay_title_background": "#000000",
         "enable_animation": true,
         "divider_style": "none",
-        "section_padding": "section--vertical-padding-none"
+        "section_padding": "section--vertical-padding-bottom-only"
       }
     },
     "custom_liquid_97CHAd": {
