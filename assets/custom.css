@@ -3855,3 +3855,28 @@ body.template-collection .oligarch-desc .desc-button {
   }
 
 }
+/* OLIGARCH - Quick View Description */
+
+.quick-product .product__description {
+  display: block !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 8px 0 12px !important;
+  padding: 0 !important;
+  max-height: 120px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+}
+
+.quick-product .product__description .rte,
+.quick-product .product__description .rte * {
+  text-align: center !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  padding: 0 !important;
+}
+
+.quick-product .product__description .rte [style] {
+  text-align: center !important;
+}
