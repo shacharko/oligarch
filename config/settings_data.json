@@ -77,7 +77,7 @@
     "enable_cross_sells": true,
     "cross_sells_heading": "מוצרים ששווה להוסיף",
     "cross_sells_max_products": 5,
-    "collection": "קולקציית-מארזים-כללית",
+    "collection": "best-seller",
     "quick_search_product_style": "columns",
     "quick_search_show_vendor": false,
     "quick_search_suggested_links": [],
