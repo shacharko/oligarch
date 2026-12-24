@@ -3996,7 +3996,7 @@ body.template-index #MainContent .featured-collection-slider {
 body.template-index #MainContent
 .featured-collection-slider__meta {
   margin-top: 0 !important;
-  margin-bottom: 8px !important;
+  margin-bottom: 16px !important;
   padding: 0 !important;
 }
 
@@ -4028,10 +4028,10 @@ body.template-index .featured-collection-slider
 @media screen and (max-width: 749px) {
 
   body.template-index #MainContent
-  .featured-collection-slider {
-    padding-top: 8px !important;
-    padding-bottom: 10px !important;
-  }
+.featured-collection-slider {
+  padding-top: 18px !important;
+  padding-bottom: 20px !important;
+}
 
   body.template-index .af-logos__vp {
     min-height: 78px !important;
