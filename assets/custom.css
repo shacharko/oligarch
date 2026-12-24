@@ -3553,3 +3553,11 @@ body.template-collection .oligarch-desc .desc-button {
     overflow-y: auto !important;
   }
 }
+/* Center collection read more button */
+
+body.template-collection .oligarch-desc .desc-button {
+  display: table !important;
+  width: fit-content !important;
+  margin: 8px auto 0 !important;
+  text-align: center !important;
+}
