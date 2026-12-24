@@ -3197,3 +3197,35 @@ html[dir="rtl"] .product__primary .accordion__content p {
 .product-item .product-badges .product-badge--sale {
   color: #80613d !important;
 }
+
+
+/* OLIGARCH - Compact product information */
+
+.product-item .product-item__meta {
+  padding: 6px 4px 0 !important;
+  gap: 8px !important;
+}
+
+.product-item .product-item__text {
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.product-item .product-item__product-vendor {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.product-item .product-item__product-title {
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+}
+
+.product-item .product-item__price {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+}
