@@ -3810,3 +3810,48 @@ body.template-collection .oligarch-desc .desc-button {
   }
 
 }
+/* OLIGARCH - Red Sale Price */
+
+.quick-product .product__price:has(
+  [data-compare-price]:not(:empty)
+) [data-price] {
+  color: #B71C1C !important;
+}
+
+.quick-product .product__price-displayed-discount:not(:empty) {
+  color: #B71C1C !important;
+  border: 1px solid #B71C1C !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* OLIGARCH - Centered Mobile Quick View */
+
+@media screen and (max-width: 749px) {
+
+  .quick-product--wrap .quick-product--modal__inner {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100% - 24px) !important;
+    max-width: 420px !important;
+    max-height: 85vh !important;
+    max-height: 85dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    overflow-y: auto !important;
+  }
+
+  .quick-product .product-form__cart-submit {
+    border-radius: 0 !important;
+  }
+
+  .quick-product .inventory-counter {
+    text-align: center !important;
+  }
+
+}
