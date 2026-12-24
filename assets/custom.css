@@ -3090,3 +3090,68 @@ html[dir="rtl"] .product__primary .accordion__content p {
   background: #111111 !important;
   color: #ffffff !important;
 }
+
+
+/* OLIGARCH - Luxury product badges */
+
+.product-item .product-item__media {
+  position: relative !important;
+}
+
+/* Place badges over product image */
+.product-item .product-badges {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 5px !important;
+  width: max-content !important;
+  max-width: calc(100% - 48px);
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Minimal rectangular badge */
+.product-item .product-badge {
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px;
+  line-height: 1.3 !important;
+  padding: 4px 7px !important;
+  margin: 0 !important;
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #222 !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+/* Sale badge */
+.product-item .product-badge--sale {
+  background: #f7f4ef !important;
+  color: #80613d !important;
+  border: 1px solid #80613d !important;
+}
+
+/* Best seller badge */
+.product-item .product-badge[data-handle*="best"] {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #111 !important;
+}
+
+/* New badge */
+.product-item .product-badge[data-handle="new"] {
+  background: #fff !important;
+  color: #111 !important;
+  border-color: #111 !important;
+}
