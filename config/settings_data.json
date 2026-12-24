@@ -63,7 +63,7 @@
     "enable_quick_view": true,
     "product_listing_show_siblings_product_image": false,
     "show_product_card_chips": true,
-    "product_listing_aspect_ratio": "portrait",
+    "product_listing_aspect_ratio": "square",
     "product_listing_show_rating": true,
     "product_listing_show_discount": false,
     "product_listing_discount_format": "percent_off",
