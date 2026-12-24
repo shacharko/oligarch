@@ -13,7 +13,7 @@
   endif
 assign oligarch_card_gallery = false
 
-if request.page_type == 'collection' and prod.images.size > 1
+if prod.images.size > 1
   assign oligarch_card_gallery = true
   assign show_multiple_images = false
 endif
