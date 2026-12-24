@@ -3047,7 +3047,7 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 .product-item .sale {
-  color: #80613d !important;
+  color: #B71C1C !important;
   font-weight: 600 !important;
 }
 
@@ -3138,7 +3138,7 @@ html[dir="rtl"] .product__primary .accordion__content p {
 /* Sale badge */
 .product-item .product-badge--sale {
   background: #f7f4ef !important;
-  color: #80613d !important;
+  color: #B71C1C !important;
   border: 1px solid #80613d !important;
 }
 
@@ -3195,7 +3195,7 @@ html[dir="rtl"] .product__primary .accordion__content p {
 }
 
 .product-item .product-badges .product-badge--sale {
-  color: #80613d !important;
+  color: #B71C1C !important;
 }
 
 
