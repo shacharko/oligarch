@@ -3260,3 +3260,79 @@ html[dir="rtl"] .product__primary .accordion__content p {
   padding: 0 !important;
   margin: 0 !important;
 }
+
+/* OLIGARCH - Luxury collection page */
+
+/* Clean collection banner */
+body.template-collection .image-hero,
+body.template-collection .image-hero__inner,
+body.template-collection .image-hero__image-container,
+body.template-collection .image-hero img {
+  border-radius: 0 !important;
+}
+
+/* Minimal collection description */
+body.template-collection .oligarch-desc {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #fff !important;
+  padding: 10px 18px !important;
+  margin: 12px auto !important;
+  text-align: center;
+}
+
+/* Elegant typography */
+.oligarch-desc .desc-content {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  max-height: 7em !important;
+}
+
+.oligarch-desc .desc-content h1,
+.oligarch-desc .desc-content h2,
+.oligarch-desc .desc-content h3 {
+  font-size: 23px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 1.3 !important;
+  margin: 0 0 10px !important;
+}
+
+.oligarch-desc .desc-content p {
+  margin: 0 0 6px !important;
+}
+
+/* Preserve expanded description */
+.oligarch-desc .desc-toggle:checked
+~ .desc-content {
+  max-height: none !important;
+}
+
+/* Minimal read more */
+.oligarch-desc .desc-button {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 10px 12px !important;
+  margin-top: 5px !important;
+}
+
+.oligarch-desc .desc-toggle:focus-visible
+~ .desc-button {
+  outline: 2px solid #222;
+}
+
+/* Elegant filter button */
+body.template-collection .mobile-filters__button {
+  background: #fff !important;
+  border: 1px solid #222 !important;
+  border-radius: 0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  min-height: 44px !important;
+}
