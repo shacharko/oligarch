@@ -3155,3 +3155,45 @@ html[dir="rtl"] .product__primary .accordion__content p {
   color: #111 !important;
   border-color: #111 !important;
 }
+
+/* OLIGARCH - Minimal badge strip */
+
+.product-item .product-item__media {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+}
+
+.product-item .product-item__media > .product-badges {
+  position: static !important;
+  order: -1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  align-content: center !important;
+  direction: ltr;
+  gap: 4px 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 4px 4px 4px 36px !important;
+  margin: 0 !important;
+}
+
+.product-item .product-badges .product-badge {
+  background: transparent !important;
+  border: none !important;
+  color: #222222 !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  padding: 2px 0 !important;
+  letter-spacing: 0.4px;
+  line-height: 1.3 !important;
+}
+
+.product-item .product-badges .product-badge--sale {
+  color: #80613d !important;
+}
