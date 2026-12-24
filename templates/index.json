@@ -30,20 +30,20 @@
       "name": "OLIGARCH Hero",
       "settings": {}
     },
-    "custom_liquid_Yhm46m": {
-      "type": "custom-liquid",
-      "name": "t:sections.custom_liquid.presets.name",
-      "settings": {
-        "custom_liquid": "{% render 'brand-logos-marquee', speed_s: 30, logo_h: 80, gap_px: 80, link_to_collections: true %}",
-        "divider_style": "none",
-        "section_padding": "section--vertical-padding-none"
-      }
-    },
     "custom_liquid_XTW9NR": {
       "type": "custom-liquid",
       "name": "t:sections.custom_liquid.presets.name",
       "settings": {
         "custom_liquid": "<section class=\"oligarch-intro\" dir=\"rtl\">\n\n  <div class=\"oi-accent\">\n    OLIGARCH NICHE PERFUMERY\n  </div>\n\n  <h2 class=\"oi-title\">\n    יש אנשים שנכנסים לחדר,<br>\n    ויש כאלה <strong>שמשאירים חותם.</strong>\n  </h2>\n\n  <p class=\"oi-description\">\n    ניחוחות יוצאי דופן מבתי הבישום המובילים בעולם.\n  </p>\n\n  <div class=\"oi-rating\" dir=\"ltr\">\n    <span>★★★★★</span>\n    <span>4.9/5</span>\n  </div>\n\n  <p class=\"oi-reviews\">\n    למעלה מ-600 ביקורות של לקוחות\n  </p>\n\n  <div class=\"oi-stats\">\n    <div class=\"oi-stat\">\n      <span class=\"oi-number\" dir=\"ltr\">600+</span>\n      <span>יצירות ניחוח</span>\n    </div>\n\n    <div class=\"oi-separator\"></div>\n\n    <div class=\"oi-stat\">\n      <span class=\"oi-number\" dir=\"ltr\">60+</span>\n      <span>בתי בישום בינלאומיים</span>\n    </div>\n  </div>\n\n  <a class=\"oi-button\" href=\"/collections/all\">\n    גלו את הקולקציה ←\n  </a>\n\n</section>\n\n<style>\n.oligarch-intro {\n  background: #fff;\n  color: #111;\n  text-align: center;\n  max-width: 850px;\n  margin: 0 auto;\n  padding: 40px 20px 16px;\n}\n\n.oi-accent {\n  font-size: 11px;\n  letter-spacing: 3px;\n  margin-bottom: 20px;\n  direction: ltr;\n}\n\n.oi-title {\n  font-size: 28px;\n  font-weight: 400;\n  line-height: 1.4;\n  margin: 0 0 16px;\n}\n\n.oi-title strong {\n  font-weight: 600;\n}\n\n.oi-description {\n  font-size: 15px;\n  line-height: 1.7;\n  color: #555;\n  margin: 0 0 22px;\n}\n\n.oi-rating {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 10px;\n  font-size: 17px;\n}\n\n.oi-rating span:first-child {\n  letter-spacing: 4px;\n}\n\n.oi-reviews {\n  font-size: 13px;\n  color: #666;\n  margin: 6px 0 22px;\n}\n\n.oi-stats {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  max-width: 420px;\n  margin: 0 auto 24px;\n  padding-top: 22px;\n  border-top: 1px solid #ddd;\n}\n\n.oi-stat {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 5px;\n  font-size: 13px;\n}\n\n.oi-number {\n  font-size: 32px;\n  font-weight: 400;\n  line-height: 1.2;\n}\n\n.oi-separator {\n  width: 1px;\n  height: 45px;\n  background: #ccc;\n}\n\n.oi-button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  background: #111;\n  color: #fff !important;\n  border: 1px solid #111;\n  padding: 14px 36px;\n  min-height: 48px;\n  font-size: 15px;\n  text-decoration: none;\n  border-radius: 0;\n  transition: 0.3s ease;\n}\n\n.oi-button:hover {\n  background: #fff;\n  color: #111 !important;\n}\n\n@media (min-width: 1024px) {\n  .oligarch-intro {\n    padding: 48px 30px 20px;\n  }\n\n  .oi-title {\n    font-size: 38px;\n  }\n\n  .oi-description {\n    font-size: 17px;\n  }\n\n  .oi-number {\n    font-size: 38px;\n  }\n}\n\n@media (max-width: 600px) {\n  .oi-title {\n    font-size: 25px;\n  }\n\n  .oi-button {\n    width: 100%;\n    max-width: 320px;\n  }\n\n  .oi-stat {\n    font-size: 12px;\n  }\n}\n</style>",
+        "divider_style": "none",
+        "section_padding": "section--vertical-padding-none"
+      }
+    },
+    "custom_liquid_Yhm46m": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% render 'brand-logos-marquee', speed_s: 30, logo_h: 80, gap_px: 80, link_to_collections: true %}",
         "divider_style": "none",
         "section_padding": "section--vertical-padding-none"
       }
@@ -117,7 +117,7 @@
         "overlay_title_background": "#000000",
         "enable_animation": true,
         "divider_style": "none",
-        "section_padding": "section--vertical-padding-bottom-only"
+        "section_padding": "section--vertical-padding-none"
       }
     },
     "custom_liquid_97CHAd": {
