@@ -1,90 +1,165 @@
 <script>
-  {% # This is done here AND in the JS so it's responsive in the theme editor before the JS is loaded %}
-  document.documentElement.setAttribute("data-enable-sticky-announcement-bar", "{{ section.settings.sticky_enabled }}");
+  document.documentElement.setAttribute(
+    "data-enable-sticky-announcement-bar",
+    "{{ section.settings.enable_sticky_announcement_bar }}"
+  );
 </script>
 
-{%- if section.blocks.size -%}
-  {%- capture items -%}
-    {%- for block in section.blocks -%}
-      <div
-        class="announcement-bar__item ff-body fs-body-50 swiper-slide"
-        {% unless forloop.first %}
-          inert
-        {% endunless %}
-        data-slide
-        {{ block.shopify_attributes }}
-        data-index="{{ forloop.index0 }}"
-      >
-        {%- assign has_mobile_text = false -%}
-        {%- if block.settings.title_mobile != blank and block.settings.title_mobile != block.settings.title -%}
-          {%- assign has_mobile_text = true -%}
-          <div class="announcement-bar__item-inner announcement-bar__item-inner-mobile-only">
-            {%- if block.settings.link != blank -%}
-              <a class="announcement-bar__link color-inherit" href="{{ block.settings.link }}">
-                {{ block.settings.title_mobile | replace: '<a ', '<span class="fake-link" ' | replace: '</a>', '</span>' }}
-              </a>
-            {%- else -%}
-              {{ block.settings.title_mobile }}
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-        <div class="announcement-bar__item-inner{% if has_mobile_text %} announcement-bar__item-inner-desktop-only{% endif %}">
-          {%- if block.settings.link != blank -%}
-            <a class="announcement-bar__link color-inherit" href="{{ block.settings.link }}">
-              {{ block.settings.title | replace: '<a ', '<span class="fake-link" ' | replace: '</a>', '</span>' }}
-            </a>
-          {%- else -%}
-            {{ block.settings.title }}
-          {%- endif -%}
+<style>
+  .oli-announcement {
+    position: relative;
+    background: #080808;
+    color: #fff;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 !important;
+    border-bottom: 1px solid #a58a60;
+    box-sizing: border-box;
+  }
+
+  .oli-marquee-viewport {
+    overflow: hidden;
+    direction: ltr;
+    width: 100%;
+  }
+
+  .oli-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: oliMarquee 65s linear infinite;
+  }
+
+  .oli-marquee-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    min-width: 100vw;
+    gap: 28px;
+    padding: 12px 14px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .oli-marquee-group span {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  .oli-marquee-group strong {
+    color: #dfc28b;
+    font-weight: 600;
+  }
+
+  .oli-marquee-group i {
+    background: #b69b68;
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  @keyframes oliMarquee {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .oli-announcement:hover .oli-marquee-track,
+  .oli-announcement:focus-within .oli-marquee-track,
+  .oli-announcement.is-paused .oli-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .oli-marquee-pause {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    background: #080808;
+    color: #dfc28b;
+    border: 0;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  @media screen and (max-width: 749px) {
+    .oli-marquee-group {
+      font-size: 13px;
+      padding-block: 10px;
+      gap: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oli-marquee-track {
+      animation: none;
+      width: 100%;
+    }
+
+    .oli-marquee-group {
+      min-width: 0;
+      width: 100%;
+      flex-wrap: wrap;
+      white-space: normal;
+      gap: 8px;
+    }
+
+    .oli-marquee-group[aria-hidden],
+    .oli-marquee-repeat,
+    .oli-marquee-pause {
+      display: none;
+    }
+  }
+</style>
+
+<div class="announcement-bar oli-announcement"
+  data-enable-sticky-announcement-bar="{{ section.settings.enable_sticky_announcement_bar }}">
+
+  <div class="oli-marquee-viewport">
+    <div class="oli-marquee-track">
+
+      {% for group in (1..2) %}
+        <div class="oli-marquee-group"
+          {% if group == 2 %}aria-hidden="true"{% endif %}>
+
+          {% for repeat in (1..3) %}
+            <span {% unless forloop.first %}class="oli-marquee-repeat" aria-hidden="true"{% endunless %}>
+              אספקה עד <strong>3 ימי עסקים</strong>
+            </span>
+
+            <i {% unless forloop.first %}class="oli-marquee-repeat"{% endunless %} aria-hidden="true"></i>
+
+            <span {% unless forloop.first %}class="oli-marquee-repeat" aria-hidden="true"{% endunless %}>
+              משלוח חינם בקנייה מעל <strong>299 ₪</strong>
+            </span>
+
+            <i {% unless forloop.first %}class="oli-marquee-repeat"{% endunless %} aria-hidden="true"></i>
+
+            <span {% unless forloop.first %}class="oli-marquee-repeat" aria-hidden="true"{% endunless %}>
+              מינימום הזמנה למשלוח: <strong>150 ₪</strong>
+            </span>
+
+            <i {% unless forloop.first %}class="oli-marquee-repeat"{% endunless %} aria-hidden="true"></i>
+          {% endfor %}
+
         </div>
-      </div>
-    {%- endfor -%}
-  {%- endcapture -%}
-  <div
-    {% if section.blocks.size == 0 %}
-      hidden
-    {% endif %}
-    class="announcement-bar{% if section.blocks.size == 0 %} hidden{% endif %}"
-    data-section-id="{{ section.id }}"
-    data-section-type="announcement-bar"
-    data-enable-sticky-announcement-bar="{{ section.settings.enable_sticky_announcement_bar }}"
-    data-item-count="{{ section.blocks.size }}"
-    style="
-      --color-background: {{ section.settings.color_background }};
-      --color-gradient-overlay: {{ section.settings.color_background | color_modify: 'alpha', 1 }};
-      --color-gradient-overlay-transparent: {{ section.settings.color_background | color_modify: 'alpha', 0 }};
-      --color-text: {{ section.settings.color_text }};
-    "
-  >
-    <div class="ui-overlap-wrap">
-      <div class="ui-overlap">
-        <div class="fader left">
-          <button class="slider-nav-button slider-nav-button-next" title="{{ 'general.accessibility.next' | t }}">
-            {% render 'icon' with icon, icon: 'chevron' %}
-          </button>
-        </div>
-        <div class="ui-overlap-item-clones" aria-hidden="true">
-          {{ items }}
-        </div>
-        <div class="fader right">
-          <button class="slider-nav-button slider-nav-button-prev" title="{{ 'general.accessibility.previous' | t }}">
-            {% render 'icon' with icon, icon: 'chevron' %}
-          </button>
-        </div>
-      </div>
-    </div>
-    <div
-      class="swiper"
-      data-slider
-      data-autoplay-enabled="{{ section.settings.autoplay_enabled }}"
-      data-autoplay-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
-    >
-      <div class="swiper-wrapper">
-        {{ items }}
-      </div>
+      {% endfor %}
+
     </div>
   </div>
-{%- endif -%}
+
+  <button type="button"
+    class="oli-marquee-pause"
+    aria-label="השהיית תנועה"
+    aria-pressed="false"
+    onclick="var p = this.parentElement.classList.toggle('is-paused'); this.setAttribute('aria-pressed', p); this.textContent = p ? '▶' : 'Ⅱ';">
+    Ⅱ
+  </button>
+
+</div>
 
 {% schema %}
 {
