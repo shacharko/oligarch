@@ -4561,7 +4561,7 @@
       "empty_message": "אין פריטים בעגלת הקניות שלך",
       "error": "יש לך את המספר המקסימלי של מוצר זה בעגלת הקניות שלך",
       "free_shipping": "ההזמנה שלך זכאית למשלוח חינם!",
-      "free_shipping_remaining_html": "רק {{ remaining_amount }} נשאר משלוח חינם!",
+      "free_shipping_remaining_html": "נותרו רק {{ remaining_amount }} למשלוח חינם!",
       "go_to_cart": "עבור לעגלה",
       "inventory_warning": "נשאר רק {{ amount }} !",
       "items_with_count": {
