@@ -49,7 +49,7 @@
         "@media (max-width: 768px) {.announcement-bar__item, .announcement-bar__item-inner, .announcement-bar__text, .announcement-bar__text p {white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }}"
       ],
       "settings": {
-        "enable_sticky_announcement_bar": "never",
+        "enable_sticky_announcement_bar": "desktop-and-mobile",
         "autoplay_enabled": true,
         "autoplay_delay": 3,
         "color_background": "#000000",
