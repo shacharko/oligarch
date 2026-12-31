@@ -160,7 +160,27 @@
   </button>
 
 </div>
+<script>
+  (() => {
+    const bar = document.querySelector('.oli-announcement');
+    if (!bar) return;
 
+    function updateAnnouncementHeight() {
+      document.documentElement.style.setProperty(
+        '--announcement-height',
+        bar.offsetHeight + 'px'
+      );
+    }
+
+    updateAnnouncementHeight();
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateAnnouncementHeight).observe(bar);
+    }
+
+    window.addEventListener('resize', updateAnnouncementHeight);
+  })();
+</script>
 {% schema %}
 {
   "name": "t:sections.announcement_bar.name",
